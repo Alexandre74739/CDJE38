@@ -137,7 +137,7 @@ La médiathèque WordPress est l'espace où l'équipe dépose ses fichiers pour 
 
 Inspiration : la planche du logo. Aplats de couleur francs, grands titres très gras, peu d'effets.
 
-- Sections pleine largeur en aplats (royal, vercorin, blanc) plutôt que des cartes flottantes.
+- Sections pleine largeur en aplats (royal, vercorin, blanc) plutôt que des cartes flottantes. Contenu centré dans une colonne de 1440 px (`--largeur`), marges latérales de 16 à 32 px.
 - Rayons d'angle : 3 px pour les boutons, 2 px pour les badges, 4 px pour les cartes.
 - Bordures : 1 px `#D5DDE8` pour les cartes, 2 px bleu royal pour le bouton secondaire.
 - Ombres : aucune au repos, sauf la carte de l'en-tête et ses sous-menus (`0 10px 30px -12px rgb(0 38 84 / .28)`). Au survol d'une carte cliquable : `0 8px 24px -8px rgb(0 38 84 / .25)`.

@@ -129,7 +129,7 @@
   --ombre-survol: 0 8px 24px -8px rgb(0 38 84 / 0.25);
 
   /* Mise en page */
-  --largeur: 1200px;
+  --largeur: 1440px;
   --marge: clamp(16px, 4vw, 32px);
   --cible: 44px;
 }
