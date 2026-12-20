@@ -152,3 +152,19 @@ function cdje38_logo_entete(): void {
 	cdje38_logo( $id_compact, array( 'class' => 'entete__logo-image', 'fetchpriority' => 'high' ) );
 	echo '</picture>';
 }
+
+function cdje38_icone( string $nom ): void {
+	$traces = array(
+		'menu'   => '<path d="M4 6.5h16M4 12h16M4 17.5h16"/>',
+		'fermer' => '<path d="M6 6l12 12M18 6 6 18"/>',
+		'plus'   => '<path d="M5 12h14"/><path class="icone__vertical" d="M12 5v14"/>',
+	);
+	if ( ! isset( $traces[ $nom ] ) ) {
+		return;
+	}
+	printf(
+		'<svg class="icone icone--%s" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">%s</svg>',
+		esc_attr( $nom ),
+		$traces[ $nom ] // phpcs:ignore WordPress.Security.EscapeOutput -- tracés fixes du thème.
+	);
+}
