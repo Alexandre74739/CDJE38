@@ -104,7 +104,8 @@ Quel logo, à quel endroit du site :
 
 | Endroit | Fichier | Réglage | Consigne |
 | --- | --- | --- | --- |
-| En-tête, toutes les pages | `horizontal.svg` | Personnaliser > Identité du site > Logo | En haut à gauche, 32 px de haut (24 px mobile), lien vers l'accueil |
+| En-tête sur grand écran (1200 px et plus) | `primaire.svg` | Personnaliser > Identité du site > Logo | Sur la carte blanche de l'en-tête, à gauche, 240 px de large (taille minimale du primaire), lien vers l'accueil |
+| En-tête sur mobile et tablette | `horizontal.svg` | Personnaliser > Identité du site > Logo de l'en-tête sur mobile | Sous 1200 px, 30 à 34 px de haut |
 | Pied de page | `primaire-blanc.svg` | Personnaliser > Identité du site > Logo du pied de page | Sur fond bleu royal, 200 px de large |
 | Favicon et icône d'application | `favicon-512.png` | Personnaliser > Identité du site > Icône du site | Favicon blanc sur tuile bleu ciel |
 | Image de partage (Open Graph) | `reduit-blanc.svg` | À faire | Centré sur fond bleu royal, 1200 × 630 px |
