@@ -15,99 +15,123 @@
 /* 1. Polices (auto-hébergées, licence SIL OFL) ---------------------------- */
 
 @font-face {
-	font-family: "Rammetto One";
-	font-style: normal;
-	font-weight: 400;
-	font-display: swap;
-	src: url("../fonts/rammetto-one-latin-400-normal.woff2") format("woff2");
-	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-family: "Rammetto One";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/rammetto-one-latin-400-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-	font-family: "Rammetto One";
-	font-style: normal;
-	font-weight: 400;
-	font-display: swap;
-	src: url("../fonts/rammetto-one-latin-ext-400-normal.woff2") format("woff2");
-	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  font-family: "Rammetto One";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/rammetto-one-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-	font-family: "Figtree";
-	font-style: normal;
-	font-weight: 400;
-	font-display: swap;
-	src: url("../fonts/figtree-latin-400-normal.woff2") format("woff2");
-	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/figtree-latin-400-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-	font-family: "Figtree";
-	font-style: normal;
-	font-weight: 600;
-	font-display: swap;
-	src: url("../fonts/figtree-latin-600-normal.woff2") format("woff2");
-	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/figtree-latin-600-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-	font-family: "Figtree";
-	font-style: normal;
-	font-weight: 700;
-	font-display: swap;
-	src: url("../fonts/figtree-latin-700-normal.woff2") format("woff2");
-	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/figtree-latin-700-normal.woff2") format("woff2");
+  unicode-range:
+    U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC,
+    U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212,
+    U+2215, U+FEFF, U+FFFD;
 }
 @font-face {
-	font-family: "Figtree";
-	font-style: normal;
-	font-weight: 400;
-	font-display: swap;
-	src: url("../fonts/figtree-latin-ext-400-normal.woff2") format("woff2");
-	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("../fonts/figtree-latin-ext-400-normal.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-	font-family: "Figtree";
-	font-style: normal;
-	font-weight: 600;
-	font-display: swap;
-	src: url("../fonts/figtree-latin-ext-600-normal.woff2") format("woff2");
-	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("../fonts/figtree-latin-ext-600-normal.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 @font-face {
-	font-family: "Figtree";
-	font-style: normal;
-	font-weight: 700;
-	font-display: swap;
-	src: url("../fonts/figtree-latin-ext-700-normal.woff2") format("woff2");
-	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  font-family: "Figtree";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("../fonts/figtree-latin-ext-700-normal.woff2") format("woff2");
+  unicode-range:
+    U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304,
+    U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB,
+    U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
 }
 
 /* 2. Variables ------------------------------------------------------------ */
 
 :root {
-	/* Palette */
-	--royal: #002654;
-	--ciel: #50A1CC;
-	--vercorin: #EEF3F9;
-	--charbon: #1E1E1E;
-	--dore: #E2BC12;
-	--blanc: #FFFFFF;
-	--filigrane: #1D4C86;
-	--bordure: #D5DDE8;
+  /* Palette */
+  --royal: #002654;
+  --ciel: #50a1cc;
+  --vercorin: #eef3f9;
+  --charbon: #1e1e1e;
+  --dore: #e2bc12;
+  --blanc: #ffffff;
+  --filigrane: #1d4c86;
+  --bordure: #d5dde8;
 
-	/* Polices */
-	--font-titre: "Rammetto One", "Arial Black", sans-serif;
-	--font-texte: "Figtree", Arial, sans-serif;
+  /* Polices */
+  --font-titre: "Rammetto One", "Arial Black", sans-serif;
+  --font-texte: "Figtree", Arial, sans-serif;
 
-	/* Rayons */
-	--rayon-bouton: 3px;
-	--rayon-badge: 2px;
-	--rayon-carte: 4px;
+  /* Rayons */
+  --rayon-bouton: 3px;
+  --rayon-badge: 2px;
+  --rayon-carte: 4px;
 
-	/* Ombre au survol d'une carte cliquable, jamais au repos */
-	--ombre-survol: 0 8px 24px -8px rgb(0 38 84 / .25);
+  /* Ombre au survol d'une carte cliquable, jamais au repos */
+  --ombre-survol: 0 8px 24px -8px rgb(0 38 84 / 0.25);
 
-	/* Mise en page */
-	--largeur: 1200px;
-	--marge: clamp(16px, 4vw, 32px);
-	--cible: 44px;
+  /* Mise en page */
+  --largeur: 1200px;
+  --marge: clamp(16px, 4vw, 32px);
+  --cible: 44px;
 }
 
 /* 3. Base ----------------------------------------------------------------- */
@@ -115,63 +139,63 @@
 *,
 *::before,
 *::after {
-	box-sizing: border-box;
+  box-sizing: border-box;
 }
 
 html {
-	-webkit-text-size-adjust: 100%;
+  -webkit-text-size-adjust: 100%;
 }
 
 body {
-	margin: 0;
-	background: var(--blanc);
-	color: var(--charbon);
-	font-family: var(--font-texte);
-	font-size: 16px;
-	font-weight: 400;
-	line-height: 1.6;
+  margin: 0;
+  background: var(--blanc);
+  color: var(--charbon);
+  font-family: var(--font-texte);
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
 }
 
 img,
 svg,
 video {
-	max-width: 100%;
-	height: auto;
+  max-width: 100%;
+  height: auto;
 }
 
 /* Lien dans un paragraphe : bleu royal, souligné */
 a {
-	color: var(--royal);
-	text-decoration: underline;
-	text-underline-offset: .15em;
+  color: var(--royal);
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
 }
 
 /* Focus clavier visible : contour bleu ciel 2 px */
 :focus-visible {
-	outline: 2px solid var(--ciel);
-	outline-offset: 2px;
+  outline: 2px solid var(--ciel);
+  outline-offset: 2px;
 }
 
 .screen-reader-text {
-	position: absolute !important;
-	width: 1px;
-	height: 1px;
-	overflow: hidden;
-	clip: rect(1px, 1px, 1px, 1px);
-	white-space: nowrap;
+  position: absolute !important;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(1px, 1px, 1px, 1px);
+  white-space: nowrap;
 }
 
 .skip-link:focus {
-	position: fixed;
-	top: 8px;
-	left: 8px;
-	z-index: 1000;
-	width: auto;
-	height: auto;
-	clip: auto;
-	padding: 12px 16px;
-	background: var(--blanc);
-	color: var(--royal);
+  position: fixed;
+  top: 8px;
+  left: 8px;
+  z-index: 1000;
+  width: auto;
+  height: auto;
+  clip: auto;
+  padding: 12px 16px;
+  background: var(--blanc);
+  color: var(--royal);
 }
 
 /* 4. Typographie ---------------------------------------------------------- */
@@ -179,336 +203,765 @@ a {
 /* Rammetto One : une seule graisse, titres courts, jamais en capitales */
 h1,
 .h1 {
-	margin: 0 0 .5em;
-	color: var(--royal);
-	font-family: var(--font-titre);
-	font-size: 28px;
-	font-weight: 400;
-	line-height: 1.1;
-	text-transform: none;
+  margin: 0 0 0.5em;
+  color: var(--royal);
+  font-family: var(--font-titre);
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1.1;
+  text-transform: none;
 }
 
 h2,
 .h2 {
-	margin: 1.5em 0 .5em;
-	color: var(--royal);
-	font-family: var(--font-titre);
-	font-size: 24px;
-	font-weight: 400;
-	line-height: 1.2;
-	text-transform: none;
+  margin: 1.5em 0 0.5em;
+  color: var(--royal);
+  font-family: var(--font-titre);
+  font-size: 24px;
+  font-weight: 400;
+  line-height: 1.2;
+  text-transform: none;
 }
 
 h3,
 .h3 {
-	margin: 1.25em 0 .5em;
-	color: var(--royal);
-	font-family: var(--font-texte);
-	font-size: 20px;
-	font-weight: 700;
-	line-height: 1.3;
+  margin: 1.25em 0 0.5em;
+  color: var(--royal);
+  font-family: var(--font-texte);
+  font-size: 20px;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 @media (min-width: 768px) {
-	h1,
-	.h1 {
-		font-size: 40px;
-	}
+  h1,
+  .h1 {
+    font-size: 40px;
+  }
 }
 
 /* Étiquette, date : Figtree 700, capitales, 12 px */
 .etiquette {
-	font-family: var(--font-texte);
-	font-size: 12px;
-	font-weight: 700;
-	line-height: 1.3;
-	letter-spacing: .12em;
-	text-transform: uppercase;
+  font-family: var(--font-texte);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
 }
 
 /* 5. Mise en page --------------------------------------------------------- */
 
 .conteneur {
-	width: 100%;
-	max-width: var(--largeur);
-	margin-inline: auto;
-	padding-inline: var(--marge);
+  width: 100%;
+  max-width: var(--largeur);
+  margin-inline: auto;
+  padding-inline: var(--marge);
 }
 
 /* Sections pleine largeur en aplats */
 .section {
-	padding-block: clamp(40px, 6vw, 80px);
+  padding-block: clamp(40px, 6vw, 80px);
 }
 
 .section--vercorin {
-	background: var(--vercorin);
+  background: var(--vercorin);
 }
 
 .section--royal {
-	background: var(--royal);
-	color: var(--blanc);
+  background: var(--royal);
+  color: var(--blanc);
 }
 
 .section--royal h1,
 .section--royal h2,
 .section--royal h3,
 .section--royal a {
-	color: var(--blanc);
+  color: var(--blanc);
 }
 
 /* Filigrane : un seul par écran, sur bleu royal, jamais sous le texte */
 .section--filigrane {
-	position: relative;
-	overflow: hidden;
+  position: relative;
+  overflow: hidden;
 }
 
 .section--filigrane > .filigrane {
-	position: absolute;
-	inset-block: 0;
-	right: 0;
-	height: 100%;
-	width: auto;
-	pointer-events: none;
+  position: absolute;
+  inset-block: 0;
+  right: 0;
+  height: 100%;
+  width: auto;
+  pointer-events: none;
 }
 
 .section--filigrane > .conteneur {
-	position: relative;
+  position: relative;
 }
 
 /* 6. Composants ----------------------------------------------------------- */
 
 /* Boutons */
 .bouton {
-	display: inline-flex;
-	align-items: center;
-	justify-content: center;
-	min-height: var(--cible);
-	padding: 12px 20px;
-	border: 2px solid var(--royal);
-	border-radius: var(--rayon-bouton);
-	background: var(--royal);
-	color: var(--blanc);
-	font-family: var(--font-texte);
-	font-size: 15px;
-	font-weight: 600;
-	line-height: 1;
-	text-decoration: none;
-	cursor: pointer;
-	transition: background-color .15s, color .15s, border-color .15s;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--cible);
+  padding: 12px 20px;
+  border: 2px solid var(--royal);
+  border-radius: var(--rayon-bouton);
+  background: var(--royal);
+  color: var(--blanc);
+  font-family: var(--font-texte);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    border-color 0.15s;
 }
 
 .bouton:hover {
-	border-color: var(--ciel);
-	background: var(--ciel);
-	color: var(--charbon);
+  border-color: var(--ciel);
+  background: var(--ciel);
+  color: var(--charbon);
 }
 
 .bouton--secondaire {
-	background: var(--blanc);
-	color: var(--royal);
+  background: var(--blanc);
+  color: var(--royal);
 }
 
 .bouton--secondaire:hover {
-	border-color: var(--royal);
-	background: var(--royal);
-	color: var(--blanc);
+  border-color: var(--royal);
+  background: var(--royal);
+  color: var(--blanc);
 }
 
 /* Badges : cadence, homologation, licence */
 .badge {
-	display: inline-block;
-	padding: 4px 8px;
-	border-radius: var(--rayon-badge);
-	background: var(--vercorin);
-	color: var(--royal);
-	font-size: 12px;
-	font-weight: 700;
-	line-height: 1.3;
+  display: inline-block;
+  padding: 4px 8px;
+  border-radius: var(--rayon-badge);
+  background: var(--vercorin);
+  color: var(--royal);
+  font-size: 12px;
+  font-weight: 700;
+  line-height: 1.3;
 }
 
 /* Un seul badge doré par carte au maximum */
 .badge--dore {
-	background: var(--dore);
-	color: var(--royal);
+  background: var(--dore);
+  color: var(--royal);
 }
 
 /* Cartes : fond blanc sur section vercorin, pas d'ombre au repos */
 .carte {
-	display: flex;
-	flex-direction: column;
-	border: 1px solid var(--bordure);
-	border-radius: var(--rayon-carte);
-	background: var(--blanc);
-	overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-carte);
+  background: var(--blanc);
+  overflow: hidden;
 }
 
 .carte--cliquable {
-	transition: box-shadow .2s;
+  transition: box-shadow 0.2s;
 }
 
 .carte--cliquable:hover {
-	box-shadow: var(--ombre-survol);
+  box-shadow: var(--ombre-survol);
 }
 
 .carte__corps {
-	padding: 20px;
+  padding: 20px;
 }
 
 .carte__titre {
-	margin: 4px 0 8px;
-	font-size: 20px;
-	font-weight: 700;
+  margin: 4px 0 8px;
+  font-size: 20px;
+  font-weight: 700;
 }
 
 /* Affiches de tournoi : toujours en entier */
 .affiche {
-	width: 100%;
-	background: var(--vercorin);
-	object-fit: contain;
+  width: 100%;
+  background: var(--vercorin);
+  object-fit: contain;
 }
 
 /* Filet doré : seule décoration hors logo */
 .filet-dore {
-	height: 2px;
-	border: 0;
-	background: var(--dore);
+  height: 2px;
+  border: 0;
+  background: var(--dore);
 }
 
-/* 7. En-tête et menu ------------------------------------------------------ */
+.icone {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+:root {
+  --entete-espace: 100px;
+  --ombre-entete: 0 10px 30px -12px rgb(0 38 84 / 0.28);
+  --ombre-sous-menu: 0 18px 40px -14px rgb(0 38 84 / 0.45);
+}
+
+#contenu {
+  padding-top: var(--entete-espace);
+}
 
 .entete {
-	position: relative;
-	border-bottom: 1px solid var(--bordure);
-	background: var(--blanc);
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 50;
+  padding: 12px var(--marge) 0;
+}
+
+.admin-bar .entete {
+  top: 46px;
+}
+
+@media (min-width: 783px) {
+  .admin-bar .entete {
+    top: 32px;
+  }
+}
+
+.entete__carte {
+  max-width: var(--largeur);
+  margin-inline: auto;
+  border-radius: var(--rayon-carte);
+  background: var(--blanc);
+  box-shadow: var(--ombre-entete);
 }
 
 .entete__barre {
-	display: flex;
-	align-items: center;
-	justify-content: space-between;
-	gap: 24px;
-	min-height: 72px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 10px 8px 10px 16px;
 }
 
-/* Logo horizontal : 24 px mobile, 32 px bureau */
 .entete__logo {
-	display: inline-flex;
-	padding-block: 10px;
+  display: flex;
+  align-items: center;
+  min-height: var(--cible);
+  margin-right: auto;
+  text-decoration: none;
 }
 
-.entete__logo img {
-	display: block;
-	width: auto;
-	height: 24px;
+.entete__logo picture {
+  display: contents;
+}
+
+.entete__logo-image {
+  display: block;
+  width: auto;
+  height: 32px;
+}
+
+.entete__bas,
+.damier-entete {
+  display: none;
+}
+
+.entete__bascule {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cible);
+  height: var(--cible);
+  padding: 0;
+  border: 0;
+  border-radius: var(--rayon-carte);
+  background: none;
+  color: var(--royal);
+  cursor: pointer;
+  transition: background-color 0.15s;
+}
+
+.entete__bascule:hover {
+  background: var(--vercorin);
+}
+
+.entete__bascule .icone {
+  width: 28px;
+  height: 28px;
 }
 
 @media (min-width: 768px) {
-	.entete__logo img {
-		height: 32px;
-	}
+  :root {
+    --entete-espace: 108px;
+  }
+
+  .entete {
+    padding-top: 16px;
+  }
+
+  .entete__barre {
+    padding: 10px 10px 10px 20px;
+  }
+
+  .entete__logo-image {
+    height: 34px;
+  }
 }
 
-.menu-bascule {
-	min-width: var(--cible);
-	min-height: var(--cible);
-	border: 0;
-	background: none;
-	color: var(--royal);
-	font: 600 15px/1 var(--font-texte);
-	cursor: pointer;
+@media (min-width: 1024px) and (hover: hover) {
+  :root {
+    --entete-espace: 144px;
+    --entete-debut: max(var(--marge), calc((100% - var(--largeur)) / 2 + var(--marge)));
+    --case-damier: 11px;
+  }
+
+  .entete {
+    padding: 0;
+  }
+
+  .entete__carte {
+    max-width: none;
+    border-radius: 0;
+  }
+
+  .entete__barre {
+    position: relative;
+    height: calc(var(--case-damier) * 6);
+    padding: 6px 0 6px var(--entete-debut);
+    overflow: hidden;
+  }
+
+  .entete__logo {
+    position: relative;
+    z-index: 1;
+  }
+
+  .damier-entete {
+    display: block;
+    position: absolute;
+    top: 0;
+    width: auto;
+    max-width: none;
+    height: 100%;
+  }
+
+  .damier-entete--droite {
+    right: calc(var(--entete-debut) - 24 * var(--case-damier));
+    aspect-ratio: 32 / 3;
+  }
+
+  .damier-entete--gauche {
+    right: calc(100% - var(--entete-debut) + var(--case-damier));
+    aspect-ratio: 4 / 1;
+  }
+
+  .entete__bas {
+    display: block;
+    padding-left: max(0px, calc(var(--entete-debut) - 20px));
+    background: var(--royal);
+  }
+
+  .entete__bascule {
+    display: none;
+  }
 }
 
-.menu-principal {
-	display: none;
-	margin: 0;
-	padding: 0;
-	list-style: none;
+@media (min-width: 1200px) and (hover: hover) {
+  :root {
+    --entete-espace: 184px;
+    --case-damier: 17px;
+  }
+
+  .entete__barre {
+    height: calc(var(--case-damier) * 6);
+  }
+
+  .entete__logo-image {
+    width: 240px;
+    height: auto;
+  }
 }
 
-.menu-principal.est-ouvert {
-	display: block;
-	position: absolute;
-	inset-inline: 0;
-	top: 72px;
-	z-index: 50;
-	padding: 8px var(--marge) 16px;
-	border-bottom: 1px solid var(--bordure);
-	background: var(--blanc);
+.damier-entete__case--royal {
+  fill: var(--royal);
 }
 
-.menu-principal a {
-	display: flex;
-	align-items: center;
-	min-height: var(--cible);
-	color: var(--royal);
-	font-size: 15px;
-	font-weight: 600;
-	text-decoration: none;
+.damier-entete__case--filigrane {
+  fill: var(--filigrane);
 }
 
-/* Rubrique active : filet doré de 2 px dessous */
-.menu-principal .current-menu-item > a,
-.menu-principal .current-menu-ancestor > a,
-.menu-principal .current_page_item > a {
-	box-shadow: inset 0 -2px 0 var(--dore);
+.damier-entete__case--ciel {
+  fill: var(--ciel);
 }
 
-@media (min-width: 960px) {
-	.menu-bascule {
-		display: none;
-	}
-
-	.menu-principal,
-	.menu-principal.est-ouvert {
-		display: flex;
-		position: static;
-		gap: 28px;
-		padding: 0;
-		border: 0;
-	}
+.damier-entete__case--vercorin {
+  fill: var(--vercorin);
 }
 
-/* 8. Pied de page --------------------------------------------------------- */
+.damier-entete__citation {
+  fill: var(--blanc);
+  font-family: var(--font-texte);
+  font-size: 21px;
+  font-weight: 600;
+  letter-spacing: 1px;
+}
+
+.damier-entete__fort {
+  fill: var(--ciel);
+  font-weight: 700;
+}
+
+.entete__menu,
+.entete__menu .sub-menu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.entete__menu {
+  display: flex;
+  align-items: stretch;
+}
+
+.entete__menu > li {
+  position: relative;
+}
+
+.entete__menu > li > a {
+  display: flex;
+  align-items: center;
+  min-height: 52px;
+  padding-inline: 20px;
+  color: var(--blanc);
+  font-size: 14px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1;
+  text-decoration: none;
+  text-transform: uppercase;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.entete__menu > li > a:hover,
+.entete__menu > li:focus-within > a {
+  background: var(--filigrane);
+}
+
+.entete__menu > .current-menu-item > a,
+.entete__menu > .current-menu-ancestor > a,
+.entete__menu > .current-menu-item > a:hover,
+.entete__menu > .current-menu-ancestor > a:hover,
+.entete__menu > .current-menu-item:focus-within > a,
+.entete__menu > .current-menu-ancestor:focus-within > a {
+  background: var(--ciel);
+  color: var(--royal);
+}
+
+.entete__menu .sub-menu {
+  position: absolute;
+  top: 100%;
+  left: 0;
+  width: 232px;
+  padding: 6px 0 8px;
+  border-radius: 0 0 var(--rayon-carte) var(--rayon-carte);
+  background: var(--blanc);
+  box-shadow: var(--ombre-sous-menu);
+  clip-path: inset(0 -40px -40px -40px);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.12s 0.12s,
+    visibility 0s 0.24s;
+}
+
+.entete__menu > li:hover > .sub-menu,
+.entete__menu > li:focus-within > .sub-menu {
+  opacity: 1;
+  visibility: visible;
+  transition:
+    opacity 0.12s,
+    visibility 0s;
+}
+
+.entete.sous-menus-fermes .entete__menu .sub-menu {
+  opacity: 0;
+  visibility: hidden;
+}
+
+.entete__menu .sub-menu a {
+  display: flex;
+  align-items: center;
+  min-height: 40px;
+  padding-inline: 20px;
+  color: var(--royal);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: none;
+  line-height: 1.3;
+  transition:
+    background-color 0.15s,
+    color 0.15s;
+}
+
+.entete__menu .sub-menu a:hover,
+.entete__menu .sub-menu a:focus-visible {
+  background: var(--vercorin);
+}
+
+.entete__menu .sub-menu .current-menu-item > a {
+  background: var(--vercorin);
+  font-weight: 700;
+}
+
+.entete__menu :focus-visible {
+  outline-offset: -3px;
+}
+
+.no-js .entete__bas {
+  display: block;
+  background: var(--royal);
+  overflow-x: auto;
+}
+
+.no-js .entete__bascule,
+.no-js .entete__menu .sub-menu {
+  display: none;
+}
+
+.tiroir {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--royal);
+  color: var(--blanc);
+  overflow: hidden;
+}
+
+@media (min-width: 560px) {
+  .tiroir {
+    inset: 12px 12px 12px auto;
+    width: 420px;
+    height: calc(100dvh - 24px);
+    border-radius: var(--rayon-carte);
+  }
+}
+
+.tiroir.est-anime {
+  background: transparent;
+}
+
+.tiroir::backdrop {
+  background: rgb(30 30 30 / 0.45);
+}
+
+.tiroir-ouvert {
+  overflow: hidden;
+}
+
+.tiroir__damier {
+  position: absolute;
+  inset: 0;
+  display: grid;
+}
+
+.tiroir__case {
+  background: var(--royal);
+  outline: 1px solid var(--royal);
+}
+
+.tiroir__case--sombre {
+  background: var(--filigrane);
+  outline-color: var(--filigrane);
+}
+
+.tiroir__filigrane {
+  flex: none;
+  align-self: flex-end;
+  width: auto;
+  height: 160px;
+  margin: auto -84px -28px 0;
+  padding-top: 32px;
+  box-sizing: content-box;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.tiroir.est-anime .tiroir__filigrane {
+  opacity: 0;
+}
+
+.tiroir__panneau {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  height: 100%;
+  padding: 12px 24px 28px;
+  overflow: hidden auto;
+  overscroll-behavior: contain;
+}
+
+.tiroir__haut {
+  display: flex;
+  justify-content: flex-end;
+  margin-bottom: 12px;
+}
+
+.tiroir__fermer {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cible);
+  height: var(--cible);
+  margin-right: -10px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--rayon-carte);
+  background: none;
+  color: var(--blanc);
+  cursor: pointer;
+  transition: color 0.15s;
+}
+
+.tiroir__fermer:hover {
+  color: var(--ciel);
+}
+
+.tiroir__menu,
+.tiroir__menu .sub-menu {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tiroir__menu > li {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  border-bottom: 1px solid var(--filigrane);
+}
+
+.tiroir__menu a {
+  display: flex;
+  align-items: center;
+  min-width: 0;
+  color: var(--blanc);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+  transition: color 0.15s;
+}
+
+.tiroir__menu > li > a {
+  min-height: 54px;
+  font-family: var(--font-titre);
+  font-size: 20px;
+  line-height: 1.2;
+}
+
+.tiroir__deplier {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--cible);
+  height: var(--cible);
+  margin-right: -10px;
+  padding: 0;
+  border: 0;
+  border-radius: var(--rayon-carte);
+  background: none;
+  color: var(--ciel);
+  cursor: pointer;
+}
+
+.tiroir__deplier .icone__vertical {
+  transform-origin: center;
+  transition: transform 0.2s;
+}
+
+.tiroir__deplier[aria-expanded="true"] .icone__vertical {
+  transform: rotate(90deg);
+}
+
+.tiroir__menu .sub-menu {
+  grid-column: 1 / -1;
+  overflow: hidden;
+}
+
+.tiroir__menu .sub-menu > li:last-child {
+  padding-bottom: 14px;
+}
+
+.tiroir__menu .sub-menu a {
+  min-height: var(--cible);
+  color: var(--vercorin);
+  font-size: 16px;
+  font-weight: 600;
+}
+
+.tiroir__menu a:hover,
+.tiroir__menu .current-menu-item > a,
+.tiroir__menu .current-menu-ancestor > a {
+  color: var(--ciel);
+}
+
+
+/* 7. Pied de page --------------------------------------------------------- */
 
 .pied {
-	padding-block: 48px 32px;
-	background: var(--royal);
-	color: var(--blanc);
+  padding-block: 48px 32px;
+  background: var(--royal);
+  color: var(--blanc);
 }
 
 .pied a {
-	color: var(--blanc);
+  color: var(--blanc);
 }
 
 .pied__logo {
-	display: block;
-	width: 200px;
-	height: auto;
+  display: block;
+  width: 200px;
+  height: auto;
 }
 
 .pied__menu {
-	display: flex;
-	flex-wrap: wrap;
-	gap: 8px 24px;
-	margin: 32px 0 0;
-	padding: 0;
-	list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 24px;
+  margin: 32px 0 0;
+  padding: 0;
+  list-style: none;
 }
 
 .pied__menu a {
-	display: inline-flex;
-	align-items: center;
-	min-height: var(--cible);
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible);
 }
 
 /* Nom du site affiché si aucun logo n'est choisi dans la médiathèque */
 .logo-texte {
-	color: var(--royal);
-	font-family: var(--font-titre);
-	font-size: 20px;
-	text-decoration: none;
+  color: var(--royal);
+  font-family: var(--font-titre);
+  font-size: 20px;
+  text-decoration: none;
 }
 
 .pied .logo-texte {
-	color: var(--blanc);
+  color: var(--blanc);
 }
