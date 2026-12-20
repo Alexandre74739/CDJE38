@@ -7,7 +7,7 @@ Modèle de données et gabarits du site. À mettre à jour à chaque décision v
 | Élément | Où | Pourquoi |
 | --- | --- | --- |
 | Types de contenu, taxonomies, champs | `cdje38-core` | Les données survivent à un changement de thème |
-| Rôle « Directeur de club » et droits | `cdje38-core` | Idem |
+| Rôle « Président de club » et droits | `cdje38-core` | Idem |
 | Notification e-mail à chaque publication | `cdje38-core` | Logique métier |
 | Formulaire de contact (traitement) | `cdje38-core` | Pas d'extension tierce, RGPD maîtrisé |
 | Gabarits, styles, logos, polices | `cdje38` (thème) | Affichage seulement |
@@ -75,13 +75,13 @@ Pages WordPress gérées par les administrateurs (un tableau par compétition). 
 | Rôle | Base | Peut |
 | --- | --- | --- |
 | `administrator` | WordPress | Tout |
-| `cdje_directeur` | créé par l'extension | Modifier **sa** fiche club, créer, modifier et publier des événements et actualités **de son club**, téléverser des fichiers. Rien d'autre. |
+| `cdje_president` | créé par l'extension (« Président de club ») | Modifier **sa** fiche club, créer, modifier et publier des événements et actualités **de son club**, téléverser des fichiers. Rien d'autre. |
 
-Lien compte / club : méta utilisateur `_cdje_club_id`. Les contenus portent `_cdje_club_id`, pas l'auteur : un nouveau directeur rattaché au même club retrouve tout l'historique. Les droits sont vérifiés par un filtre `map_meta_cap` qui compare le club du contenu et celui de l'utilisateur.
+Lien compte / club : méta utilisateur `_cdje_club_id`. Les contenus portent `_cdje_club_id`, pas l'auteur : un nouveau président rattaché au même club retrouve tout l'historique. Les droits sont vérifiés par un filtre `map_meta_cap` qui compare le club du contenu et celui de l'utilisateur.
 
 ## Notifications
 
-À chaque passage en `publish` d'un contenu par un `cdje_directeur` (`transition_post_status`), `wp_mail()` vers `cdjeisere@gmail.com` avec le titre, le club et le lien de modification. Prévoir un SMTP authentifié chez Ionos pour la délivrabilité.
+À chaque passage en `publish` d'un contenu par un `cdje_president` (`transition_post_status`), `wp_mail()` vers `cdjeisere@gmail.com` avec le titre, le club et le lien de modification. Prévoir un SMTP authentifié chez Ionos pour la délivrabilité.
 
 ## Formulaire de contact
 

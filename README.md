@@ -8,10 +8,10 @@ Ce fichier sert de référence pour l'identité visuelle et les règles du proje
 
 - Public : joueurs, parents, écoles et clubs de l'Isère.
 - Trois rôles :
-  - **Administrateur** (3 personnes du comité) : gère tout le site, les documents, le palmarès, les clubs et les comptes directeurs.
-  - **Directeur de club** (un compte par club) : modifie la fiche de son club et publie ses annonces et événements, sans validation. Chaque publication envoie une notification à cdjeisere@gmail.com.
+  - **Administrateur** (3 personnes du comité) : gère tout le site, les documents, le palmarès, les clubs et les comptes des présidents.
+  - **Président de club** (un compte par club) : modifie la fiche de son club et publie ses annonces et événements, sans validation. Chaque publication envoie une notification à cdjeisere@gmail.com.
   - **Visiteur** : consulte et utilise le formulaire de contact.
-- Les contenus appartiennent au **club**, pas au compte : un nouveau directeur retrouve l'historique de son prédécesseur.
+- Les contenus appartiennent au **club**, pas au compte : un nouveau président retrouve l'historique de son prédécesseur.
 - Rubriques : Accueil, Actualités, Agenda, Clubs, Compétitions (palmarès, circuit rapides jeunes, règlements), Le comité (présentation, documents, contact).
 - Une annonce de tournoi est saisie une seule fois et apparaît dans les actualités, l'agenda et la fiche du club. Champs : titre, club, dates, lieu, cadence (classique, rapide, blitz), homologation (non homologué, Elo FFE, FIDE), licence requise (A, B, aucune), affiche, PDF, lien d'inscription, informations. Appariements et résultats s'ajoutent après coup.
 - Fiche club : adresse, horaires, contact, carte (OpenStreetMap), bouton vers le site du club, prochains événements.
@@ -126,9 +126,9 @@ La médiathèque WordPress est l'espace où l'équipe dépose ses fichiers pour 
 | Rôle | Peut téléverser | Voit et modifie |
 | --- | --- | --- |
 | Administrateur | Tous les types, dont SVG | Tous les fichiers |
-| Directeur de club | JPG, PNG, WebP, PDF, 10 Mo maximum | Les fichiers de son club, y compris ceux de son prédécesseur |
+| Président de club | JPG, PNG, WebP, PDF, 10 Mo maximum | Les fichiers de son club, y compris ceux de son prédécesseur |
 
-- Chaque fichier téléversé par un directeur est rattaché à son club (méta `_cdje_club_id`). Le filtrage couvre la grille, la vue liste et l'API REST.
+- Chaque fichier téléversé par un président est rattaché à son club (méta `_cdje_club_id`). Le filtrage couvre la grille, la vue liste et l'API REST.
 - Les images de plus de 2560 px sont réduites par WordPress. Les affiches s'affichent avec la taille `cdje38-affiche` (800 × 1600 px, jamais recadrée).
 - Les pages de fichier joint sont désactivées : un lien vers un média ouvre le fichier.
 

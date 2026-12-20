@@ -1,12 +1,12 @@
 <?php
 /**
- * Médiathèque partagée par l'équipe du comité et les directeurs de club.
+ * Médiathèque partagée par l'équipe du comité et les présidents de club.
  *
  * - Administrateurs : voient et gèrent tous les fichiers, peuvent téléverser des SVG.
- * - Directeurs de club : téléversent affiches (JPG, PNG, WebP) et PDF, voient et
+ * - Présidents de club : téléversent affiches (JPG, PNG, WebP) et PDF, voient et
  *   modifient les fichiers de leur club, y compris ceux de leur prédécesseur.
  *
- * Chaque fichier téléversé par un directeur reçoit la méta _cdje_club_id.
+ * Chaque fichier téléversé par un président reçoit la méta _cdje_club_id.
  * Le filtrage couvre la grille de la médiathèque (AJAX), la vue liste et l'API REST,
  * car le filtre AJAX seul ne protège pas /wp/v2/media.
  *
@@ -18,11 +18,11 @@
 
 defined( 'ABSPATH' ) || exit;
 
-/** Taille maximale d'un fichier téléversé par un directeur. */
-const CDJE38_CORE_TAILLE_MAX_DIRECTEUR = 10 * MB_IN_BYTES;
+/** Taille maximale d'un fichier téléversé par un président. */
+const CDJE38_CORE_TAILLE_MAX_PRESIDENT = 10 * MB_IN_BYTES;
 
 /**
- * Types de fichiers autorisés pour les directeurs : affiches et documents.
+ * Types de fichiers autorisés pour les présidents : affiches et documents.
  */
 add_filter( 'upload_mimes', function ( array $mimes ): array {
 	if ( ! cdje38_core_est_limite_a_son_club() ) {
@@ -37,11 +37,11 @@ add_filter( 'upload_mimes', function ( array $mimes ): array {
 }, 30 );
 
 /**
- * Taille maximale pour les directeurs. WordPress réduit déjà les images
+ * Taille maximale pour les présidents. WordPress réduit déjà les images
  * de plus de 2560 px ; ce plafond protège surtout l'espace disque de l'hébergement.
  */
 add_filter( 'upload_size_limit', function ( int $taille ): int {
-	return cdje38_core_est_limite_a_son_club() ? min( $taille, CDJE38_CORE_TAILLE_MAX_DIRECTEUR ) : $taille;
+	return cdje38_core_est_limite_a_son_club() ? min( $taille, CDJE38_CORE_TAILLE_MAX_PRESIDENT ) : $taille;
 } );
 
 /**
@@ -55,8 +55,8 @@ add_action( 'add_attachment', function ( int $attachment_id ) {
 } );
 
 /**
- * Arguments de requête qui limitent la médiathèque au club du directeur.
- * Sans club, le directeur ne voit que ses propres fichiers.
+ * Arguments de requête qui limitent la médiathèque au club du président.
+ * Sans club, le président ne voit que ses propres fichiers.
  */
 function cdje38_core_limiter_requete_media( array $args ): array {
 	if ( ! cdje38_core_est_limite_a_son_club() ) {
@@ -92,7 +92,7 @@ add_action( 'pre_get_posts', function ( WP_Query $query ) {
 } );
 
 /**
- * Droits sur un fichier : un directeur peut modifier et supprimer les fichiers
+ * Droits sur un fichier : un président peut modifier et supprimer les fichiers
  * de son club, quel que soit le compte qui les a téléversés, et aucun autre.
  */
 add_filter( 'map_meta_cap', function ( array $caps, string $cap, int $user_id, array $args ): array {

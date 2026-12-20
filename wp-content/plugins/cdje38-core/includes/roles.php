@@ -1,36 +1,24 @@
 <?php
 /**
- * Rôle « Directeur de club » et rattachement d'un compte à son club.
- *
- * Les contenus appartiennent au club, pas au compte : un nouveau directeur
- * rattaché au même club retrouve tout ce que son prédécesseur a publié.
- * Le rattachement est la méta utilisateur _cdje_club_id.
- *
- * Droits de départ : ceux d'un auteur WordPress (téléverser des fichiers,
- * publier des actualités). Les droits sur les clubs et les événements
- * s'ajouteront avec leurs types de contenu (docs/architecture.md).
- *
  * @package CDJE38_Core
  */
 
 defined( 'ABSPATH' ) || exit;
 
-const CDJE38_CORE_ROLE_DIRECTEUR = 'cdje_directeur';
+const CDJE38_CORE_ROLE_PRESIDENT = 'cdje_president';
 
-/**
- * Version des rôles : l'augmenter à chaque changement de droits pour que
- * cdje38_core_installer_roles() les réenregistre au prochain chargement.
- */
-const CDJE38_CORE_ROLES_VERSION = '1';
+const CDJE38_CORE_ROLES_VERSION = '2';
 
-/**
- * Crée ou met à jour le rôle. Appelée à l'activation et après une mise à jour.
- */
 function cdje38_core_installer_roles(): void {
-	remove_role( CDJE38_CORE_ROLE_DIRECTEUR );
+	foreach ( get_users( array( 'role' => 'cdje_directeur' ) ) as $ancien ) {
+		$ancien->set_role( CDJE38_CORE_ROLE_PRESIDENT );
+	}
+	remove_role( 'cdje_directeur' );
+
+	remove_role( CDJE38_CORE_ROLE_PRESIDENT );
 	add_role(
-		CDJE38_CORE_ROLE_DIRECTEUR,
-		__( 'Directeur de club', 'cdje38-core' ),
+		CDJE38_CORE_ROLE_PRESIDENT,
+		__( 'Président de club', 'cdje38-core' ),
 		array(
 			'read'                   => true,
 			'upload_files'           => true,
@@ -41,6 +29,7 @@ function cdje38_core_installer_roles(): void {
 			'delete_published_posts' => true,
 		)
 	);
+
 	update_option( 'cdje38_core_roles_version', CDJE38_CORE_ROLES_VERSION );
 }
 
@@ -50,18 +39,11 @@ add_action( 'init', function () {
 	}
 } );
 
-/**
- * ID du club d'un utilisateur, 0 s'il n'est rattaché à aucun club.
- */
 function cdje38_core_club_utilisateur( int $user_id = 0 ): int {
 	return (int) get_user_meta( $user_id ?: get_current_user_id(), '_cdje_club_id', true );
 }
 
-/**
- * Vrai si l'utilisateur ne voit que les contenus de son club
- * (directeur de club), faux pour les administrateurs.
- */
 function cdje38_core_est_limite_a_son_club( int $user_id = 0 ): bool {
 	$user = get_userdata( $user_id ?: get_current_user_id() );
-	return $user && in_array( CDJE38_CORE_ROLE_DIRECTEUR, (array) $user->roles, true ) && ! user_can( $user, 'edit_others_posts' );
+	return $user && in_array( CDJE38_CORE_ROLE_PRESIDENT, (array) $user->roles, true ) && ! user_can( $user, 'edit_others_posts' );
 }
