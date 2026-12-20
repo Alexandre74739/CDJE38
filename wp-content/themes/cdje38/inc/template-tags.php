@@ -169,6 +169,58 @@ function cdje38_icone( string $nom ): void {
 	);
 }
 
+add_filter(
+	'nav_menu_item_id',
+	function ( $id_element, $element, $arguments ) {
+		return empty( $arguments->cdje38_tiroir ) ? $id_element : '';
+	},
+	10,
+	3
+);
+
+function cdje38_dernier_parent_tiroir( ?int $nouvel_id = null ): int {
+	static $id_parent = 0;
+	if ( null !== $nouvel_id ) {
+		$id_parent = $nouvel_id;
+	}
+	return $id_parent;
+}
+
+add_filter(
+	'walker_nav_menu_start_el',
+	function ( $sortie, $element, $profondeur, $arguments ) {
+		if ( empty( $arguments->cdje38_tiroir ) || 0 !== $profondeur || ! in_array( 'menu-item-has-children', (array) $element->classes, true ) ) {
+			return $sortie;
+		}
+		cdje38_dernier_parent_tiroir( (int) $element->ID );
+		ob_start();
+		cdje38_icone( 'plus' );
+		$icone = ob_get_clean();
+		return $sortie . sprintf(
+			'<button class="tiroir__deplier" type="button" aria-expanded="false" aria-controls="tiroir-sous-menu-%1$d" aria-label="%2$s">%3$s</button>',
+			(int) $element->ID,
+			esc_attr( sprintf( __( 'Afficher les pages de la rubrique %s', 'cdje38' ), $element->title ) ),
+			$icone // phpcs:ignore WordPress.Security.EscapeOutput -- icône fixe du thème.
+		);
+	},
+	10,
+	4
+);
+
+add_filter(
+	'nav_menu_submenu_attributes',
+	function ( $attributs, $arguments ) {
+		if ( empty( $arguments->cdje38_tiroir ) ) {
+			return $attributs;
+		}
+		$attributs['id']     = 'tiroir-sous-menu-' . cdje38_dernier_parent_tiroir();
+		$attributs['hidden'] = 'hidden';
+		return $attributs;
+	},
+	10,
+	2
+);
+
 function cdje38_case_damier( string $teinte, int $colonne, int $ligne, int $taille ): string {
 	return sprintf(
 		'<rect class="damier-entete__case--%1$s" x="%2$d" y="%3$d" width="%4$d" height="%4$d"/>',
