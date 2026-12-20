@@ -14,9 +14,17 @@ add_action( 'wp_enqueue_scripts', function () {
 	);
 
 	wp_enqueue_script(
+		'motion',
+		CDJE38_THEME_URI . '/assets/js/vendor/motion/motion.js',
+		array(),
+		'15.0.3',
+		array( 'strategy' => 'defer', 'in_footer' => true )
+	);
+
+	wp_enqueue_script(
 		'cdje38-main',
 		CDJE38_THEME_URI . '/assets/js/main.js',
-		array(),
+		array( 'motion' ),
 		CDJE38_THEME_VERSION,
 		array( 'strategy' => 'defer', 'in_footer' => true )
 	);

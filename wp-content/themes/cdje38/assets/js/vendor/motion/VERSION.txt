@@ -1,0 +1,5 @@
+Motion 15.0.3 (https://motion.dev), licence MIT (LICENSE.md).
+Fichier : dist/motion.js du paquet npm « motion », copié sans modification.
+Expose l'objet global Motion (Motion.animate...). Utilisé par assets/js/main.js.
+Mise à jour : télécharger https://registry.npmjs.org/motion/-/motion-<version>.tgz,
+remplacer motion.js et LICENSE.md, changer la version ici et dans inc/assets.php.
