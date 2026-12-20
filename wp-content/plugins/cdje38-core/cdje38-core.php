@@ -33,6 +33,7 @@ require CDJE38_CORE_DIR . 'includes/roles.php';
 require CDJE38_CORE_DIR . 'includes/media.php';
 require CDJE38_CORE_DIR . 'includes/svg.php';
 require CDJE38_CORE_DIR . 'includes/comments.php';
+require CDJE38_CORE_DIR . 'includes/acces.php';
 
 /**
  * Activation : crée le rôle « Président de club » et met à jour les règles de réécriture.

@@ -146,6 +146,7 @@ Inspiration : la planche du logo. Aplats de couleur francs, grands titres très 
 - Bouton secondaire : fond blanc, contour 2 px bleu royal, texte bleu royal. Survol : fond bleu royal, texte blanc.
 - Badges de cadence et de licence : fond vercorin, texte royal. Un seul badge doré par carte au maximum (ex. « FIDE »).
 - Rubrique active du menu : texte bleu royal, filet doré de 2 px dessous.
+- Aucun compte sur le site public : connexion, fiches, documents et réglages se gèrent dans l'administration de WordPress.
 - Cartes d'événement : fond blanc sur section vercorin, date en étiquette Figtree 700, titre en Figtree 700.
 - Proportions à respecter sur une page : blanc 50 %, vercorin 20 %, bleu royal 20 %, bleu ciel 7 %, doré 3 %.
 - Affiches de tournoi : toujours en entier (`object-fit: contain`), jamais recadrées.

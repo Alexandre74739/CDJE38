@@ -7,7 +7,7 @@ Modèle de données et gabarits du site. À mettre à jour à chaque décision v
 | Élément | Où | Pourquoi |
 | --- | --- | --- |
 | Types de contenu, taxonomies, champs | `cdje38-core` | Les données survivent à un changement de thème |
-| Rôle « Président de club » et droits | `cdje38-core` | Idem |
+| Rôle « Président de club », niveaux d'accès et droits | `cdje38-core` | Idem |
 | Notification e-mail à chaque publication | `cdje38-core` | Logique métier |
 | Formulaire de contact (traitement) | `cdje38-core` | Pas d'extension tierce, RGPD maîtrisé |
 | Gabarits, styles, logos, polices | `cdje38` (thème) | Affichage seulement |
@@ -75,9 +75,19 @@ Pages WordPress gérées par les administrateurs (un tableau par compétition). 
 | Rôle | Base | Peut |
 | --- | --- | --- |
 | `administrator` | WordPress | Tout |
+| `subscriber` | WordPress (« Abonné », appelé utilisateur sur le site) | Lire les pages réservées aux comptes connectés. Pas d'accès à l'administration de WordPress. |
 | `cdje_president` | créé par l'extension (« Président de club ») | Modifier **sa** fiche club, créer, modifier et publier des événements et actualités **de son club**, téléverser des fichiers. Rien d'autre. |
 
 Lien compte / club : méta utilisateur `_cdje_club_id`. Les contenus portent `_cdje_club_id`, pas l'auteur : un nouveau président rattaché au même club retrouve tout l'historique. Les droits sont vérifiés par un filtre `map_meta_cap` qui compare le club du contenu et celui de l'utilisateur.
+
+### Niveaux d'accès aux pages
+
+`cdje38-core/includes/acces.php`. Quatre niveaux, chacun voit ce que voient les précédents : visiteur < utilisateur (compte connecté) < président de club (capacité `cdje_espace_club`, donnée aussi aux administrateurs) < administrateur (`manage_options`).
+
+- Méta de page `_cdje_acces` : `utilisateur`, `president` ou `admin` (vide : tout le monde). Boîte « Accès » dans l'éditeur, visible des administrateurs seulement. Les sous-pages héritent du niveau de leurs parentes.
+- Page réservée : visiteur renvoyé vers la connexion puis ramené sur la page ; compte sans le niveau : gabarit `acces-refuse.php` du thème, code 403, `noindex`.
+- Pages interdites retirées des menus, de la recherche, des flux, de l'API REST (liste et accès direct) et du plan du site.
+- Après connexion : comportement de WordPress (administration). Tout se gère dans l'administration de WordPress, le site public n'affiche ni compte ni menu de compte.
 
 ## Notifications
 

@@ -7,6 +7,8 @@ defined( 'ABSPATH' ) || exit;
 
 const CDJE38_CORE_ROLE_PRESIDENT = 'cdje_president';
 
+const CDJE38_CORE_CAP_ESPACE_CLUB = 'cdje_espace_club';
+
 const CDJE38_CORE_ROLES_VERSION = '2';
 
 function cdje38_core_installer_roles(): void {
@@ -20,15 +22,21 @@ function cdje38_core_installer_roles(): void {
 		CDJE38_CORE_ROLE_PRESIDENT,
 		__( 'Président de club', 'cdje38-core' ),
 		array(
-			'read'                   => true,
-			'upload_files'           => true,
-			'edit_posts'             => true,
-			'edit_published_posts'   => true,
-			'publish_posts'          => true,
-			'delete_posts'           => true,
-			'delete_published_posts' => true,
+			'read'                      => true,
+			'upload_files'              => true,
+			'edit_posts'                => true,
+			'edit_published_posts'      => true,
+			'publish_posts'             => true,
+			'delete_posts'              => true,
+			'delete_published_posts'    => true,
+			CDJE38_CORE_CAP_ESPACE_CLUB => true,
 		)
 	);
+
+	$admin = get_role( 'administrator' );
+	if ( $admin ) {
+		$admin->add_cap( CDJE38_CORE_CAP_ESPACE_CLUB );
+	}
 
 	update_option( 'cdje38_core_roles_version', CDJE38_CORE_ROLES_VERSION );
 }
