@@ -1,0 +1,184 @@
+# CDJE38 : site du Comité Départemental du Jeu d'Échecs de l'Isère
+
+Refonte de l'ancien blog Blogger (cd-isere-echecs.blogspot.com) en un site qui centralise l'information échiquéenne du département. Réalisé par Fablioo (Alexandre-Philippe Perez).
+
+Ce fichier sert de référence pour l'identité visuelle et les règles du projet. Respecte-le pour toute page, tout composant et tout style.
+
+## Le projet en bref
+
+- Public : joueurs, parents, écoles et clubs de l'Isère.
+- Trois rôles :
+  - **Administrateur** (3 personnes du comité) : gère tout le site, les documents, le palmarès, les clubs et les comptes directeurs.
+  - **Directeur de club** (un compte par club) : modifie la fiche de son club et publie ses annonces et événements, sans validation. Chaque publication envoie une notification à cdjeisere@gmail.com.
+  - **Visiteur** : consulte et utilise le formulaire de contact.
+- Les contenus appartiennent au **club**, pas au compte : un nouveau directeur retrouve l'historique de son prédécesseur.
+- Rubriques : Accueil, Actualités, Agenda, Clubs, Compétitions (palmarès, circuit rapides jeunes, règlements), Le comité (présentation, documents, contact).
+- Une annonce de tournoi est saisie une seule fois et apparaît dans les actualités, l'agenda et la fiche du club. Champs : titre, club, dates, lieu, cadence (classique, rapide, blitz), homologation (non homologué, Elo FFE, FIDE), licence requise (A, B, aucune), affiche, PDF, lien d'inscription, informations. Appariements et résultats s'ajoutent après coup.
+- Fiche club : adresse, horaires, contact, carte (OpenStreetMap), bouton vers le site du club, prochains événements.
+- Utilisateurs bénévoles et non techniques : l'administration doit rester simple.
+- Le comité doit être autonome à 100 % : code propre, documenté, reprenable par un autre développeur.
+
+## Stack
+
+WordPress avec un thème sur mesure, et les fonctionnalités métier (clubs, événements, rôles) dans une extension séparée `cdje38-core`, pour que les données survivent à un changement de thème. Hébergement mutualisé Ionos (8 à 10 € par mois).
+
+## Contraintes RGPD
+
+- Aucun cookie tiers, aucun outil de statistiques, donc pas de bandeau de consentement.
+- Polices **hébergées sur le serveur** (pas d'appel à Google Fonts).
+- Carte via OpenStreetMap, sans clé ni traceur.
+- Formulaire de contact : nom, e-mail, objet, message. Rien de plus.
+- Pas de commentaires sous les articles.
+
+## Couleurs
+
+| Nom | Hex | Rôle |
+| --- | --- | --- |
+| Bleu royal | `#002654` | Couleur principale : titres, menu, boutons, pied de page, bandeau d'accueil |
+| Bleu ciel | `#50A1CC` | Aplats, illustrations, survols, focus |
+| Vercorin | `#EEF3F9` | Fonds de blocs, cartes, sections alternées |
+| Charbon | `#1E1E1E` | Texte courant |
+| Doré | `#E2BC12` | Accent rare : badge, filet, élément mis en avant |
+| Blanc | `#FFFFFF` | Fond principal |
+
+```css
+:root {
+  --royal: #002654;
+  --ciel: #50A1CC;
+  --vercorin: #EEF3F9;
+  --charbon: #1E1E1E;
+  --dore: #E2BC12;
+  --blanc: #FFFFFF;
+  --filigrane: #1D4C86;
+}
+```
+
+### Contrastes (WCAG AA)
+
+Autorisé pour du texte :
+- royal sur blanc (14.9), royal sur vercorin (13.4)
+- charbon sur blanc (16.7), charbon sur vercorin (14.9)
+- blanc sur royal (14.9)
+- doré sur royal (8.1), royal sur doré (8.1)
+- royal sur ciel (5.2), charbon sur ciel (5.8)
+
+Interdit pour du texte :
+- ciel sur blanc (2.9), blanc sur ciel (2.9)
+- doré sur blanc (1.8), blanc sur doré (1.8)
+
+Le bleu ciel et le doré sont des couleurs de décor. Un lien dans un paragraphe est en bleu royal, souligné.
+
+## Typographie
+
+Deux polices seulement, auto-hébergées en woff2 (`@fontsource/rammetto-one`, `@fontsource/figtree`), jamais chargées depuis Google. Pas de troisième police.
+
+| Rôle | Police | Graisse | Site | Interligne |
+| --- | --- | --- | --- | --- |
+| Grand titre (H1) | Rammetto One | 400 (déjà très grasse) | 40 px (28 px mobile) | 1.1 |
+| Titre de section (H2) | Rammetto One | 400 | 24 px | 1.2 |
+| Intertitre, titre de carte (H3) | Figtree | 700 | 20 px | 1.3 |
+| Texte courant | Figtree | 400 | 16 px | 1.6 |
+| Bouton, menu | Figtree | 600 | 15 px | 1 |
+| Étiquette, date | Figtree | 700, capitales, `letter-spacing: .12em` | 12 px | 1.3 |
+
+- Rammetto One est très large : titres courts (six ou sept mots maximum), jamais en capitales.
+- Polices de secours : `"Rammetto One", "Arial Black", sans-serif` et `"Figtree", Arial, sans-serif`.
+- Le nom complet sous le logo fait partie du dessin du logo : sa police n'est pas réutilisée ailleurs.
+
+## Logos
+
+Les logos sont dans la **médiathèque WordPress** (Médias), pas dans le code. Chaque version existe en charbon (`#1E1E1E`), noir et blanc, soit 12 fichiers SVG, plus l'icône du site en PNG. Ne jamais les modifier : pour une autre taille ou un PNG, exporter depuis le SVG.
+
+| Version | Charbon | Noir | Blanc |
+| --- | --- | --- | --- |
+| Primaire, avec le nom complet sous le trait | `primaire.svg` | `primaire-noir.svg` | `primaire-blanc.svg` |
+| Réduit horizontal | `horizontal.svg` | `horizontal-noir.svg` | `horizontal-blanc.svg` |
+| Réduit empilé (CD / JE / 38) | `reduit.svg` | `reduit-noir.svg` | `reduit-blanc.svg` |
+| Favicon (CD / JE) | `favicon.svg` | `favicon-noir.svg` | `favicon-blanc.svg` |
+
+Charbon sur fond clair (blanc, vercorin, doré), noir pour une impression en une couleur, blanc sur fond foncé (bleu royal, bleu ciel, charbon). L'icône du site (`favicon-512.png`) est le favicon blanc sur tuile bleu ciel aux coins arrondis ; WordPress en tire les tailles 32, 180 et 192 px.
+
+SVG en médiathèque : l'extension `cdje38-core` les réserve aux administrateurs et nettoie chaque fichier avec la bibliothèque enshrined/svg-sanitize (celle de l'extension Safe SVG) ; un SVG impossible à nettoyer est refusé.
+
+Quel logo, à quel endroit du site :
+
+| Endroit | Fichier | Réglage | Consigne |
+| --- | --- | --- | --- |
+| En-tête, toutes les pages | `horizontal.svg` | Personnaliser > Identité du site > Logo | En haut à gauche, 32 px de haut (24 px mobile), lien vers l'accueil |
+| Pied de page | `primaire-blanc.svg` | Personnaliser > Identité du site > Logo du pied de page | Sur fond bleu royal, 200 px de large |
+| Favicon et icône d'application | `favicon-512.png` | Personnaliser > Identité du site > Icône du site | Favicon blanc sur tuile bleu ciel |
+| Image de partage (Open Graph) | `reduit-blanc.svg` | À faire | Centré sur fond bleu royal, 1200 × 630 px |
+| Page « Le comité », mentions légales | `primaire.svg` | Bloc Image de la page | En tête de la présentation |
+
+Les pièces d'échecs sont découpées en creux dans les lettres : elles prennent la couleur du fond. Ne jamais poser le logo sur une photo chargée ou un motif.
+
+Règles :
+- Jamais étiré, pivoté, recoloré, ni avec ombre ou contour.
+- Version claire sur fond foncé, version foncée sur fond clair.
+- Espace libre autour du logo : au moins la hauteur du pion du D.
+- Tailles minimales : primaire 240 px de large, horizontal 100 px, réduit empilé 48 px. En dessous de 240 px, passer au réduit horizontal.
+- Toujours un `alt="CDJE38, Comité Départemental du Jeu d'Échecs de l'Isère"`.
+
+## Médiathèque
+
+La médiathèque WordPress est l'espace où l'équipe dépose ses fichiers pour les afficher sur le site. Elle n'est jamais versionnée (`wp-content/uploads/` dans `.gitignore`) et se sauvegarde avec le site.
+
+| Rôle | Peut téléverser | Voit et modifie |
+| --- | --- | --- |
+| Administrateur | Tous les types, dont SVG | Tous les fichiers |
+| Directeur de club | JPG, PNG, WebP, PDF, 10 Mo maximum | Les fichiers de son club, y compris ceux de son prédécesseur |
+
+- Chaque fichier téléversé par un directeur est rattaché à son club (méta `_cdje_club_id`). Le filtrage couvre la grille, la vue liste et l'API REST.
+- Les images de plus de 2560 px sont réduites par WordPress. Les affiches s'affichent avec la taille `cdje38-affiche` (800 × 1600 px, jamais recadrée).
+- Les pages de fichier joint sont désactivées : un lien vers un média ouvre le fichier.
+
+## Style d'interface
+
+Inspiration : la planche du logo. Aplats de couleur francs, grands titres très gras, peu d'effets.
+
+- Sections pleine largeur en aplats (royal, vercorin, blanc) plutôt que des cartes flottantes.
+- Rayons d'angle : 3 px pour les boutons, 2 px pour les badges, 4 px pour les cartes.
+- Bordures : 1 px `#D5DDE8` pour les cartes, 2 px bleu royal pour le bouton secondaire.
+- Ombres : aucune au repos. Au survol d'une carte cliquable seulement : `0 8px 24px -8px rgb(0 38 84 / .25)`.
+- Filigrane : uniquement le **38** ou le **CD** du réduit empilé, recolorés en `#1D4C86`, agrandis et recadrés par un bord des grands aplats bleu royal, avec au moins une pièce entière lisible. Un seul par écran, jamais sous le texte. Fichiers recadrés : `fili-38.svg`, `fili-cd.svg`.
+- Filet doré (1 à 2 px) : rubrique active, en-tête des documents, signature e-mail. Seule décoration hors logo.
+- Bouton principal : fond bleu royal, texte blanc, Figtree 600. Survol : fond bleu ciel, texte charbon.
+- Bouton secondaire : fond blanc, contour 2 px bleu royal, texte bleu royal. Survol : fond bleu royal, texte blanc.
+- Badges de cadence et de licence : fond vercorin, texte royal. Un seul badge doré par carte au maximum (ex. « FIDE »).
+- Rubrique active du menu : texte bleu royal, filet doré de 2 px dessous.
+- Cartes d'événement : fond blanc sur section vercorin, date en étiquette Figtree 700, titre en Figtree 700.
+- Proportions à respecter sur une page : blanc 50 %, vercorin 20 %, bleu royal 20 %, bleu ciel 7 %, doré 3 %.
+- Affiches de tournoi : toujours en entier (`object-fit: contain`), jamais recadrées.
+- Codes, dates et chiffres techniques (cadence, Elo) peuvent passer en police mono si besoin, avec parcimonie.
+- Mobile d'abord. Cibles tactiles de 44 px minimum. Focus clavier visible (contour bleu ciel 2 px).
+- Pas de dégradés, pas d'illustrations génériques, pas d'icônes décoratives superflues.
+
+## Rédaction
+
+- Français simple et direct, vouvoiement pour le public. L'information pratique d'abord (date, lieu, cadence, inscription).
+- Pas de tiret long « — » ni de point médian « · ». Le tiret court ne sert qu'aux listes et aux mots composés.
+- Dates au format « samedi 14 mars 2027 », heures « 9 h 30 ».
+
+## Contacts
+
+- Comité : cdjeisere@gmail.com
+- Prestataire : Fablioo, [fablioo.com](https://fablioo.com)
+
+## Arborescence du dépôt
+
+```
+docs/                               Charte graphique (PDF), architecture.md
+wp-content/themes/cdje38/           Thème sur mesure (affichage uniquement)
+  assets/fonts/                     Rammetto One et Figtree en woff2 (licence SIL OFL)
+  assets/css/main.css               Variables, typographie, composants
+  inc/                              Fonctions du thème découpées par sujet
+wp-content/plugins/cdje38-core/     Extension métier : clubs, événements, rôles, notifications
+```
+
+Le thème ne déclare aucune donnée. Tout ce qui doit survivre à un changement de thème (types de contenu, champs, rôles) vit dans `cdje38-core`. Le détail du modèle de données est dans [docs/architecture.md](docs/architecture.md).
+
+## Démarrer en local
+
+1. Site Local (by Flywheel) `cdje38`, racine `app/public`.
+2. Activer l'extension **CDJE38 Core** (indispensable pour les SVG en médiathèque), puis le thème **CDJE38**.
+3. Réglages > Permaliens : « Titre de la publication » (nécessaire pour les URL des clubs et événements).

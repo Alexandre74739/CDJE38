@@ -1,0 +1,32 @@
+# Convention WordPress : on ne versionne que le code sur mesure.
+# Tout est ignoré, puis le code du projet est réautorisé (liste blanche).
+# Le cœur WordPress s'installe avec WordPress, les contenus se sauvegardent avec le site.
+
+/*
+!/.gitignore
+!/README.md
+!/docs/
+
+!/wp-content/
+/wp-content/*
+!/wp-content/themes/
+/wp-content/themes/*
+!/wp-content/themes/cdje38/
+!/wp-content/plugins/
+/wp-content/plugins/*
+!/wp-content/plugins/cdje38-core/
+
+# Médiathèque (logos, affiches, PDF) : contenu du comité, jamais versionné.
+# Sauvegardée avec le site, chaque semaine, vers le Google Drive du comité.
+/wp-content/uploads/
+
+# Secrets : identifiants de base de données et clés de WordPress.
+wp-config.php
+.env
+
+# Fichiers système et d'éditeur
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

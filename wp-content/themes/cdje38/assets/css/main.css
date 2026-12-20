@@ -1,0 +1,514 @@
+/*
+ * CDJE38 : styles du site.
+ * Source des valeurs : README.md et docs/CDJE38_Charte_graphique.pdf.
+ *
+ * 1. Polices
+ * 2. Variables
+ * 3. Base
+ * 4. Typographie
+ * 5. Mise en page
+ * 6. Composants : boutons, badges, cartes, filet doré
+ * 7. En-tête et menu
+ * 8. Pied de page
+ */
+
+/* 1. Polices (auto-hébergées, licence SIL OFL) ---------------------------- */
+
+@font-face {
+	font-family: "Rammetto One";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../fonts/rammetto-one-latin-400-normal.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: "Rammetto One";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../fonts/rammetto-one-latin-ext-400-normal.woff2") format("woff2");
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: "Figtree";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../fonts/figtree-latin-400-normal.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: "Figtree";
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url("../fonts/figtree-latin-600-normal.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: "Figtree";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("../fonts/figtree-latin-700-normal.woff2") format("woff2");
+	unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+	font-family: "Figtree";
+	font-style: normal;
+	font-weight: 400;
+	font-display: swap;
+	src: url("../fonts/figtree-latin-ext-400-normal.woff2") format("woff2");
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: "Figtree";
+	font-style: normal;
+	font-weight: 600;
+	font-display: swap;
+	src: url("../fonts/figtree-latin-ext-600-normal.woff2") format("woff2");
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+@font-face {
+	font-family: "Figtree";
+	font-style: normal;
+	font-weight: 700;
+	font-display: swap;
+	src: url("../fonts/figtree-latin-ext-700-normal.woff2") format("woff2");
+	unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+/* 2. Variables ------------------------------------------------------------ */
+
+:root {
+	/* Palette */
+	--royal: #002654;
+	--ciel: #50A1CC;
+	--vercorin: #EEF3F9;
+	--charbon: #1E1E1E;
+	--dore: #E2BC12;
+	--blanc: #FFFFFF;
+	--filigrane: #1D4C86;
+	--bordure: #D5DDE8;
+
+	/* Polices */
+	--font-titre: "Rammetto One", "Arial Black", sans-serif;
+	--font-texte: "Figtree", Arial, sans-serif;
+
+	/* Rayons */
+	--rayon-bouton: 3px;
+	--rayon-badge: 2px;
+	--rayon-carte: 4px;
+
+	/* Ombre au survol d'une carte cliquable, jamais au repos */
+	--ombre-survol: 0 8px 24px -8px rgb(0 38 84 / .25);
+
+	/* Mise en page */
+	--largeur: 1200px;
+	--marge: clamp(16px, 4vw, 32px);
+	--cible: 44px;
+}
+
+/* 3. Base ----------------------------------------------------------------- */
+
+*,
+*::before,
+*::after {
+	box-sizing: border-box;
+}
+
+html {
+	-webkit-text-size-adjust: 100%;
+}
+
+body {
+	margin: 0;
+	background: var(--blanc);
+	color: var(--charbon);
+	font-family: var(--font-texte);
+	font-size: 16px;
+	font-weight: 400;
+	line-height: 1.6;
+}
+
+img,
+svg,
+video {
+	max-width: 100%;
+	height: auto;
+}
+
+/* Lien dans un paragraphe : bleu royal, souligné */
+a {
+	color: var(--royal);
+	text-decoration: underline;
+	text-underline-offset: .15em;
+}
+
+/* Focus clavier visible : contour bleu ciel 2 px */
+:focus-visible {
+	outline: 2px solid var(--ciel);
+	outline-offset: 2px;
+}
+
+.screen-reader-text {
+	position: absolute !important;
+	width: 1px;
+	height: 1px;
+	overflow: hidden;
+	clip: rect(1px, 1px, 1px, 1px);
+	white-space: nowrap;
+}
+
+.skip-link:focus {
+	position: fixed;
+	top: 8px;
+	left: 8px;
+	z-index: 1000;
+	width: auto;
+	height: auto;
+	clip: auto;
+	padding: 12px 16px;
+	background: var(--blanc);
+	color: var(--royal);
+}
+
+/* 4. Typographie ---------------------------------------------------------- */
+
+/* Rammetto One : une seule graisse, titres courts, jamais en capitales */
+h1,
+.h1 {
+	margin: 0 0 .5em;
+	color: var(--royal);
+	font-family: var(--font-titre);
+	font-size: 28px;
+	font-weight: 400;
+	line-height: 1.1;
+	text-transform: none;
+}
+
+h2,
+.h2 {
+	margin: 1.5em 0 .5em;
+	color: var(--royal);
+	font-family: var(--font-titre);
+	font-size: 24px;
+	font-weight: 400;
+	line-height: 1.2;
+	text-transform: none;
+}
+
+h3,
+.h3 {
+	margin: 1.25em 0 .5em;
+	color: var(--royal);
+	font-family: var(--font-texte);
+	font-size: 20px;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+@media (min-width: 768px) {
+	h1,
+	.h1 {
+		font-size: 40px;
+	}
+}
+
+/* Étiquette, date : Figtree 700, capitales, 12 px */
+.etiquette {
+	font-family: var(--font-texte);
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.3;
+	letter-spacing: .12em;
+	text-transform: uppercase;
+}
+
+/* 5. Mise en page --------------------------------------------------------- */
+
+.conteneur {
+	width: 100%;
+	max-width: var(--largeur);
+	margin-inline: auto;
+	padding-inline: var(--marge);
+}
+
+/* Sections pleine largeur en aplats */
+.section {
+	padding-block: clamp(40px, 6vw, 80px);
+}
+
+.section--vercorin {
+	background: var(--vercorin);
+}
+
+.section--royal {
+	background: var(--royal);
+	color: var(--blanc);
+}
+
+.section--royal h1,
+.section--royal h2,
+.section--royal h3,
+.section--royal a {
+	color: var(--blanc);
+}
+
+/* Filigrane : un seul par écran, sur bleu royal, jamais sous le texte */
+.section--filigrane {
+	position: relative;
+	overflow: hidden;
+}
+
+.section--filigrane > .filigrane {
+	position: absolute;
+	inset-block: 0;
+	right: 0;
+	height: 100%;
+	width: auto;
+	pointer-events: none;
+}
+
+.section--filigrane > .conteneur {
+	position: relative;
+}
+
+/* 6. Composants ----------------------------------------------------------- */
+
+/* Boutons */
+.bouton {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-height: var(--cible);
+	padding: 12px 20px;
+	border: 2px solid var(--royal);
+	border-radius: var(--rayon-bouton);
+	background: var(--royal);
+	color: var(--blanc);
+	font-family: var(--font-texte);
+	font-size: 15px;
+	font-weight: 600;
+	line-height: 1;
+	text-decoration: none;
+	cursor: pointer;
+	transition: background-color .15s, color .15s, border-color .15s;
+}
+
+.bouton:hover {
+	border-color: var(--ciel);
+	background: var(--ciel);
+	color: var(--charbon);
+}
+
+.bouton--secondaire {
+	background: var(--blanc);
+	color: var(--royal);
+}
+
+.bouton--secondaire:hover {
+	border-color: var(--royal);
+	background: var(--royal);
+	color: var(--blanc);
+}
+
+/* Badges : cadence, homologation, licence */
+.badge {
+	display: inline-block;
+	padding: 4px 8px;
+	border-radius: var(--rayon-badge);
+	background: var(--vercorin);
+	color: var(--royal);
+	font-size: 12px;
+	font-weight: 700;
+	line-height: 1.3;
+}
+
+/* Un seul badge doré par carte au maximum */
+.badge--dore {
+	background: var(--dore);
+	color: var(--royal);
+}
+
+/* Cartes : fond blanc sur section vercorin, pas d'ombre au repos */
+.carte {
+	display: flex;
+	flex-direction: column;
+	border: 1px solid var(--bordure);
+	border-radius: var(--rayon-carte);
+	background: var(--blanc);
+	overflow: hidden;
+}
+
+.carte--cliquable {
+	transition: box-shadow .2s;
+}
+
+.carte--cliquable:hover {
+	box-shadow: var(--ombre-survol);
+}
+
+.carte__corps {
+	padding: 20px;
+}
+
+.carte__titre {
+	margin: 4px 0 8px;
+	font-size: 20px;
+	font-weight: 700;
+}
+
+/* Affiches de tournoi : toujours en entier */
+.affiche {
+	width: 100%;
+	background: var(--vercorin);
+	object-fit: contain;
+}
+
+/* Filet doré : seule décoration hors logo */
+.filet-dore {
+	height: 2px;
+	border: 0;
+	background: var(--dore);
+}
+
+/* 7. En-tête et menu ------------------------------------------------------ */
+
+.entete {
+	position: relative;
+	border-bottom: 1px solid var(--bordure);
+	background: var(--blanc);
+}
+
+.entete__barre {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 24px;
+	min-height: 72px;
+}
+
+/* Logo horizontal : 24 px mobile, 32 px bureau */
+.entete__logo {
+	display: inline-flex;
+	padding-block: 10px;
+}
+
+.entete__logo img {
+	display: block;
+	width: auto;
+	height: 24px;
+}
+
+@media (min-width: 768px) {
+	.entete__logo img {
+		height: 32px;
+	}
+}
+
+.menu-bascule {
+	min-width: var(--cible);
+	min-height: var(--cible);
+	border: 0;
+	background: none;
+	color: var(--royal);
+	font: 600 15px/1 var(--font-texte);
+	cursor: pointer;
+}
+
+.menu-principal {
+	display: none;
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.menu-principal.est-ouvert {
+	display: block;
+	position: absolute;
+	inset-inline: 0;
+	top: 72px;
+	z-index: 50;
+	padding: 8px var(--marge) 16px;
+	border-bottom: 1px solid var(--bordure);
+	background: var(--blanc);
+}
+
+.menu-principal a {
+	display: flex;
+	align-items: center;
+	min-height: var(--cible);
+	color: var(--royal);
+	font-size: 15px;
+	font-weight: 600;
+	text-decoration: none;
+}
+
+/* Rubrique active : filet doré de 2 px dessous */
+.menu-principal .current-menu-item > a,
+.menu-principal .current-menu-ancestor > a,
+.menu-principal .current_page_item > a {
+	box-shadow: inset 0 -2px 0 var(--dore);
+}
+
+@media (min-width: 960px) {
+	.menu-bascule {
+		display: none;
+	}
+
+	.menu-principal,
+	.menu-principal.est-ouvert {
+		display: flex;
+		position: static;
+		gap: 28px;
+		padding: 0;
+		border: 0;
+	}
+}
+
+/* 8. Pied de page --------------------------------------------------------- */
+
+.pied {
+	padding-block: 48px 32px;
+	background: var(--royal);
+	color: var(--blanc);
+}
+
+.pied a {
+	color: var(--blanc);
+}
+
+.pied__logo {
+	display: block;
+	width: 200px;
+	height: auto;
+}
+
+.pied__menu {
+	display: flex;
+	flex-wrap: wrap;
+	gap: 8px 24px;
+	margin: 32px 0 0;
+	padding: 0;
+	list-style: none;
+}
+
+.pied__menu a {
+	display: inline-flex;
+	align-items: center;
+	min-height: var(--cible);
+}
+
+/* Nom du site affiché si aucun logo n'est choisi dans la médiathèque */
+.logo-texte {
+	color: var(--royal);
+	font-family: var(--font-titre);
+	font-size: 20px;
+	text-decoration: none;
+}
+
+.pied .logo-texte {
+	color: var(--blanc);
+}

@@ -1,0 +1,3 @@
+enshrined/svg-sanitize 1.1.1 (https://github.com/darylldoyle/svg-sanitizer), GPL-2.0-or-later.
+Copié sans modification (sauf retrait de src/svg-scanner.php, outil en ligne de commande).
+Mise à jour : remplacer src/ par celui de la dernière version publiée.
