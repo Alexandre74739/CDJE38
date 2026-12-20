@@ -1,9 +1,5 @@
 <?php
 /**
- * Chargement des styles, scripts, polices et favicon.
- *
- * Polices auto-hébergées (assets/fonts), jamais de Google Fonts.
- *
  * @package CDJE38
  */
 
@@ -26,9 +22,6 @@ add_action( 'wp_enqueue_scripts', function () {
 	);
 } );
 
-/**
- * Précharge les deux polices les plus utilisées pour éviter le saut de texte.
- */
 add_action( 'wp_head', function () {
 	$fonts = array( 'rammetto-one-latin-400-normal.woff2', 'figtree-latin-400-normal.woff2' );
 	foreach ( $fonts as $font ) {
@@ -39,7 +32,3 @@ add_action( 'wp_head', function () {
 	}
 }, 1 );
 
-/*
- * Favicon : géré par WordPress (Personnaliser > Identité du site > Icône du site),
- * fichier « Icône du site CDJE38 » de la médiathèque.
- */
