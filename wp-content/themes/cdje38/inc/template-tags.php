@@ -168,3 +168,111 @@ function cdje38_icone( string $nom ): void {
 		$traces[ $nom ] // phpcs:ignore WordPress.Security.EscapeOutput -- tracés fixes du thème.
 	);
 }
+
+function cdje38_case_damier( string $teinte, int $colonne, int $ligne, int $taille ): string {
+	return sprintf(
+		'<rect class="damier-entete__case--%1$s" x="%2$d" y="%3$d" width="%4$d" height="%4$d"/>',
+		$teinte,
+		$colonne * $taille,
+		$ligne * $taille,
+		$taille
+	);
+}
+
+function cdje38_teinte_damier( string $graine ): string {
+	$teintes = array( 'royal', 'filigrane', 'ciel', 'vercorin', 'royal', 'filigrane', 'ciel' );
+	return $teintes[ crc32( $graine ) % count( $teintes ) ];
+}
+
+function cdje38_case_tiree( string $graine, float $probabilite, bool $en_damier, bool $clairseme ): bool {
+	$tirage = ( crc32( $graine ) % 1000 ) / 1000;
+	if ( $tirage >= $probabilite ) {
+		return false;
+	}
+	return ! ( $clairseme && ! $en_damier && $tirage > $probabilite * 0.5 );
+}
+
+function cdje38_damier_entete(): void {
+	$colonnes        = 40;
+	$bordure         = 24;
+	$lignes          = 6;
+	$taille          = 20;
+	$debut_citation  = 15;
+	$lignes_citation = array( 1, 4 );
+	$cases           = '';
+
+	for ( $colonne = 0; $colonne < $colonnes + $bordure; $colonne++ ) {
+		for ( $ligne = 0; $ligne < $lignes; $ligne++ ) {
+			if ( $colonne >= $colonnes ) {
+				$teinte = $colonnes === $colonne ? 'ciel' : cdje38_teinte_damier( "plein-$colonne-$ligne" );
+				$cases .= cdje38_case_damier( $teinte, $colonne, $ligne, $taille );
+				continue;
+			}
+
+			if ( $colonne >= $debut_citation && $ligne >= $lignes_citation[0] && $ligne <= $lignes_citation[1] ) {
+				continue;
+			}
+
+			$avancee     = $colonne / ( $colonnes - 1 );
+			$probabilite = $avancee > 0.36 ? 0.86 : pow( $avancee / 0.36, 1.8 ) * 0.8 + ( $ligne / ( $lignes - 1 ) ) * 0.12 - 0.05;
+
+			if ( cdje38_case_tiree( "case-$colonne-$ligne", $probabilite, 0 === ( $colonne + $ligne ) % 2, $avancee <= 0.36 ) ) {
+				$cases .= cdje38_case_damier( cdje38_teinte_damier( "teinte-$colonne-$ligne" ), $colonne, $ligne, $taille );
+			}
+		}
+	}
+
+	$hauteur_citation = ( $lignes_citation[1] - $lignes_citation[0] + 1 ) * $taille;
+	$haut_citation    = $lignes_citation[0] * $taille;
+	$bord_droit       = $colonnes * $taille - 30;
+
+	$citation = sprintf(
+		'<rect class="damier-entete__case--royal" x="%1$d" y="%2$d" width="%3$d" height="%4$d"/><text class="damier-entete__citation" text-anchor="end"><tspan x="%5$d" y="%6$d">%7$s <tspan class="damier-entete__fort">%8$s</tspan> %9$s</tspan><tspan x="%5$d" y="%10$d">%11$s<tspan class="damier-entete__fort">%12$s</tspan></tspan></text>',
+		$debut_citation * $taille,
+		$haut_citation,
+		( $colonnes - $debut_citation ) * $taille,
+		$hauteur_citation,
+		$bord_droit,
+		$haut_citation + 35,
+		esc_html( mb_strtoupper( __( 'Le plus grand', 'cdje38' ) ) ),
+		esc_html( mb_strtoupper( __( 'échec', 'cdje38' ) ) ),
+		esc_html( mb_strtoupper( __( 'est de ne pas', 'cdje38' ) ) ),
+		$haut_citation + 63,
+		esc_html( mb_strtoupper( __( 'avoir le courage d’', 'cdje38' ) ) ),
+		esc_html( mb_strtoupper( __( 'oser', 'cdje38' ) ) )
+	);
+
+	printf(
+		'<svg class="damier-entete damier-entete--droite" viewBox="0 0 %1$d %2$d" preserveAspectRatio="xMaxYMax slice" role="img" aria-label="%3$s" focusable="false">%4$s%5$s</svg>',
+		( $colonnes + $bordure ) * $taille,
+		$lignes * $taille,
+		esc_attr__( 'Le plus grand échec est de ne pas avoir le courage d’oser', 'cdje38' ),
+		$cases, // phpcs:ignore WordPress.Security.EscapeOutput -- cases générées ci-dessus.
+		$citation // phpcs:ignore WordPress.Security.EscapeOutput -- textes échappés ci-dessus.
+	);
+}
+
+function cdje38_damier_entete_gauche(): void {
+	$colonnes = 24;
+	$lignes   = 6;
+	$taille   = 20;
+	$cases    = '';
+
+	for ( $colonne = 0; $colonne < $colonnes; $colonne++ ) {
+		for ( $ligne = 0; $ligne < $lignes; $ligne++ ) {
+			$eloignement = 1 - $colonne / ( $colonnes - 1 );
+			$probabilite = pow( $eloignement, 1.4 ) * 0.95 + ( $ligne / ( $lignes - 1 ) ) * 0.08 - 0.06;
+
+			if ( cdje38_case_tiree( "gauche-$colonne-$ligne", $probabilite, 0 === ( $colonne + $ligne ) % 2, $eloignement < 0.6 ) ) {
+				$cases .= cdje38_case_damier( cdje38_teinte_damier( "teinte-gauche-$colonne-$ligne" ), $colonne, $ligne, $taille );
+			}
+		}
+	}
+
+	printf(
+		'<svg class="damier-entete damier-entete--gauche" viewBox="0 0 %1$d %2$d" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false">%3$s</svg>',
+		$colonnes * $taille,
+		$lignes * $taille,
+		$cases // phpcs:ignore WordPress.Security.EscapeOutput -- cases générées ci-dessus.
+	);
+}
