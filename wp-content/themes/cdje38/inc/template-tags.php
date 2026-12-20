@@ -40,6 +40,22 @@ function cdje38_logo_pied(): void {
 	cdje38_logo( (int) get_theme_mod( 'cdje38_logo_pied' ), array( 'class' => 'pied__logo' ) );
 }
 
+function cdje38_filigrane( string $classe ): void {
+	$id  = (int) get_theme_mod( 'cdje38_filigrane' );
+	$url = $id ? wp_get_attachment_url( $id ) : false;
+	if ( ! $url ) {
+		return;
+	}
+	$meta = wp_get_attachment_metadata( $id );
+	printf(
+		'<img class="%s" src="%s" alt="" aria-hidden="true" width="%d" height="%d" loading="lazy">',
+		esc_attr( $classe ),
+		esc_url( $url ),
+		(int) ( $meta['width'] ?? 0 ),
+		(int) ( $meta['height'] ?? 0 )
+	);
+}
+
 add_action( 'customize_register', function ( WP_Customize_Manager $wp_customize ) {
 	$wp_customize->add_setting(
 		'cdje38_logo_pied',
@@ -80,11 +96,36 @@ add_action( 'customize_register', function ( WP_Customize_Manager $wp_customize 
 			)
 		)
 	);
+
+	$wp_customize->add_setting(
+		'cdje38_filigrane',
+		array(
+			'sanitize_callback' => 'absint',
+		)
+	);
+	$wp_customize->add_control(
+		new WP_Customize_Media_Control(
+			$wp_customize,
+			'cdje38_filigrane',
+			array(
+				'label'       => __( 'Filigrane', 'cdje38' ),
+				'description' => __( 'Le 38 du réduit empilé, en #1D4C86 (fili-38.svg). Décor du bandeau bleu de l\'en-tête et du menu mobile.', 'cdje38' ),
+				'section'     => 'title_tagline',
+				'mime_type'   => 'image',
+				'priority'    => 9,
+			)
+		)
+	);
 } );
 
 function cdje38_date_longue( string $ymd ): string {
 	$timestamp = strtotime( $ymd );
 	return $timestamp ? wp_date( 'l j F Y', $timestamp ) : '';
+}
+
+function cdje38_filigrane_url(): string {
+	$id = (int) get_theme_mod( 'cdje38_filigrane' );
+	return $id ? (string) wp_get_attachment_url( $id ) : '';
 }
 
 function cdje38_logo_entete(): void {

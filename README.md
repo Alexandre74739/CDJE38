@@ -141,7 +141,7 @@ Inspiration : la planche du logo. Aplats de couleur francs, grands titres très 
 - Rayons d'angle : 3 px pour les boutons, 2 px pour les badges, 4 px pour les cartes.
 - Bordures : 1 px `#D5DDE8` pour les cartes, 2 px bleu royal pour le bouton secondaire.
 - Ombres : aucune au repos. Au survol d'une carte cliquable seulement : `0 8px 24px -8px rgb(0 38 84 / .25)`.
-- Filigrane : uniquement le **38** ou le **CD** du réduit empilé, recolorés en `#1D4C86`, agrandis et recadrés par un bord des grands aplats bleu royal, avec au moins une pièce entière lisible. Un seul par écran, jamais sous le texte. Fichiers recadrés : `fili-38.svg`, `fili-cd.svg`.
+- Filigrane : uniquement le **38** ou le **CD** du réduit empilé, recolorés en `#1D4C86`, agrandis et recadrés par un bord des grands aplats bleu royal, avec au moins une pièce entière lisible. Un seul par écran, jamais sous le texte. Fichiers recadrés : `fili-38.svg` (en médiathèque, réglage Personnaliser > Identité du site > Filigrane), `fili-cd.svg` (à créer).
 - Filet doré (1 à 2 px) : rubrique active, en-tête des documents, signature e-mail. Seule décoration hors logo.
 - Bouton principal : fond bleu royal, texte blanc, Figtree 600. Survol : fond bleu ciel, texte charbon.
 - Bouton secondaire : fond blanc, contour 2 px bleu royal, texte bleu royal. Survol : fond bleu royal, texte blanc.
