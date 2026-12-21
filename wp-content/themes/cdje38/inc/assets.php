@@ -28,6 +28,16 @@ add_action( 'wp_enqueue_scripts', function () {
 		CDJE38_THEME_VERSION,
 		array( 'strategy' => 'defer', 'in_footer' => true )
 	);
+
+	if ( is_front_page() ) {
+		wp_enqueue_script(
+			'cdje38-bandeau-accueil',
+			CDJE38_THEME_URI . '/assets/js/bandeau-accueil.js',
+			array( 'motion' ),
+			CDJE38_THEME_VERSION,
+			array( 'strategy' => 'defer', 'in_footer' => true )
+		);
+	}
 } );
 
 add_action( 'wp_head', function () {

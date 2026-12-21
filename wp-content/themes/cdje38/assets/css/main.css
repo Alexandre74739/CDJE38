@@ -920,6 +920,141 @@ h3,
   color: var(--ciel);
 }
 
+body:has(.bandeau) #contenu {
+  padding-top: 0;
+}
+
+.bandeau {
+  padding-block: calc(var(--entete-espace) + 16px) 0;
+}
+
+.bandeau__texte {
+  max-width: 760px;
+}
+
+.bandeau__titre {
+  margin: 0 0 12px;
+}
+
+.bandeau__accroche {
+  margin: 0 0 12px;
+}
+
+.bandeau__accroche--detail {
+  display: none;
+}
+
+@media (min-width: 768px) {
+  .bandeau__accroche--detail {
+    display: block;
+  }
+}
+
+.bandeau__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 20px;
+}
+
+.bandeau {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  padding-bottom: 24px;
+}
+
+.admin-bar .bandeau {
+  min-height: calc(100svh - 46px);
+}
+
+@media (min-width: 783px) {
+  .admin-bar .bandeau {
+    min-height: calc(100svh - 32px);
+  }
+}
+
+.bandeau__damier {
+  position: absolute;
+  inset: auto 0 0 auto;
+  max-width: none;
+  opacity: 0.08;
+  transform: scale(0.647);
+  transform-origin: 100% 100%;
+}
+
+@media (min-width: 1200px) {
+  .bandeau__damier {
+    transform: none;
+  }
+}
+
+.bandeau__grille {
+  position: relative;
+  display: grid;
+  gap: 16px;
+  align-items: center;
+}
+
+.bandeau__visuel {
+  order: -1;
+  position: relative;
+  display: grid;
+  place-items: center;
+  min-height: 0;
+}
+
+.bandeau__visuel > * {
+  grid-area: 1 / 1;
+}
+
+.bandeau__logo {
+  display: block;
+  width: auto;
+  height: min(15svh, 140px);
+  position: relative;
+  z-index: 1;
+  overflow: visible;
+}
+
+.bandeau__logo path {
+  transform-box: fill-box;
+  transform-origin: 50% 50%;
+}
+
+@media (min-width: 1024px) {
+  .bandeau__grille {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
+    gap: 64px;
+  }
+
+  .bandeau__logo {
+    height: min(44svh, 380px);
+  }
+
+  .bandeau__visuel {
+    order: 0;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .js .bandeau:not(.est-joue) [data-entree],
+  .js .bandeau:not(.est-joue) .bandeau__logo,
+  .js .bandeau:not(.est-joue) .bandeau__titre,
+  .js .bandeau:not(.est-joue) .bandeau__damier {
+    opacity: 0;
+    animation: bandeau-secours 0s 2.5s forwards;
+  }
+}
+
+@keyframes bandeau-secours {
+  to {
+    opacity: 1;
+  }
+}
 
 /* 7. Pied de page --------------------------------------------------------- */
 

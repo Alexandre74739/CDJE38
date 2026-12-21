@@ -58,6 +58,26 @@ function cdje38_filigrane( string $classe ): void {
 
 add_action( 'customize_register', function ( WP_Customize_Manager $wp_customize ) {
 	$wp_customize->add_setting(
+		'cdje38_logo_accueil',
+		array(
+			'sanitize_callback' => 'absint',
+		)
+	);
+	$wp_customize->add_control(
+		new WP_Customize_Media_Control(
+			$wp_customize,
+			'cdje38_logo_accueil',
+			array(
+				'label'       => __( "Logo animé de l'accueil", 'cdje38' ),
+				'description' => __( 'Réduit empilé charbon (reduit.svg), en SVG : ses lettres sont animées une à une.', 'cdje38' ),
+				'section'     => 'title_tagline',
+				'mime_type'   => 'image',
+				'priority'    => 9,
+			)
+		)
+	);
+
+	$wp_customize->add_setting(
 		'cdje38_logo_pied',
 		array(
 			'sanitize_callback' => 'absint',
@@ -121,6 +141,31 @@ add_action( 'customize_register', function ( WP_Customize_Manager $wp_customize 
 function cdje38_date_longue( string $ymd ): string {
 	$timestamp = strtotime( $ymd );
 	return $timestamp ? wp_date( 'l j F Y', $timestamp ) : '';
+}
+
+function cdje38_lien_rubrique( string $type_de_contenu, string $chemin_par_defaut ): string {
+	$lien = post_type_exists( $type_de_contenu ) ? get_post_type_archive_link( $type_de_contenu ) : false;
+	return $lien ? $lien : home_url( '/' . $chemin_par_defaut . '/' );
+}
+
+function cdje38_logo_accueil( string $classe ): void {
+	$id      = (int) get_theme_mod( 'cdje38_logo_accueil' );
+	$fichier = $id ? get_attached_file( $id ) : '';
+
+	if ( ! $fichier || 'image/svg+xml' !== get_post_mime_type( $id ) || ! is_readable( $fichier ) ) {
+		return;
+	}
+
+	$svg = (string) file_get_contents( $fichier );
+	$svg = (string) preg_replace( '/<svg\b[^>]*?\s(viewBox="[^"]*")[^>]*>/i', '<svg $1>', $svg, 1 );
+	$svg = (string) preg_replace(
+		'/<svg\b/i',
+		sprintf( '<svg class="%s" role="img" aria-label="%s" focusable="false"', esc_attr( $classe ), esc_attr( cdje38_logo_alt() ) ),
+		$svg,
+		1
+	);
+
+	echo $svg; // phpcs:ignore WordPress.Security.EscapeOutput -- SVG nettoyé au téléversement par cdje38-core.
 }
 
 function cdje38_filigrane_url(): string {
@@ -326,5 +371,37 @@ function cdje38_damier_entete_gauche(): void {
 		$colonnes * $taille,
 		$lignes * $taille,
 		$cases // phpcs:ignore WordPress.Security.EscapeOutput -- cases générées ci-dessus.
+	);
+}
+
+function cdje38_damier_bandeau(): void {
+	$colonnes = 96;
+	$lignes   = 48;
+	$taille   = 17;
+	$rangees  = '';
+
+	for ( $ligne = 0; $ligne < $lignes; $ligne++ ) {
+		$cases = '';
+		for ( $colonne = 0; $colonne < $colonnes; $colonne++ ) {
+			$vers_la_droite = $colonne / ( $colonnes - 1 );
+			$vers_le_bas    = $ligne / ( $lignes - 1 );
+
+
+			$probabilite = ( $vers_la_droite * 0.75 + pow( $vers_le_bas, 2.2 ) - 0.85 ) * 1.2;
+
+			if ( cdje38_case_tiree( "bandeau-$colonne-$ligne", $probabilite, 0 === ( $colonne + $ligne ) % 2, $probabilite < 0.5 ) ) {
+				$cases .= cdje38_case_damier( cdje38_teinte_damier( "teinte-bandeau-$colonne-$ligne" ), $colonne, $ligne, $taille );
+			}
+		}
+		if ( $cases ) {
+			$rangees .= '<g class="bandeau__rangee">' . $cases . '</g>';
+		}
+	}
+
+	printf(
+		'<svg class="bandeau__damier" width="%1$d" height="%2$d" viewBox="0 0 %1$d %2$d" shape-rendering="crispEdges" aria-hidden="true" focusable="false">%3$s</svg>',
+		$colonnes * $taille,
+		$lignes * $taille,
+		$rangees // phpcs:ignore WordPress.Security.EscapeOutput -- cases générées ci-dessus.
 	);
 }
