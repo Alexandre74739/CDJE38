@@ -325,9 +325,21 @@ h3,
 }
 
 .bouton:hover {
-  border-color: var(--ciel);
-  background: var(--ciel);
-  color: var(--charbon);
+  border-color: var(--filigrane);
+  background: var(--filigrane);
+  color: var(--blanc);
+}
+
+.bouton--dore {
+  border-color: var(--dore);
+  background: var(--dore);
+  color: var(--royal);
+}
+
+.bouton--dore:hover {
+  border-color: color-mix(in srgb, var(--dore) 70%, var(--blanc));
+  background: color-mix(in srgb, var(--dore) 70%, var(--blanc));
+  color: var(--royal);
 }
 
 .bouton--secondaire {
@@ -337,8 +349,8 @@ h3,
 
 .bouton--secondaire:hover {
   border-color: var(--royal);
-  background: var(--royal);
-  color: var(--blanc);
+  background: var(--vercorin);
+  color: var(--royal);
 }
 
 /* Badges : cadence, homologation, licence */
@@ -1018,11 +1030,6 @@ body:has(.bandeau) #contenu {
   position: relative;
   z-index: 1;
   overflow: visible;
-}
-
-.bandeau__logo path {
-  transform-box: fill-box;
-  transform-origin: 50% 50%;
 }
 
 @media (min-width: 1024px) {
