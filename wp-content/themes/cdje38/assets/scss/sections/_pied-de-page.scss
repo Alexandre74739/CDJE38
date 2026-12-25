@@ -1,0 +1,41 @@
+.pied {
+  padding-block: 48px 32px;
+  background: var(--royal-blue);
+  color: var(--white);
+
+  & a {
+    color: var(--white);
+  }
+
+  &__logo {
+    display: block;
+    width: 200px;
+    height: auto;
+  }
+
+  &__menu {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 24px;
+    margin: 32px 0 0;
+    padding: 0;
+    list-style: none;
+
+    & a {
+      display: inline-flex;
+      align-items: center;
+      min-height: var(--touch-target);
+    }
+  }
+
+  & .logo-texte {
+    color: var(--white);
+  }
+}
+
+.logo-texte {
+  color: var(--royal-blue);
+  font-family: var(--font-heading);
+  font-size: 20px;
+  text-decoration: none;
+}

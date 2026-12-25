@@ -1,0 +1,44 @@
+.conteneur {
+  width: 100%;
+  max-width: var(--max-width);
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+}
+
+.section {
+  padding-block: clamp(40px, 6vw, 80px);
+
+  &--vercorin {
+    background: var(--vercorin);
+  }
+
+  &--royal {
+    background: var(--royal-blue);
+    color: var(--white);
+
+    & h1,
+    & h2,
+    & h3,
+    & a {
+      color: var(--white);
+    }
+  }
+
+  &--filigrane {
+    position: relative;
+    overflow: hidden;
+
+    & > .filigrane {
+      position: absolute;
+      inset-block: 0;
+      right: 0;
+      height: 100%;
+      width: auto;
+      pointer-events: none;
+    }
+
+    & > .conteneur {
+      position: relative;
+    }
+  }
+}

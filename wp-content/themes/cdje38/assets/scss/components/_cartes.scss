@@ -1,0 +1,26 @@
+.carte {
+  display: flex;
+  flex-direction: column;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--white);
+  overflow: hidden;
+
+  &--cliquable {
+    transition: box-shadow 0.2s;
+
+    &:hover {
+      box-shadow: var(--shadow-hover);
+    }
+  }
+
+  &__corps {
+    padding: 20px;
+  }
+
+  &__titre {
+    margin: 4px 0 8px;
+    font-size: 20px;
+    font-weight: 700;
+  }
+}

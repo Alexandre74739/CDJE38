@@ -1,0 +1,17 @@
+.filet-dore {
+  height: 2px;
+  border: 0;
+  background: var(--gold);
+}
+
+.icone {
+  flex: none;
+  width: 24px;
+  height: 24px;
+}
+
+:root {
+  --header-space: 100px;
+  --shadow-header: 0 10px 30px -12px rgb(0 38 84 / 0.28);
+  --shadow-submenu: 0 18px 40px -14px rgb(0 38 84 / 0.45);
+}

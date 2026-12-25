@@ -1,0 +1,184 @@
+@use "../tools" as *;
+
+.tiroir {
+  position: fixed;
+  inset: 0;
+  width: 100%;
+  height: 100dvh;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  background: var(--royal-blue);
+  color: var(--white);
+  overflow: hidden;
+
+  @include from(560px) {
+    inset: 12px 12px 12px auto;
+    width: 420px;
+    height: calc(100dvh - 24px);
+    border-radius: var(--radius-card);
+  }
+
+  &.est-anime {
+    background: transparent;
+  }
+
+  &::backdrop {
+    background: rgb(30 30 30 / 0.45);
+  }
+
+  &__damier {
+    position: absolute;
+    inset: 0;
+    display: grid;
+  }
+
+  &__case {
+    background: var(--royal-blue);
+    outline: 1px solid var(--royal-blue);
+
+    &--sombre {
+      background: var(--watermark);
+      outline-color: var(--watermark);
+    }
+  }
+
+  &__filigrane {
+    flex: none;
+    align-self: flex-end;
+    width: auto;
+    height: 160px;
+    margin: auto -84px -28px 0;
+    padding-top: 32px;
+    box-sizing: content-box;
+    pointer-events: none;
+    transition: opacity 0.2s;
+  }
+
+  &.est-anime .tiroir__filigrane {
+    opacity: 0;
+  }
+
+  &__panneau {
+    position: relative;
+    z-index: 1;
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+    height: 100%;
+    padding: 12px 24px 28px;
+    overflow: hidden auto;
+    overscroll-behavior: contain;
+  }
+
+  &__haut {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 12px;
+  }
+
+  &__fermer {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--touch-target);
+    height: var(--touch-target);
+    margin-right: -10px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-card);
+    background: none;
+    color: var(--white);
+    cursor: pointer;
+    transition: color 0.15s;
+
+    &:hover {
+      color: var(--sky-blue);
+    }
+  }
+
+  &__menu,
+  &__menu .sub-menu {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__menu {
+    & > li {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+      border-bottom: 1px solid var(--watermark);
+    }
+
+    & a {
+      display: flex;
+      align-items: center;
+      min-width: 0;
+      color: var(--white);
+      text-decoration: none;
+      overflow-wrap: anywhere;
+      transition: color 0.15s;
+    }
+
+    & > li > a {
+      min-height: 54px;
+      font-family: var(--font-heading);
+      font-size: 20px;
+      line-height: 1.2;
+    }
+
+    & .sub-menu {
+      grid-column: 1 / -1;
+      overflow: hidden;
+    }
+
+    & .sub-menu > li:last-child {
+      padding-bottom: 14px;
+    }
+
+    & .sub-menu a {
+      min-height: var(--touch-target);
+      color: var(--vercorin);
+      font-size: 16px;
+      font-weight: 600;
+    }
+
+    & a:hover,
+    & .current-menu-item > a,
+    & .current-menu-ancestor > a {
+      color: var(--sky-blue);
+    }
+  }
+
+  &__deplier {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--touch-target);
+    height: var(--touch-target);
+    margin-right: -10px;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-card);
+    background: none;
+    color: var(--sky-blue);
+    cursor: pointer;
+
+    & .icone__vertical {
+      transform-origin: center;
+      transition: transform 0.2s;
+    }
+
+    &[aria-expanded="true"] .icone__vertical {
+      transform: rotate(90deg);
+    }
+  }
+}
+
+.tiroir-ouvert {
+  overflow: hidden;
+}

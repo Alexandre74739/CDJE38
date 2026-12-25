@@ -43,13 +43,13 @@ WordPress avec un thème sur mesure, et les fonctionnalités métier (clubs, év
 
 ```css
 :root {
-  --royal: #002654;
-  --ciel: #50A1CC;
+  --royal-blue: #002654;
+  --sky-blue: #50A1CC;
   --vercorin: #EEF3F9;
-  --charbon: #1E1E1E;
-  --dore: #FFC933;
-  --blanc: #FFFFFF;
-  --filigrane: #1D4C86;
+  --charcoal: #1E1E1E;
+  --gold: #FFC933;
+  --white: #FFFFFF;
+  --watermark: #1D4C86;
 }
 ```
 
@@ -138,7 +138,7 @@ La médiathèque WordPress est l'espace où l'équipe dépose ses fichiers pour 
 
 Inspiration : la planche du logo. Aplats de couleur francs, grands titres très gras, peu d'effets.
 
-- Sections pleine largeur en aplats (royal, vercorin, blanc) plutôt que des cartes flottantes. Contenu centré dans une colonne de 1440 px (`--largeur`), marges latérales de 16 à 32 px.
+- Sections pleine largeur en aplats (royal, vercorin, blanc) plutôt que des cartes flottantes. Contenu centré dans une colonne de 1440 px (`--max-width`), marges latérales de 16 à 32 px.
 - Rayons d'angle : 3 px pour les boutons, 2 px pour les badges, 4 px pour les cartes.
 - Bordures : 1 px `#D5DDE8` pour les cartes, 2 px bleu royal pour le bouton secondaire.
 - Boutons (`.bouton`) : bleu royal, doré (`.bouton--dore`, texte bleu royal) ou secondaire blanc bordé de bleu royal (`.bouton--secondaire`). Au survol, le bouton bleu royal passe en `#1D4C86` comme les onglets de l'en-tête, le doré s'éclaircit (mélange avec 30 % de blanc), le secondaire fonce sur fond vercorin.
@@ -149,7 +149,7 @@ Inspiration : la planche du logo. Aplats de couleur francs, grands titres très 
 - Bouton secondaire : fond blanc, contour 2 px bleu royal, texte bleu royal. Survol : fond bleu royal, texte blanc.
 - Pas de badges de cadence ou de licence sur les cartes (demande du 25 décembre 2026) : ces informations s'écrivent en texte, sur la fiche et dans l'agenda.
 - Aucun compte sur le site public : connexion, fiches, documents et réglages se gèrent dans l'administration de WordPress.
-- En-tête (jamais collant) : posé en `position: absolute` au-dessus du contenu (décalé sous la barre d'administration quand on est connecté), pour que le bandeau d'accueil passe dessous ; `#contenu` réserve sa hauteur par la variable `--entete-espace` (à mettre à 0 sur une page avec bandeau). Aucun doré, aucun bouton d'action. Avec un écran tactile ou sous 1024 px : carte blanche aux coins de 4 px avec ombre légère, logo réduit horizontal et icône burger. À la souris dès 1024 px : en-tête bord à bord (sans marge ni coins), contenu aligné sur la largeur du site (`--entete-debut`). En haut, le logo (primaire à 240 px dès 1200 px) et, à droite, un damier de cases (bleu royal, `#1D4C86`, bleu ciel, vercorin) dont le bloc de citation s'aligne sur le bord droit du contenu et dont les cases, toutes colorées, remplissent l'espace jusqu'au bord de l'écran ; hauteur de la bande égale à six cases (`--case-damier`), généré par `cdje38_damier_entete()`, sans animation ; un second damier (`cdje38_damier_entete_gauche()`), dense au bord de l'écran et clairsemé vers le logo, équilibre la gauche ; toutes les couleurs de la charte sauf le doré ; un bloc bleu royal aligné sur la grille y porte la citation « Le plus grand échec est de ne pas avoir le courage d'oser » (Figtree 600 en capitales blanches, « échec » et « oser » en Figtree 700 bleu ciel, apostrophe typographique), lue par les lecteurs d'écran grâce au `aria-label` du SVG. En bas, une barre bleu royal d'onglets pleine hauteur (Figtree 700 14 px en capitales espacées, angles droits) : survol sur `#1D4C86`, rubrique active en bleu royal sur bleu ciel, inchangée au survol. Au survol ou au clavier, l'onglet d'une rubrique à sous-pages prend le même survol que les autres et son sous-menu blanc (même composant, même largeur de 232 px pour toutes les rubriques) s'ouvre dans son prolongement, aligné à gauche ; il reste ouvert un court instant quand la souris le quitte et se referme avec Échap.
+- En-tête (jamais collant) : posé en `position: absolute` au-dessus du contenu (décalé sous la barre d'administration quand on est connecté), pour que le bandeau d'accueil passe dessous ; `#contenu` réserve sa hauteur par la variable `--header-space` (à mettre à 0 sur une page avec bandeau). Aucun doré, aucun bouton d'action. Avec un écran tactile ou sous 1024 px : carte blanche aux coins de 4 px avec ombre légère, logo réduit horizontal et icône burger. À la souris dès 1024 px : en-tête bord à bord (sans marge ni coins), contenu aligné sur la largeur du site (`--header-start`). En haut, le logo (primaire à 240 px dès 1200 px) et, à droite, un damier de cases (bleu royal, `#1D4C86`, bleu ciel, vercorin) dont le bloc de citation s'aligne sur le bord droit du contenu et dont les cases, toutes colorées, remplissent l'espace jusqu'au bord de l'écran ; hauteur de la bande égale à six cases (`--checker-cell`), généré par `cdje38_damier_entete()`, sans animation ; un second damier (`cdje38_damier_entete_gauche()`), dense au bord de l'écran et clairsemé vers le logo, équilibre la gauche ; toutes les couleurs de la charte sauf le doré ; un bloc bleu royal aligné sur la grille y porte la citation « Le plus grand échec est de ne pas avoir le courage d'oser » (Figtree 600 en capitales blanches, « échec » et « oser » en Figtree 700 bleu ciel, apostrophe typographique), lue par les lecteurs d'écran grâce au `aria-label` du SVG. En bas, une barre bleu royal d'onglets pleine hauteur (Figtree 700 14 px en capitales espacées, angles droits) : survol sur `#1D4C86`, rubrique active en bleu royal sur bleu ciel, inchangée au survol. Au survol ou au clavier, l'onglet d'une rubrique à sous-pages prend le même survol que les autres et son sous-menu blanc (même composant, même largeur de 232 px pour toutes les rubriques) s'ouvre dans son prolongement, aligné à gauche ; il reste ouvert un court instant quand la souris le quitte et se referme avec Échap.
 - Concept de l'en-tête, le damier : le damier de cases du haut et le tiroir du menu mobile (plein écran sous 560 px, 420 px de large au-dessus), qui se remplit case par case en damier bleu royal et `#1D4C86` depuis le coin du bouton, puis affiche les rubriques. Les sous-pages restent repliées et s'ouvrent avec le bouton « + » de leur rubrique ; celle de la page en cours est dépliée d'office. Les icônes remplacent un texte (menu, fermer, déplier), jamais à côté d'un texte.
 - Animations : bibliothèque Motion (motion.dev), auto-hébergée dans `assets/js/vendor/motion/`. Courtes (moins de 0,3 s), coupées si le visiteur demande moins d'animations (`prefers-reduced-motion`).
 - Bandeau d'accueil (groupe de blocs `bandeau` de la page « Accueil », logo par le bloc `cdje38/logo-anime`) : fond blanc, texte à gauche (H1, deux phrases, bouton principal « Voir les prochains tournois » et secondaire « Trouver un club »), favicon charbon à droite (au-dessus du texte sous 1024 px), choisi dans Personnaliser > Identité du site > Logo animé de l'accueil (`favicon.svg`) et inséré en SVG par `cdje38_logo_accueil()`. Fond en pixels de damier à peine visibles (`cdje38_damier_bandeau()`, mêmes teintes que l'en-tête, cases de 17 px comme l'en-tête, 11 px sous 1200 px, opacité 8 %), clairsemés et calés en bas à droite. Animation (`assets/js/bandeau-accueil.js`, accueil seulement, coupée avec `prefers-reduced-motion`) : le titre, les paragraphes et les boutons glissent depuis la gauche l'un après l'autre, le damier se pose rangée par rangée depuis le bas, les lettres du logo partent du centre, petites et invisibles, et rejoignent leur place en spirale, chacune avec son nombre de tours, son sens et sa durée. Le bandeau tient dans la hauteur de l'écran (`100svh`, en-tête compris) ; sous 768 px, le second paragraphe est masqué pour y tenir.
@@ -184,12 +184,32 @@ Inspiration : la planche du logo. Aplats de couleur francs, grands titres très 
 docs/                               Charte graphique (PDF), architecture.md
 wp-content/themes/cdje38/           Thème sur mesure (affichage uniquement)
   assets/fonts/                     Rammetto One et Figtree en woff2 (licence SIL OFL)
-  assets/css/main.css               Variables, typographie, composants
+  assets/scss/                      Sources des styles en SCSS (à modifier)
+    main.scss                       Assemble les partiels dans l'ordre
+    _tools.scss                    Points de rupture et mixins
+    base/                           Polices, variables CSS, base, typographie, mise en page
+    components/                     Boutons, champs, cartes, semi-hero, affiche agrandie
+    sections/                       En-tête, tiroir, bandeau, comité, prochains tournois, pied de page
+    pages/                          Contenu des pages, agenda, fiche événement
+  assets/css/main.css               CSS compilé depuis assets/scss (ne pas modifier à la main)
   inc/                              Fonctions du thème découpées par sujet
 wp-content/plugins/cdje38-core/     Extension métier : clubs, événements, rôles, notifications
 ```
 
 Le thème ne déclare aucune donnée. Tout ce qui doit survivre à un changement de thème (types de contenu, champs, rôles) vit dans `cdje38-core`. Le détail du modèle de données est dans [docs/architecture.md](docs/architecture.md).
+
+## Styles en SCSS
+
+Les styles s'écrivent dans `wp-content/themes/cdje38/assets/scss/`, jamais directement dans `assets/css/main.css`, qui est le fichier compilé chargé par WordPress et versionné avec ses sources. La compilation passe par l'extension VS Code « Live Sass Compiler » (glenn2223.live-sass), réglée dans `.vscode/settings.json` : elle surveille `main.scss` dès l'ouverture du projet et réécrit `assets/css/main.css` à chaque enregistrement, en CSS étendu, sans carte de sources ni préfixes ajoutés. Si la surveillance est coupée, cliquer sur « Watch Sass » dans la barre d'état.
+
+Conventions :
+
+- un partiel par composant, section ou page, rangé dans `base/`, `components/`, `sections/` ou `pages/`, puis ajouté dans `main.scss` à sa place (l'ordre compte pour la cascade) ;
+- imbrication BEM : tout ce qui concerne un bloc est écrit dans ce bloc (`&__element`, `&--modificateur`, `&:hover`, `&::before`), ainsi que ses media queries ;
+- points de rupture par les mixins de `_tools.scss` : `@include from($tablet)` (768 px), `from($desktop)` (1024 px), `from($wide)` (1200 px), `until($tablet)` (767 px et moins), `reduced-motion` ; un partiel qui s'en sert commence par `@use "../tools" as *;` ;
+- variables CSS et SCSS, mixins et dossiers nommés en anglais (`--royal-blue`, `--gutter`, `$desktop`, `from()`) ; seul `--vercorin` garde le nom de la charte ; les couleurs passent toujours par ces variables, définies dans `base/_variables.scss` ;
+- pas de commentaires, comme dans le reste du code ;
+- mise en forme avec Prettier (Alt + Maj + F), comme le JS et le JSON.
 
 ## Démarrer en local
 

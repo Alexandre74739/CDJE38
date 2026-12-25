@@ -1,0 +1,154 @@
+@use "../tools" as *;
+
+.comite {
+  margin: 0;
+  padding-block: clamp(48px, 7vw, 96px);
+  background: var(--vercorin);
+
+  & .comite__grille {
+    display: grid;
+    gap: 48px;
+    align-items: center;
+
+    @include from($desktop) {
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+      gap: 80px;
+      align-items: stretch;
+    }
+  }
+
+  &__texte {
+    & > h2 {
+      margin-top: 0;
+    }
+
+    & > p {
+      max-width: 620px;
+      margin: 0 0 16px;
+    }
+
+    & > h2,
+    & > p {
+      @include until($tablet) {
+        margin-inline: auto;
+        text-align: center;
+      }
+    }
+  }
+
+  &__mission {
+    position: relative;
+    min-height: 64px;
+    margin: 28px 0;
+    padding-left: 84px;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+    }
+
+    &::before {
+      top: 0;
+      left: 0;
+      width: 64px;
+      height: 64px;
+      background: var(--royal-blue);
+    }
+
+    &::after {
+      top: 17px;
+      left: 17px;
+      width: 30px;
+      height: 30px;
+      background: var(--white);
+      -webkit-mask: var(--mission-icon) center / contain no-repeat;
+      mask: var(--mission-icon) center / contain no-repeat;
+      --mission-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 4h8v8H4zM12 12h8v8h-8z'/%3E%3C/svg%3E");
+    }
+
+    &--trophee {
+      &::after {
+        --mission-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M8 4h8v5a4 4 0 0 1-8 0V4z'/%3E%3Cpath d='M8 6H5a3 3 0 0 0 3 4M16 6h3a3 3 0 0 1-3 4'/%3E%3Cpath d='M12 13v4M8 20h8M9.5 17h5'/%3E%3C/svg%3E");
+      }
+    }
+
+    &--ecole {
+      &::after {
+        --mission-icon: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 9l10-5 10 5-10 5z'/%3E%3Cpath d='M6 11v5c0 1.5 2.7 3 6 3s6-1.5 6-3v-5'/%3E%3Cpath d='M22 9v5'/%3E%3C/svg%3E");
+      }
+    }
+
+    & > h3 {
+      margin: 4px 0 6px;
+      color: var(--royal-blue);
+      font-family: var(--font-body);
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    & > p {
+      margin: 0;
+    }
+  }
+
+  & .comite__photos {
+    position: relative;
+    height: min(112vw, 560px);
+    margin: 0;
+
+    @include until($tablet) {
+      width: 100%;
+      max-width: 440px;
+      height: min(112vw, 500px);
+      margin-inline: auto;
+    }
+
+    @include from($desktop) {
+      height: auto;
+      min-height: 480px;
+    }
+  }
+
+  & .comite__photo {
+    margin: 0;
+    padding: 10px;
+    border: 1px solid var(--border);
+    background: var(--white);
+  }
+
+  & .comite__photo img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+  }
+
+  & .comite__photo--principale {
+    width: 64%;
+    height: 100%;
+
+    @include until($tablet) {
+      margin-left: 4%;
+    }
+  }
+
+  & .comite__photo--secondaire {
+    position: absolute;
+    top: 28%;
+    right: 8%;
+    width: 48%;
+    height: 56%;
+
+    @include until($tablet) {
+      right: 4%;
+    }
+  }
+}
+
+.js {
+  & .comite.est-en-attente .comite__texte > *,
+  & .comite.est-en-attente .comite__photo {
+    opacity: 0;
+  }
+}

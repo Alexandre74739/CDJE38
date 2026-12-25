@@ -1,0 +1,168 @@
+@use "../tools" as *;
+
+.agenda-outils {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  gap: 20px;
+  padding: clamp(20px, 3vw, 28px);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--white);
+
+  &__valider {
+    justify-self: start;
+  }
+
+  @include from($tablet) {
+    grid-template-columns: minmax(0, 2fr) minmax(240px, 1fr);
+    align-items: end;
+  }
+
+  & .choix-boutons {
+    @include from($tablet) {
+      grid-column: 1 / -1;
+    }
+  }
+}
+
+.js {
+  & .agenda-outils__valider {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(1px, 1px, 1px, 1px);
+  }
+}
+
+.agenda-page {
+  position: relative;
+  overflow: hidden;
+
+  & > .conteneur {
+    position: relative;
+  }
+}
+
+.agenda-outils-bande {
+  position: relative;
+  background: linear-gradient(to bottom, var(--vercorin) 50%, transparent 50%);
+}
+
+.agenda {
+  position: relative;
+  padding-block: 40px clamp(56px, 8vw, 112px);
+
+  &__compte {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0 20px;
+    align-items: center;
+    margin: 0 0 8px;
+    font-weight: 600;
+  }
+
+  &__autre-saison {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+    font-weight: 600;
+  }
+
+  &__annee {
+    margin: 40px 0 0;
+    color: var(--royal-blue);
+    font-family: var(--font-heading);
+    font-size: clamp(24px, 3vw, 32px);
+    line-height: 1;
+  }
+
+  & .nav-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    justify-content: center;
+    margin-top: 48px;
+  }
+
+  & .page-numbers {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--touch-target);
+    min-height: var(--touch-target);
+    padding: 0 14px;
+    border: 2px solid var(--border);
+    border-radius: var(--radius-button);
+    background: var(--white);
+    color: var(--royal-blue);
+    font-weight: 600;
+    text-decoration: none;
+    transition:
+      border-color 0.15s,
+      background-color 0.15s;
+  }
+
+  & a.page-numbers:hover {
+    border-color: var(--royal-blue);
+    background: var(--vercorin);
+  }
+
+  & .page-numbers.current {
+    border-color: var(--royal-blue);
+    background: var(--royal-blue);
+    color: var(--white);
+  }
+
+  & .page-numbers.dots {
+    border-color: transparent;
+  }
+
+  &__vide {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    max-width: 640px;
+    margin-top: 24px;
+    padding: 28px;
+    border-radius: var(--radius-card);
+    background: var(--vercorin);
+
+    & p {
+      margin: 0;
+    }
+  }
+}
+
+#agenda-resultats {
+  transition: opacity 0.2s;
+}
+
+#agenda-resultats[aria-busy="true"] {
+  opacity: 0.45;
+}
+
+.agenda-groupe {
+  margin-top: 28px;
+
+  &__mois {
+    display: flex;
+    gap: 16px;
+    align-items: center;
+    margin: 0 0 16px;
+    color: var(--royal-blue);
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+
+    &::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+  }
+}

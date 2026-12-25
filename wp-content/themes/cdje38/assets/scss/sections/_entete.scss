@@ -1,0 +1,335 @@
+@use "../tools" as *;
+
+#contenu {
+  padding-top: var(--header-space);
+}
+
+.entete {
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: 50;
+  padding: 12px var(--gutter) 0;
+
+  &__carte {
+    max-width: var(--max-width);
+    margin-inline: auto;
+    border-radius: var(--radius-card);
+    background: var(--white);
+    box-shadow: var(--shadow-header);
+
+    @media (min-width: 1024px) and (hover: hover) {
+      max-width: none;
+      border-radius: 0;
+    }
+  }
+
+  &__barre {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 8px 10px 16px;
+
+    @include from($tablet) {
+      padding: 10px 10px 10px 20px;
+    }
+
+    @media (min-width: 1024px) and (hover: hover) {
+      position: relative;
+      height: calc(var(--checker-cell) * 6);
+      padding: 6px 0 6px var(--header-start);
+      overflow: hidden;
+    }
+
+    @media (min-width: 1200px) and (hover: hover) {
+      height: calc(var(--checker-cell) * 6);
+    }
+  }
+
+  &__logo {
+    display: flex;
+    align-items: center;
+    min-height: var(--touch-target);
+    margin-right: auto;
+    text-decoration: none;
+
+    & picture {
+      display: contents;
+    }
+
+    @media (min-width: 1024px) and (hover: hover) {
+      position: relative;
+      z-index: 1;
+    }
+  }
+
+  &__logo-image {
+    display: block;
+    width: auto;
+    height: 32px;
+
+    @include from($tablet) {
+      height: 34px;
+    }
+
+    @media (min-width: 1200px) and (hover: hover) {
+      width: 240px;
+      height: auto;
+    }
+  }
+
+  &__bas {
+    display: none;
+
+    @media (min-width: 1024px) and (hover: hover) {
+      display: block;
+      padding-left: max(0px, calc(var(--header-start) - 20px));
+      background: var(--royal-blue);
+    }
+  }
+
+  &__bascule {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: var(--touch-target);
+    height: var(--touch-target);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-card);
+    background: none;
+    color: var(--royal-blue);
+    cursor: pointer;
+    transition: background-color 0.15s;
+
+    &:hover {
+      background: var(--vercorin);
+    }
+
+    & .icone {
+      width: 28px;
+      height: 28px;
+    }
+
+    @media (min-width: 1024px) and (hover: hover) {
+      display: none;
+    }
+  }
+
+  @include from($tablet) {
+    padding-top: 16px;
+  }
+
+  @media (min-width: 1024px) and (hover: hover) {
+    padding: 0;
+  }
+
+  &__menu,
+  &__menu .sub-menu {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  &__menu {
+    display: flex;
+    align-items: stretch;
+
+    & > li {
+      position: relative;
+    }
+
+    & > li > a {
+      display: flex;
+      align-items: center;
+      min-height: 52px;
+      padding-inline: 20px;
+      color: var(--white);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      line-height: 1;
+      text-decoration: none;
+      text-transform: uppercase;
+      white-space: nowrap;
+      transition:
+        background-color 0.15s,
+        color 0.15s;
+    }
+
+    & > li > a:hover,
+    & > li:focus-within > a {
+      background: var(--watermark);
+    }
+
+    & > .current-menu-item > a,
+    & > .current-menu-ancestor > a,
+    & > .current-menu-item > a:hover,
+    & > .current-menu-ancestor > a:hover,
+    & > .current-menu-item:focus-within > a,
+    & > .current-menu-ancestor:focus-within > a {
+      background: var(--sky-blue);
+      color: var(--royal-blue);
+    }
+
+    & .sub-menu {
+      position: absolute;
+      top: 100%;
+      left: 0;
+      width: 232px;
+      padding: 6px 0 8px;
+      border-radius: 0 0 var(--radius-card) var(--radius-card);
+      background: var(--white);
+      box-shadow: var(--shadow-submenu);
+      clip-path: inset(0 -40px -40px -40px);
+      opacity: 0;
+      visibility: hidden;
+      transition:
+        opacity 0.12s 0.12s,
+        visibility 0s 0.24s;
+    }
+
+    & > li:hover > .sub-menu,
+    & > li:focus-within > .sub-menu {
+      opacity: 1;
+      visibility: visible;
+      transition:
+        opacity 0.12s,
+        visibility 0s;
+    }
+
+    & .sub-menu a {
+      display: flex;
+      align-items: center;
+      min-height: 40px;
+      padding-inline: 20px;
+      color: var(--royal-blue);
+      font-size: 15px;
+      font-weight: 600;
+      text-decoration: none;
+      line-height: 1.3;
+      transition:
+        background-color 0.15s,
+        color 0.15s;
+    }
+
+    & .sub-menu a:hover,
+    & .sub-menu a:focus-visible {
+      background: var(--vercorin);
+    }
+
+    & .sub-menu .current-menu-item > a {
+      background: var(--vercorin);
+      font-weight: 700;
+    }
+
+    & :focus-visible {
+      outline-offset: -3px;
+    }
+  }
+
+  &.sous-menus-fermes .entete__menu .sub-menu {
+    opacity: 0;
+    visibility: hidden;
+  }
+}
+
+.admin-bar {
+  & .entete {
+    top: 46px;
+
+    @include from(783px) {
+      top: 32px;
+    }
+  }
+}
+
+.damier-entete {
+  display: none;
+
+  @media (min-width: 1024px) and (hover: hover) {
+    display: block;
+    position: absolute;
+    top: 0;
+    width: auto;
+    max-width: none;
+    height: 100%;
+  }
+
+  &--droite {
+    @media (min-width: 1024px) and (hover: hover) {
+      right: calc(var(--header-start) - 24 * var(--checker-cell));
+      aspect-ratio: 32 / 3;
+    }
+  }
+
+  &--gauche {
+    @media (min-width: 1024px) and (hover: hover) {
+      right: calc(100% - var(--header-start) + var(--checker-cell));
+      aspect-ratio: 4 / 1;
+    }
+  }
+
+  &__case {
+    &--royal {
+      fill: var(--royal-blue);
+    }
+
+    &--filigrane {
+      fill: var(--watermark);
+    }
+
+    &--ciel {
+      fill: var(--sky-blue);
+    }
+
+    &--vercorin {
+      fill: var(--vercorin);
+    }
+  }
+
+  &__citation {
+    fill: var(--white);
+    font-family: var(--font-body);
+    font-size: 21px;
+    font-weight: 600;
+    letter-spacing: 1px;
+  }
+
+  &__fort {
+    fill: var(--sky-blue);
+    font-weight: 700;
+  }
+}
+
+:root {
+  @include from($tablet) {
+    --header-space: 108px;
+  }
+
+  @media (min-width: 1024px) and (hover: hover) {
+    --header-space: 144px;
+    --header-start: max(
+      var(--gutter),
+      calc((100% - var(--max-width)) / 2 + var(--gutter))
+    );
+    --checker-cell: 11px;
+  }
+
+  @media (min-width: 1200px) and (hover: hover) {
+    --header-space: 184px;
+    --checker-cell: 17px;
+  }
+}
+
+.no-js {
+  & .entete__bas {
+    display: block;
+    background: var(--royal-blue);
+    overflow-x: auto;
+  }
+
+  & .entete__bascule,
+  & .entete__menu .sub-menu {
+    display: none;
+  }
+}

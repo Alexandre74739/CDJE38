@@ -1,0 +1,110 @@
+.bouton {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  padding: 12px 20px;
+  border: 2px solid var(--royal-blue);
+  border-radius: var(--radius-button);
+  background: var(--royal-blue);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+
+  &:hover {
+    border-color: var(--watermark);
+    background: var(--watermark);
+    color: var(--white);
+  }
+
+  &--dore {
+    border-color: var(--gold);
+    background: var(--gold);
+    color: var(--royal-blue);
+
+    &:hover {
+      border-color: color-mix(in srgb, var(--gold) 70%, var(--white));
+      background: color-mix(in srgb, var(--gold) 70%, var(--white));
+      color: var(--royal-blue);
+    }
+  }
+
+  &--secondaire {
+    background: var(--white);
+    color: var(--royal-blue);
+
+    &:hover {
+      border-color: var(--royal-blue);
+      background: var(--vercorin);
+      color: var(--royal-blue);
+    }
+  }
+}
+
+body .wp-block-button__link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: var(--touch-target);
+  padding: 12px 20px;
+  border: 2px solid var(--royal-blue);
+  border-radius: var(--radius-button);
+  background: var(--royal-blue);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  line-height: 1;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+}
+
+body .wp-block-button__link:hover {
+  border-color: var(--watermark);
+  background: var(--watermark);
+  color: var(--white);
+}
+
+body .wp-block-button.is-style-dore .wp-block-button__link {
+  border-color: var(--gold);
+  background: var(--gold);
+  color: var(--royal-blue);
+}
+
+body .wp-block-button.is-style-dore .wp-block-button__link:hover {
+  border-color: color-mix(in srgb, var(--gold) 70%, var(--white));
+  background: color-mix(in srgb, var(--gold) 70%, var(--white));
+  color: var(--royal-blue);
+}
+
+body
+  .wp-block-button.is-style-outline
+  .wp-block-button__link:not(.has-background) {
+  background: var(--white);
+  color: var(--royal-blue);
+}
+
+body
+  .wp-block-button.is-style-outline
+  .wp-block-button__link:not(.has-background):hover {
+  border-color: var(--royal-blue);
+  background: var(--vercorin);
+  color: var(--royal-blue);
+}
+
+body .wp-block-button.is-style-outline .wp-block-button__link {
+  padding: 12px 20px;
+  border-width: 2px;
+}

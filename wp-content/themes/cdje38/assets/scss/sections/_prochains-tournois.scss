@@ -1,0 +1,313 @@
+@use "../tools" as *;
+
+.tournois {
+  position: relative;
+  margin: 0;
+  padding-block: clamp(56px, 7vw, 96px);
+  background: var(--royal-blue);
+  color: var(--white);
+
+  & .tournois__grille {
+    display: flex;
+    flex-direction: column;
+
+    @include from($desktop) {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto;
+      column-gap: 64px;
+    }
+  }
+
+  &__entete {
+    display: contents;
+
+    & > * {
+      order: 1;
+    }
+
+    & > h2 {
+      max-width: 760px;
+      margin-top: 0;
+      color: var(--white);
+    }
+
+    & > p {
+      max-width: 620px;
+      margin: 0;
+      color: var(--vercorin);
+    }
+
+    & > .wp-block-buttons {
+      order: 3;
+      margin: 28px 0 0;
+
+      @include until($tablet) {
+        justify-content: center;
+      }
+
+      @include from($desktop) {
+        grid-column: 2;
+        grid-row: 1 / span 2;
+        align-self: end;
+        margin: 0;
+      }
+    }
+
+    & > h2,
+    & > p {
+      @include from($desktop) {
+        grid-column: 1;
+      }
+    }
+  }
+
+  &__vide {
+    order: 2;
+    margin: 32px 0 0;
+    max-width: 640px;
+
+    @include from($desktop) {
+      grid-column: 1 / -1;
+      margin-top: 40px;
+    }
+  }
+
+  &__entete > h2,
+  &__entete > p,
+  &__vide {
+    @include until($tablet) {
+      margin-inline: auto;
+      text-align: center;
+    }
+  }
+}
+
+.vitrine {
+  order: 2;
+  margin: 32px 0 0;
+  padding: 0;
+  border-top: 1px solid var(--watermark);
+  list-style: none;
+
+  @include from($desktop) {
+    grid-column: 1 / -1;
+    margin-top: 40px;
+  }
+}
+
+.ligne-evenement {
+  position: relative;
+  display: grid;
+  grid-template-columns: 52px minmax(0, 1fr) 64px;
+  gap: 16px;
+  align-items: center;
+  padding: 18px 12px;
+  border-bottom: 1px solid var(--watermark);
+  transition: background-color 0.3s;
+
+  &:hover {
+    background: var(--watermark);
+  }
+
+  &:has(.ligne-evenement__lien:focus-visible) {
+    outline: 2px solid var(--sky-blue);
+    outline-offset: -2px;
+  }
+
+  &__date {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    line-height: 1;
+    text-align: center;
+  }
+
+  &__jour {
+    font-family: var(--font-heading);
+    font-size: 32px;
+
+    @include from($tablet) {
+      font-size: 40px;
+    }
+  }
+
+  &__mois {
+    margin-top: 6px;
+    color: var(--vercorin);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+  }
+
+  &__corps {
+    min-width: 0;
+  }
+
+  &__surligne {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 12px;
+    align-items: center;
+    margin: 0;
+    color: var(--sky-blue);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  &__rebours {
+    padding: 3px 8px;
+    border-radius: var(--radius-badge);
+    background: var(--gold);
+    color: var(--royal-blue);
+    font-size: 11px;
+  }
+
+  &__titre {
+    margin: 6px 0 0;
+    color: var(--white);
+    font-size: 18px;
+    line-height: 1.3;
+    text-wrap: balance;
+
+    @include from($tablet) {
+      font-size: 20px;
+    }
+  }
+
+  &__lien {
+    color: inherit;
+    text-decoration: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  &:hover .ligne-evenement__lien {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  &__infos {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2px 16px;
+    margin: 6px 0 0;
+    color: var(--vercorin);
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  &__affiche {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    aspect-ratio: 3 / 4;
+    margin: 0;
+    overflow: hidden;
+    border-radius: 4px;
+    background: var(--white);
+
+    & img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top;
+      transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    &--vide {
+      z-index: auto;
+      border: 1px dashed var(--sky-blue);
+      background: transparent;
+
+      & span {
+        padding: 4px;
+        color: var(--vercorin);
+        font-size: 11px;
+        line-height: 1.3;
+        text-align: center;
+      }
+    }
+  }
+
+  &:hover .ligne-evenement__affiche img {
+    transform: scale(1.06);
+  }
+
+  &__fleche {
+    display: none;
+
+    @include from($tablet) {
+      display: block;
+      width: 44px;
+      height: 44px;
+      background: var(--white);
+      mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12h14m-6-6 6 6-6 6' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E")
+        center / 22px no-repeat;
+      transition:
+        background-color 0.3s,
+        transform 0.3s;
+    }
+  }
+
+  @include from($tablet) {
+    grid-template-columns: 72px minmax(0, 1fr) 72px 44px;
+    gap: 28px;
+    padding: 20px 16px;
+  }
+
+  &:hover .ligne-evenement__fleche {
+    @include from($tablet) {
+      background: var(--gold);
+      transform: translateX(6px);
+    }
+  }
+
+  @include from($desktop) {
+    grid-template-columns: 80px minmax(0, 1fr) 84px 44px;
+    padding: 20px 24px;
+  }
+
+  &:hover .ligne-evenement__affiche img,
+  &:hover .ligne-evenement__fleche {
+    @include reduced-motion {
+      transform: none;
+    }
+  }
+}
+
+.js {
+  & .tournois.est-en-attente .tournois__entete > *,
+  & .tournois.est-en-attente .vitrine__ligne {
+    opacity: 0;
+  }
+}
+
+.ligne-evenement,
+.ligne-evenement__affiche img,
+.ligne-evenement__fleche {
+  @include reduced-motion {
+    transition: none;
+  }
+}
