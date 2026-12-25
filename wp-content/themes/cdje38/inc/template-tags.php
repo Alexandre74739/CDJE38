@@ -138,16 +138,6 @@ add_action( 'customize_register', function ( WP_Customize_Manager $wp_customize 
 	);
 } );
 
-function cdje38_date_longue( string $ymd ): string {
-	$timestamp = strtotime( $ymd );
-	return $timestamp ? wp_date( 'l j F Y', $timestamp ) : '';
-}
-
-function cdje38_lien_rubrique( string $type_de_contenu, string $chemin_par_defaut ): string {
-	$lien = post_type_exists( $type_de_contenu ) ? get_post_type_archive_link( $type_de_contenu ) : false;
-	return $lien ? $lien : home_url( '/' . $chemin_par_defaut . '/' );
-}
-
 function cdje38_logo_accueil( string $classe ): void {
 	$id      = (int) get_theme_mod( 'cdje38_logo_accueil' );
 	$fichier = $id ? get_attached_file( $id ) : '';
@@ -166,11 +156,6 @@ function cdje38_logo_accueil( string $classe ): void {
 	);
 
 	echo $svg; // phpcs:ignore WordPress.Security.EscapeOutput -- SVG nettoyé au téléversement par cdje38-core.
-}
-
-function cdje38_filigrane_url(): string {
-	$id = (int) get_theme_mod( 'cdje38_filigrane' );
-	return $id ? (string) wp_get_attachment_url( $id ) : '';
 }
 
 function cdje38_logo_entete(): void {
