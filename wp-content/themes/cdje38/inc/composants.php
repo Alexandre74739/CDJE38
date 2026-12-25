@@ -127,6 +127,22 @@ function cdje38_choix_boutons( array $reglages ): void {
 	<?php
 }
 
+function cdje38_page_a_un_titre_principal( string $contenu ): bool {
+	return cdje38_blocs_contiennent_titre_principal( parse_blocks( $contenu ) );
+}
+
+function cdje38_blocs_contiennent_titre_principal( array $blocs ): bool {
+	foreach ( $blocs as $bloc ) {
+		if ( 'core/heading' === $bloc['blockName'] && 1 === (int) ( $bloc['attrs']['level'] ?? 2 ) ) {
+			return true;
+		}
+		if ( ! empty( $bloc['innerBlocks'] ) && cdje38_blocs_contiennent_titre_principal( $bloc['innerBlocks'] ) ) {
+			return true;
+		}
+	}
+	return false;
+}
+
 function cdje38_affiche_agrandissable( int $id_image, string $taille, string $classe, string $titre, array $attributs_image = array() ): void {
 	if ( ! $id_image || ! wp_attachment_is_image( $id_image ) ) {
 		return;

@@ -954,7 +954,8 @@ body:has(.bandeau) #contenu {
   padding-top: 0;
 }
 
-.contenu-accueil > :not(.bandeau, .comite) {
+.contenu-accueil > :not(.bandeau, .tournois, .comite),
+.contenu-page > :not(.bandeau, .tournois, .comite) {
   max-width: var(--largeur);
   margin-inline: auto;
   padding-inline: var(--marge);
