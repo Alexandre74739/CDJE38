@@ -1201,6 +1201,245 @@ body:has(.bandeau) #contenu {
   }
 }
 
+/* Champs de formulaire */
+button,
+select,
+summary,
+[role="option"],
+label:has(> input[type="radio"]),
+label:has(> input[type="checkbox"]) {
+  cursor: pointer;
+}
+
+.champ {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.champ__libelle {
+  display: block;
+  margin-bottom: 8px;
+  padding: 0;
+  color: var(--royal);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.champ__saisie {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 2px solid var(--bordure);
+  border-radius: var(--rayon-bouton);
+  background-color: var(--blanc);
+  color: var(--charbon);
+  font: inherit;
+  font-size: 16px;
+  transition: border-color 0.15s;
+}
+
+.champ__saisie:hover {
+  border-color: var(--royal);
+}
+
+.champ__saisie:focus-visible {
+  border-color: var(--royal);
+  outline: 2px solid var(--ciel);
+  outline-offset: 2px;
+}
+
+.champ--recherche .champ__saisie {
+  padding-left: 46px;
+  background: var(--blanc)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23002654' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-4-4'/%3E%3C/svg%3E")
+    16px center / 20px no-repeat;
+}
+
+.menu-deroulant__cadre {
+  position: relative;
+}
+
+.menu-deroulant__natif,
+.menu-deroulant__bouton {
+  padding-right: 48px;
+  background: var(--blanc)
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23002654' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E")
+    right 16px center / 18px no-repeat;
+  appearance: none;
+}
+
+.menu-deroulant.est-ameliore .menu-deroulant__natif {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.menu-deroulant__bouton {
+  display: flex;
+  align-items: center;
+  color: var(--royal);
+  font-weight: 600;
+  text-align: left;
+}
+
+.menu-deroulant.est-ouvert .menu-deroulant__bouton {
+  border-color: var(--royal);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23002654' stroke-width='2.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 15 6-6 6 6'/%3E%3C/svg%3E");
+}
+
+.menu-deroulant__liste {
+  position: absolute;
+  top: calc(100% + 6px);
+  right: 0;
+  left: 0;
+  z-index: 20;
+  max-height: 320px;
+  margin: 0;
+  padding: 6px;
+  overflow-y: auto;
+  border: 2px solid var(--royal);
+  border-radius: var(--rayon-carte);
+  background: var(--blanc);
+  box-shadow: var(--ombre-sous-menu);
+  list-style: none;
+}
+
+.menu-deroulant__liste:focus {
+  outline: none;
+}
+
+.menu-deroulant__option {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-height: var(--cible);
+  padding: 10px 12px;
+  border-radius: var(--rayon-bouton);
+  color: var(--charbon);
+}
+
+.menu-deroulant__option.est-actif {
+  background: var(--vercorin);
+  color: var(--royal);
+}
+
+.menu-deroulant__liste:focus-visible .menu-deroulant__option.est-actif {
+  outline: 2px solid var(--ciel);
+  outline-offset: -2px;
+}
+
+.menu-deroulant__option[aria-selected="true"] {
+  color: var(--royal);
+  font-weight: 700;
+}
+
+.menu-deroulant__option[aria-selected="true"]::after {
+  content: "";
+  width: 18px;
+  height: 18px;
+  margin-left: auto;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23002654' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m5 12 5 5 9-10'/%3E%3C/svg%3E")
+    center / contain no-repeat;
+}
+
+.choix-boutons__liste {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.choix-boutons__choix {
+  position: relative;
+}
+
+.choix-boutons__choix input {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.choix-boutons__choix input:checked + .bouton {
+  border-color: var(--royal);
+  background: var(--royal);
+  color: var(--blanc);
+}
+
+.choix-boutons__choix input:checked + .bouton:hover {
+  border-color: var(--filigrane);
+  background: var(--filigrane);
+}
+
+.choix-boutons__choix input:focus-visible + .bouton {
+  outline: 2px solid var(--ciel);
+  outline-offset: 2px;
+}
+
+/* Semi-hero et pixels pâles sur les côtés */
+.semi-hero {
+  position: relative;
+  margin-top: calc(-1 * var(--entete-espace));
+  padding: calc(var(--entete-espace) + clamp(32px, 5vw, 64px)) 0
+    clamp(32px, 4vw, 48px);
+  overflow: hidden;
+  background: var(--vercorin);
+}
+
+.semi-hero__contenu {
+  position: relative;
+}
+
+.semi-hero h1 {
+  max-width: 820px;
+  margin-bottom: 16px;
+}
+
+.semi-hero p {
+  max-width: 680px;
+  margin: 0;
+  font-size: 17px;
+}
+
+.pixels-cote {
+  display: none;
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: calc(var(--entete-debut, var(--marge)) - 8px);
+  overflow: hidden;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+.pixels-cote svg {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  max-width: none;
+}
+
+.pixels-cote--gauche,
+.pixels-cote--gauche svg {
+  left: 0;
+}
+
+.pixels-cote--droite,
+.pixels-cote--droite svg {
+  right: 0;
+}
+
+@media (min-width: 1024px) {
+  .pixels-cote {
+    display: block;
+  }
+}
+
 /* 7. Pied de page --------------------------------------------------------- */
 
 .pied {

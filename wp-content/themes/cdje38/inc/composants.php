@@ -1,0 +1,128 @@
+<?php
+/**
+ * @package CDJE38
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+function cdje38_pixels_cote( string $cote ): void {
+	static $numero = 0;
+	++$numero;
+	$colonnes = 16;
+	$lignes   = 48;
+	$taille   = 17;
+	$motif    = 'pixels-cote-' . $numero;
+	$cases    = '';
+
+	for ( $colonne = 0; $colonne < $colonnes; $colonne++ ) {
+		for ( $ligne = 0; $ligne < $lignes; $ligne++ ) {
+			$eloignement = $colonne / ( $colonnes - 1 );
+			$probabilite = pow( 1 - $eloignement, 2.4 ) * 0.42 - 0.03;
+			if ( cdje38_case_tiree( "cote-$cote-$colonne-$ligne", $probabilite, 0 === ( $colonne + $ligne ) % 2, $eloignement > 0.25 ) ) {
+				$position = 'gauche' === $cote ? $colonne : $colonnes - 1 - $colonne;
+				$cases   .= cdje38_case_damier( cdje38_teinte_damier( "teinte-cote-$cote-$colonne-$ligne" ), $position, $ligne, $taille );
+			}
+		}
+	}
+
+	printf(
+		'<div class="pixels-cote pixels-cote--%1$s" aria-hidden="true"><svg width="%2$d" height="100%%" focusable="false"><defs><pattern id="%3$s" width="%2$d" height="%4$d" patternUnits="userSpaceOnUse">%5$s</pattern></defs><rect width="100%%" height="100%%" fill="url(#%3$s)"/></svg></div>',
+		esc_attr( $cote ),
+		$colonnes * $taille,
+		esc_attr( $motif ),
+		$lignes * $taille,
+		$cases // phpcs:ignore WordPress.Security.EscapeOutput -- cases générées ci-dessus.
+	);
+}
+
+function cdje38_pixels_cotes(): void {
+	cdje38_pixels_cote( 'gauche' );
+	cdje38_pixels_cote( 'droite' );
+}
+
+function cdje38_semi_hero( string $titre, string $texte, string $contenu = '' ): void {
+	?>
+	<section class="semi-hero">
+		<div class="conteneur semi-hero__contenu">
+			<?php if ( $contenu ) : ?>
+				<?php echo $contenu; // phpcs:ignore WordPress.Security.EscapeOutput -- blocs rendus par WordPress. ?>
+			<?php else : ?>
+				<h1><?php echo esc_html( $titre ); ?></h1>
+				<?php if ( $texte ) : ?>
+					<p><?php echo esc_html( $texte ); ?></p>
+				<?php endif; ?>
+			<?php endif; ?>
+		</div>
+	</section>
+	<?php
+}
+
+function cdje38_champ_recherche( array $reglages ): void {
+	$reglages = wp_parse_args(
+		$reglages,
+		array(
+			'id'          => '',
+			'nom'         => 'recherche',
+			'libelle'     => '',
+			'valeur'      => '',
+			'indication'  => '',
+			'longueur'    => 80,
+		)
+	);
+	?>
+	<div class="champ champ--recherche">
+		<label class="champ__libelle" for="<?php echo esc_attr( $reglages['id'] ); ?>"><?php echo esc_html( $reglages['libelle'] ); ?></label>
+		<input class="champ__saisie" type="search" id="<?php echo esc_attr( $reglages['id'] ); ?>" name="<?php echo esc_attr( $reglages['nom'] ); ?>" value="<?php echo esc_attr( $reglages['valeur'] ); ?>" placeholder="<?php echo esc_attr( $reglages['indication'] ); ?>" maxlength="<?php echo (int) $reglages['longueur']; ?>" autocomplete="off" enterkeyhint="search">
+	</div>
+	<?php
+}
+
+function cdje38_menu_deroulant( array $reglages ): void {
+	$reglages = wp_parse_args(
+		$reglages,
+		array(
+			'id'      => '',
+			'nom'     => '',
+			'libelle' => '',
+			'options' => array(),
+			'valeur'  => '',
+		)
+	);
+	?>
+	<div class="champ menu-deroulant" data-menu-deroulant>
+		<label class="champ__libelle" id="<?php echo esc_attr( $reglages['id'] ); ?>-libelle" for="<?php echo esc_attr( $reglages['id'] ); ?>"><?php echo esc_html( $reglages['libelle'] ); ?></label>
+		<div class="menu-deroulant__cadre">
+			<select class="champ__saisie menu-deroulant__natif" id="<?php echo esc_attr( $reglages['id'] ); ?>" name="<?php echo esc_attr( $reglages['nom'] ); ?>">
+				<?php foreach ( $reglages['options'] as $valeur => $libelle ) : ?>
+					<option value="<?php echo esc_attr( (string) $valeur ); ?>"<?php selected( (string) $reglages['valeur'], (string) $valeur ); ?>><?php echo esc_html( $libelle ); ?></option>
+				<?php endforeach; ?>
+			</select>
+		</div>
+	</div>
+	<?php
+}
+
+function cdje38_choix_boutons( array $reglages ): void {
+	$reglages = wp_parse_args(
+		$reglages,
+		array(
+			'nom'     => '',
+			'legende' => '',
+			'options' => array(),
+			'valeur'  => '',
+		)
+	);
+	?>
+	<fieldset class="champ choix-boutons">
+		<legend class="champ__libelle"><?php echo esc_html( $reglages['legende'] ); ?></legend>
+		<div class="choix-boutons__liste">
+			<?php foreach ( $reglages['options'] as $valeur => $libelle ) : ?>
+				<label class="choix-boutons__choix">
+					<input type="radio" name="<?php echo esc_attr( $reglages['nom'] ); ?>" value="<?php echo esc_attr( (string) $valeur ); ?>"<?php checked( (string) $reglages['valeur'], (string) $valeur ); ?>>
+					<span class="bouton bouton--secondaire"><?php echo esc_html( $libelle ); ?></span>
+				</label>
+			<?php endforeach; ?>
+		</div>
+	</fieldset>
+	<?php
+}
