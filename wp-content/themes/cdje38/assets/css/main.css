@@ -1440,6 +1440,251 @@ label:has(> input[type="checkbox"]) {
   }
 }
 
+/* Liste et carte d'événement (accueil et agenda) */
+.liste-evenements {
+  display: grid;
+  gap: 14px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.carte-evenement {
+  position: relative;
+  display: grid;
+  grid-template-columns: 72px minmax(0, 1fr);
+  gap: 16px 18px;
+  padding: 18px;
+  border: 1px solid var(--bordure);
+  border-radius: var(--rayon-carte);
+  background: var(--blanc);
+  color: var(--charbon);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+}
+
+.carte-evenement:hover {
+  border-color: var(--royal);
+  box-shadow: var(--ombre-survol);
+}
+
+.carte-evenement:has(.carte-evenement__lien:focus-visible) {
+  outline: 2px solid var(--ciel);
+  outline-offset: 3px;
+}
+
+.carte-evenement__date {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 72px;
+  height: 84px;
+  margin: 0;
+  border-radius: var(--rayon-carte);
+  background: var(--royal);
+  color: var(--blanc);
+  line-height: 1;
+  text-align: center;
+}
+
+.carte-evenement--passee .carte-evenement__date {
+  background: var(--vercorin);
+  color: var(--royal);
+}
+
+.carte-evenement__date-jour-semaine,
+.carte-evenement__date-mois {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.carte-evenement__date-jour {
+  margin-block: 4px;
+  font-family: var(--font-titre);
+  font-size: 30px;
+}
+
+.carte-evenement__corps {
+  min-width: 0;
+}
+
+.carte-evenement__surligne {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 14px;
+  align-items: center;
+  margin: 0;
+  color: var(--royal);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+
+.carte-evenement__rebours {
+  padding: 3px 8px;
+  border-radius: var(--rayon-badge);
+  background: var(--dore);
+  color: var(--royal);
+  font-size: 11px;
+}
+
+.carte-evenement--passee .carte-evenement__rebours {
+  background: var(--vercorin);
+}
+
+.carte-evenement__titre {
+  margin: 8px 0 0;
+  font-size: 20px;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+.carte-evenement__lien {
+  color: var(--royal);
+  text-decoration: none;
+}
+
+.carte-evenement__lien::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+}
+
+.carte-evenement__lien:focus-visible {
+  outline: none;
+}
+
+.carte-evenement:hover .carte-evenement__lien {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.carte-evenement__infos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 32px;
+  margin: 12px 0 0;
+}
+
+.carte-evenement__libelle {
+  display: block;
+  color: var(--royal);
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.carte-evenement__valeur {
+  display: block;
+  margin: 2px 0 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+
+.carte-evenement__salle {
+  display: block;
+}
+
+.carte-evenement__actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 20px;
+  align-items: center;
+}
+
+.carte-evenement__inscription {
+  position: relative;
+  z-index: 2;
+}
+
+.carte-evenement__detail {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--cible);
+  color: var(--royal);
+  font-size: 15px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+
+.carte-evenement__affiche {
+  display: none;
+  margin: 0;
+}
+
+.carte-evenement__affiche img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border-radius: 2px;
+  background: var(--vercorin);
+  object-fit: contain;
+}
+
+@media (min-width: 768px) {
+  .carte-evenement {
+    grid-template-columns: 84px minmax(0, 1fr);
+    padding: 20px 24px;
+  }
+
+  .carte-evenement__actions {
+    grid-column: 2;
+  }
+
+  .carte-evenement__date {
+    width: 84px;
+    height: 96px;
+  }
+
+  .carte-evenement__date-jour {
+    font-size: 34px;
+  }
+}
+
+@media (min-width: 1024px) {
+  .carte-evenement {
+    grid-template-columns: 84px minmax(0, 1fr) 160px 80px;
+    gap: 24px;
+    align-items: center;
+    padding: 20px 24px;
+  }
+
+  .carte-evenement__date {
+    width: 84px;
+    height: 96px;
+  }
+
+  .carte-evenement__date-jour {
+    font-size: 34px;
+  }
+
+  .carte-evenement__actions {
+    grid-column: 3;
+    flex-direction: column;
+    align-items: stretch;
+    text-align: center;
+  }
+
+  .carte-evenement__detail {
+    justify-content: center;
+  }
+
+  .carte-evenement__affiche {
+    display: block;
+    height: 108px;
+  }
+}
+
 /* 7. Pied de page --------------------------------------------------------- */
 
 .pied {

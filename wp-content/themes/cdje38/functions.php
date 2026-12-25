@@ -18,4 +18,5 @@ require CDJE38_THEME_DIR . '/inc/setup.php';
 require CDJE38_THEME_DIR . '/inc/assets.php';
 require CDJE38_THEME_DIR . '/inc/template-tags.php';
 require CDJE38_THEME_DIR . '/inc/composants.php';
+require CDJE38_THEME_DIR . '/inc/tournois.php';
 require CDJE38_THEME_DIR . '/inc/blocs.php';
