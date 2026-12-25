@@ -26,7 +26,7 @@ add_action( 'after_setup_theme', function () {
 		)
 	);
 	add_theme_support( 'editor-styles' );
-	add_editor_style( 'assets/css/main.css' );
+	add_editor_style( array( 'assets/css/main.css', 'assets/css/editeur.css' ) );
 
 	// Affiches de tournoi : jamais recadrées (charte), largeur limitée pour le poids.
 	add_image_size( 'cdje38-affiche', 800, 1600, false );

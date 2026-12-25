@@ -1,0 +1,8 @@
+.editor-styles-wrapper .bandeau {
+  min-height: 0;
+  padding-block: 48px;
+}
+
+.editor-styles-wrapper .bandeau__logo {
+  height: 220px;
+}
