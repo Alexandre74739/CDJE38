@@ -17,7 +17,7 @@
 	var douceur = [ 0.22, 1, 0.36, 1 ];
 
 	Motion.animate(
-		bandeau.querySelectorAll( '.bandeau__titre, [data-entree="texte"]' ),
+		bandeau.querySelectorAll( '.bandeau__texte > *' ),
 		{ opacity: [ 0, 1 ], x: [ -64, 0 ] },
 		{ duration: 0.7, ease: douceur, delay: Motion.stagger( 0.1, { startDelay: 0.1 } ) }
 	);

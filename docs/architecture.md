@@ -101,7 +101,7 @@ Champs : nom, e-mail, objet, message. Nonce, champ piège anti-robot, limitation
 
 | Rubrique | Gabarit |
 | --- | --- |
-| Accueil | `front-page.php` : bandeau royal + filigrane, prochains événements, dernières actualités |
+| Accueil | Page « Accueil », page d'accueil statique (Réglages > Lecture) servie à `/`. `front-page.php` affiche son contenu, construit en blocs WordPress standards comme toute page : groupe `bandeau` (fond en pixels ajouté par le filtre `render_block_core/group` de `inc/blocs.php`, bloc du thème « Logo animé » `cdje38/logo-anime`), puis groupe `comite`. Les classes CSS des blocs (Avancé > Classes CSS additionnelles) portent la mise en page : `bandeau`, `bandeau__grille conteneur`, `bandeau__texte`, `bandeau__visuel`, `bandeau__detail`, `comite`, `comite__grille conteneur`, `comite__texte`, `comite__mission` (+ `--trophee` ou `--ecole` pour l'icône), `comite__photos`, `comite__photo--principale` et `--secondaire`. Boutons : style Plein (bleu royal), Contour (secondaire) ou Doré. |
 | Actualités | `home.php` (page des articles) + filtres |
 | Agenda | `archive-cdje_evenement.php` : vue liste et vue mensuelle, filtres club, type, cadence, homologation, licence, archives |
 | Événement | `single-cdje_evenement.php` |

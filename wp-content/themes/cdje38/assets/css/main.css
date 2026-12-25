@@ -947,37 +947,18 @@ body:has(.bandeau) #contenu {
   padding-top: 0;
 }
 
-.bandeau {
-  padding-block: calc(var(--entete-espace) + 16px) 0;
+.contenu-accueil > :not(.bandeau, .comite) {
+  max-width: var(--largeur);
+  margin-inline: auto;
+  padding-inline: var(--marge);
 }
 
-.bandeau__texte {
-  max-width: 760px;
+.contenu-accueil .wp-block-columns {
+  margin-block: 0;
 }
 
-.bandeau__titre {
-  margin: 0 0 12px;
-}
-
-.bandeau__accroche {
-  margin: 0 0 12px;
-}
-
-.bandeau__accroche--detail {
-  display: none;
-}
-
-@media (min-width: 768px) {
-  .bandeau__accroche--detail {
-    display: block;
-  }
-}
-
-.bandeau__actions {
-  display: flex;
-  flex-wrap: wrap;
+.contenu-accueil .wp-block-buttons {
   gap: 12px;
-  margin-top: 20px;
 }
 
 .bandeau {
@@ -987,7 +968,8 @@ body:has(.bandeau) #contenu {
   flex-direction: column;
   justify-content: center;
   min-height: 100svh;
-  padding-bottom: 24px;
+  margin: 0;
+  padding: calc(var(--entete-espace) + 16px) 0 24px;
 }
 
 .admin-bar .bandeau {
@@ -1015,53 +997,66 @@ body:has(.bandeau) #contenu {
   }
 }
 
-.bandeau__grille {
+.bandeau .bandeau__grille {
   position: relative;
   display: grid;
   gap: 16px;
   align-items: center;
 }
 
-.bandeau__visuel {
-  order: -1;
-  position: relative;
-  display: grid;
-  place-items: center;
-  min-height: 0;
+.bandeau__texte {
+  max-width: 760px;
 }
 
-.bandeau__visuel > * {
-  grid-area: 1 / 1;
+.bandeau__texte > * {
+  margin-block: 0 12px;
+}
+
+.bandeau__texte > .wp-block-buttons {
+  margin-top: 20px;
+}
+
+.bandeau__detail {
+  display: none;
+}
+
+.bandeau .bandeau__visuel {
+  order: -1;
+  display: grid;
+  place-items: center;
 }
 
 .bandeau__logo {
   display: block;
   width: auto;
   height: min(15svh, 140px);
-  position: relative;
-  z-index: 1;
   overflow: visible;
 }
 
+@media (min-width: 768px) {
+  .bandeau__detail {
+    display: block;
+  }
+}
+
 @media (min-width: 1024px) {
-  .bandeau__grille {
+  .bandeau .bandeau__grille {
     grid-template-columns: minmax(0, 1fr) minmax(0, 0.8fr);
     gap: 64px;
+  }
+
+  .bandeau .bandeau__visuel {
+    order: 0;
   }
 
   .bandeau__logo {
     height: min(44svh, 380px);
   }
-
-  .bandeau__visuel {
-    order: 0;
-  }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .js .bandeau:not(.est-joue) [data-entree],
+  .js .bandeau:not(.est-joue) .bandeau__texte > *,
   .js .bandeau:not(.est-joue) .bandeau__logo,
-  .js .bandeau:not(.est-joue) .bandeau__titre,
   .js .bandeau:not(.est-joue) .bandeau__damier {
     opacity: 0;
     animation: bandeau-secours 0s 2.5s forwards;
