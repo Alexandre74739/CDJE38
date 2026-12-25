@@ -3,14 +3,21 @@
  * @package CDJE38
  */
 
-defined( 'ABSPATH' ) || exit;
+defined('ABSPATH') || exit;
 
-add_action( 'wp_enqueue_scripts', function () {
+function cdje38_version_fichier(string $chemin): string
+{
+	$fichier = CDJE38_THEME_DIR . $chemin;
+	$horodatage = file_exists($fichier) ? filemtime($fichier) : false;
+	return $horodatage ? (string) $horodatage : CDJE38_THEME_VERSION;
+}
+
+add_action('wp_enqueue_scripts', function () {
 	wp_enqueue_style(
 		'cdje38-main',
 		CDJE38_THEME_URI . '/assets/css/main.css',
 		array(),
-		CDJE38_THEME_VERSION
+		cdje38_version_fichier('/assets/css/main.css')
 	);
 
 	wp_enqueue_script(
@@ -18,35 +25,69 @@ add_action( 'wp_enqueue_scripts', function () {
 		CDJE38_THEME_URI . '/assets/js/vendor/motion/motion.js',
 		array(),
 		'15.0.3',
-		array( 'strategy' => 'defer', 'in_footer' => true )
+		array('strategy' => 'defer', 'in_footer' => true)
 	);
 
 	wp_enqueue_script(
 		'cdje38-main',
 		CDJE38_THEME_URI . '/assets/js/main.js',
-		array( 'motion' ),
-		CDJE38_THEME_VERSION,
-		array( 'strategy' => 'defer', 'in_footer' => true )
+		array('motion'),
+		cdje38_version_fichier('/assets/js/main.js'),
+		array('strategy' => 'defer', 'in_footer' => true)
 	);
 
-	if ( is_front_page() ) {
+	wp_enqueue_script(
+		'cdje38-affiche-agrandie',
+		CDJE38_THEME_URI . '/assets/js/affiche-agrandie.js',
+		array('motion'),
+		cdje38_version_fichier('/assets/js/affiche-agrandie.js'),
+		array('strategy' => 'defer', 'in_footer' => true)
+	);
+
+	if (is_front_page()) {
 		wp_enqueue_script(
 			'cdje38-bandeau-accueil',
 			CDJE38_THEME_URI . '/assets/js/bandeau-accueil.js',
-			array( 'motion' ),
-			CDJE38_THEME_VERSION,
-			array( 'strategy' => 'defer', 'in_footer' => true )
+			array('motion'),
+			cdje38_version_fichier('/assets/js/bandeau-accueil.js'),
+			array('strategy' => 'defer', 'in_footer' => true)
 		);
 	}
-} );
 
-add_action( 'wp_head', function () {
-	$fonts = array( 'rammetto-one-latin-400-normal.woff2', 'figtree-latin-400-normal.woff2' );
-	foreach ( $fonts as $font ) {
+	wp_register_script(
+		'cdje38-vitrine',
+		CDJE38_THEME_URI . '/assets/js/vitrine.js',
+		array('motion'),
+		cdje38_version_fichier('/assets/js/vitrine.js'),
+		array('strategy' => 'defer', 'in_footer' => true)
+	);
+
+	wp_register_script(
+		'cdje38-menu-deroulant',
+		CDJE38_THEME_URI . '/assets/js/menu-deroulant.js',
+		array(),
+		cdje38_version_fichier('/assets/js/menu-deroulant.js'),
+		array('strategy' => 'defer', 'in_footer' => true)
+	);
+
+	if (is_post_type_archive('cdje_evenement')) {
+		wp_enqueue_script(
+			'cdje38-agenda',
+			CDJE38_THEME_URI . '/assets/js/agenda.js',
+			array('motion', 'cdje38-menu-deroulant'),
+			cdje38_version_fichier('/assets/js/agenda.js'),
+			array('strategy' => 'defer', 'in_footer' => true)
+		);
+	}
+});
+
+add_action('wp_head', function () {
+	$fonts = array('rammetto-one-latin-400-normal.woff2', 'figtree-latin-400-normal.woff2');
+	foreach ($fonts as $font) {
 		printf(
 			'<link rel="preload" href="%s" as="font" type="font/woff2" crossorigin>' . "\n",
-			esc_url( CDJE38_THEME_URI . '/assets/fonts/' . $font )
+			esc_url(CDJE38_THEME_URI . '/assets/fonts/' . $font)
 		);
 	}
-}, 1 );
+}, 1);
 
