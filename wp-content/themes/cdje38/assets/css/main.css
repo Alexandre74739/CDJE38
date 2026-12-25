@@ -302,7 +302,8 @@ h3,
 /* 6. Composants ----------------------------------------------------------- */
 
 /* Boutons */
-.bouton {
+.bouton,
+body .wp-block-button__link {
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -324,33 +325,43 @@ h3,
     border-color 0.15s;
 }
 
-.bouton:hover {
+.bouton:hover,
+body .wp-block-button__link:hover {
   border-color: var(--filigrane);
   background: var(--filigrane);
   color: var(--blanc);
 }
 
-.bouton--dore {
+.bouton--dore,
+body .wp-block-button.is-style-dore .wp-block-button__link {
   border-color: var(--dore);
   background: var(--dore);
   color: var(--royal);
 }
 
-.bouton--dore:hover {
+.bouton--dore:hover,
+body .wp-block-button.is-style-dore .wp-block-button__link:hover {
   border-color: color-mix(in srgb, var(--dore) 70%, var(--blanc));
   background: color-mix(in srgb, var(--dore) 70%, var(--blanc));
   color: var(--royal);
 }
 
-.bouton--secondaire {
+.bouton--secondaire,
+body .wp-block-button.is-style-outline .wp-block-button__link:not(.has-background) {
   background: var(--blanc);
   color: var(--royal);
 }
 
-.bouton--secondaire:hover {
+.bouton--secondaire:hover,
+body .wp-block-button.is-style-outline .wp-block-button__link:not(.has-background):hover {
   border-color: var(--royal);
   background: var(--vercorin);
   color: var(--royal);
+}
+
+body .wp-block-button.is-style-outline .wp-block-button__link {
+  padding: 12px 20px;
+  border-width: 2px;
 }
 
 /* Badges : cadence, homologation, licence */
