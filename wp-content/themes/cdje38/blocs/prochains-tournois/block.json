@@ -1,0 +1,20 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "cdje38/prochains-tournois",
+  "title": "Prochains tournois",
+  "category": "theme",
+  "icon": "calendar-alt",
+  "description": "Les prochains événements de l'agenda, sur fond bleu royal, triés par date.",
+  "attributes": {
+    "nombre": { "type": "number", "default": 3 },
+    "types": {
+      "type": "array",
+      "items": { "type": "string" },
+      "default": ["tournoi", "championnat"]
+    }
+  },
+  "supports": { "html": false, "reusable": false, "anchor": true },
+  "editorScript": "cdje38-blocs-editeur",
+  "render": "file:./rendu.php"
+}

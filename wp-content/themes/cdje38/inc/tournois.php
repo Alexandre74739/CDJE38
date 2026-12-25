@@ -246,3 +246,53 @@ add_filter( 'display_post_states', function ( array $etats, WP_Post $post ): arr
 	}
 	return $etats;
 }, 10, 2 );
+function cdje38_vitrine_evenements( array $evenements ): void {
+	if ( ! $evenements ) {
+		echo '<p class="tournois__vide">' . esc_html__( 'Les clubs n’ont pas encore annoncé leurs prochains tournois. Les annonces arrivent en général quelques semaines avant chaque compétition : repassez bientôt ou parcourez l’agenda de la saison.', 'cdje38' ) . '</p>';
+		return;
+	}
+	?>
+	<div class="vitrine">
+		<?php foreach ( $evenements as $index => $evenement ) : ?>
+			<?php
+			$infos = cdje38_infos_evenement( $evenement );
+			$id    = 'vitrine-' . $index;
+			?>
+			<div class="vitrine__ligne">
+				<article class="ligne-evenement" aria-labelledby="<?php echo esc_attr( $id ); ?>">
+					<p class="ligne-evenement__date" aria-hidden="true">
+						<span class="ligne-evenement__jour"><?php echo esc_html( wp_date( 'j', $infos['debut'] ) ); ?></span>
+						<span class="ligne-evenement__mois"><?php echo esc_html( cdje38_mois_court( $infos['debut'] ) ); ?></span>
+					</p>
+					<div class="ligne-evenement__corps">
+						<p class="ligne-evenement__surligne">
+							<?php if ( $infos['type'] ) : ?>
+								<span><?php echo esc_html( $infos['type'] ); ?></span>
+							<?php endif; ?>
+							<span class="ligne-evenement__rebours"><?php echo esc_html( $infos['rebours'] ); ?></span>
+						</p>
+						<h3 class="ligne-evenement__titre" id="<?php echo esc_attr( $id ); ?>">
+							<a class="ligne-evenement__lien" href="<?php echo esc_url( $infos['lien'] ); ?>"><?php echo esc_html( $infos['titre'] ); ?></a>
+						</h3>
+						<p class="ligne-evenement__infos">
+							<span><?php echo esc_html( ucfirst( $infos['quand'] ) ); ?></span>
+							<span><?php echo esc_html( $infos['ville'] ? $infos['ville'] : __( 'Lieu bientôt annoncé', 'cdje38' ) ); ?></span>
+							<?php if ( $infos['cadence'] ) : ?>
+								<span><?php echo esc_html( $infos['cadence'] ); ?></span>
+							<?php endif; ?>
+						</p>
+					</div>
+					<?php if ( $infos['affiche'] ) : ?>
+						<?php cdje38_affiche_agrandissable( $infos['affiche'], 'medium', 'ligne-evenement__affiche', $infos['titre'] ); ?>
+					<?php else : ?>
+						<p class="ligne-evenement__affiche ligne-evenement__affiche--vide" aria-hidden="true">
+							<span><?php esc_html_e( 'Affiche à venir', 'cdje38' ); ?></span>
+						</p>
+					<?php endif; ?>
+					<span class="ligne-evenement__fleche" aria-hidden="true"></span>
+				</article>
+			</div>
+		<?php endforeach; ?>
+	</div>
+	<?php
+}
