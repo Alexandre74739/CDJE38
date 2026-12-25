@@ -347,13 +347,17 @@ body .wp-block-button.is-style-dore .wp-block-button__link:hover {
 }
 
 .bouton--secondaire,
-body .wp-block-button.is-style-outline .wp-block-button__link:not(.has-background) {
+body
+  .wp-block-button.is-style-outline
+  .wp-block-button__link:not(.has-background) {
   background: var(--blanc);
   color: var(--royal);
 }
 
 .bouton--secondaire:hover,
-body .wp-block-button.is-style-outline .wp-block-button__link:not(.has-background):hover {
+body
+  .wp-block-button.is-style-outline
+  .wp-block-button__link:not(.has-background):hover {
   border-color: var(--royal);
   background: var(--vercorin);
   color: var(--royal);
@@ -540,7 +544,10 @@ body .wp-block-button.is-style-outline .wp-block-button__link {
 @media (min-width: 1024px) and (hover: hover) {
   :root {
     --entete-espace: 144px;
-    --entete-debut: max(var(--marge), calc((100% - var(--largeur)) / 2 + var(--marge)));
+    --entete-debut: max(
+      var(--marge),
+      calc((100% - var(--largeur)) / 2 + var(--marge))
+    );
     --case-damier: 11px;
   }
 

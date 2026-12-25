@@ -1,45 +1,53 @@
 {
-	"$schema": "https://schemas.wp.org/trunk/theme.json",
-	"version": 3,
-	"settings": {
-		"appearanceTools": false,
-		"color": {
-			"custom": false,
-			"customGradient": false,
-			"defaultPalette": false,
-			"defaultGradients": false,
-			"defaultDuotone": false,
-			"gradients": [],
-			"duotone": [],
-			"palette": [
-				{ "slug": "royal", "name": "Bleu royal", "color": "#002654" },
-				{ "slug": "ciel", "name": "Bleu ciel", "color": "#50A1CC" },
-				{ "slug": "vercorin", "name": "Vercorin", "color": "#EEF3F9" },
-				{ "slug": "charbon", "name": "Charbon", "color": "#1E1E1E" },
-				{ "slug": "dore", "name": "Doré", "color": "#FFC933" },
-				{ "slug": "blanc", "name": "Blanc", "color": "#FFFFFF" }
-			]
-		},
-		"typography": {
-			"customFontSize": false,
-			"dropCap": false,
-			"defaultFontSizes": false,
-			"fontFamilies": [
-				{ "slug": "titre", "name": "Rammetto One", "fontFamily": "\"Rammetto One\", \"Arial Black\", sans-serif" },
-				{ "slug": "texte", "name": "Figtree", "fontFamily": "\"Figtree\", Arial, sans-serif" }
-			],
-			"fontSizes": [
-				{ "slug": "petit", "name": "Petit", "size": "12px" },
-				{ "slug": "normal", "name": "Normal", "size": "16px" },
-				{ "slug": "grand", "name": "Grand", "size": "20px" }
-			]
-		},
-		"layout": {
-			"contentSize": "760px",
-			"wideSize": "1200px"
-		},
-		"spacing": {
-			"customSpacingSize": false
-		}
-	}
+  "$schema": "https://schemas.wp.org/trunk/theme.json",
+  "version": 3,
+  "settings": {
+    "appearanceTools": false,
+    "color": {
+      "custom": false,
+      "customGradient": false,
+      "defaultPalette": false,
+      "defaultGradients": false,
+      "defaultDuotone": false,
+      "gradients": [],
+      "duotone": [],
+      "palette": [
+        { "slug": "royal", "name": "Bleu royal", "color": "#002654" },
+        { "slug": "ciel", "name": "Bleu ciel", "color": "#50A1CC" },
+        { "slug": "vercorin", "name": "Vercorin", "color": "#EEF3F9" },
+        { "slug": "charbon", "name": "Charbon", "color": "#1E1E1E" },
+        { "slug": "dore", "name": "Doré", "color": "#FFC933" },
+        { "slug": "blanc", "name": "Blanc", "color": "#FFFFFF" }
+      ]
+    },
+    "typography": {
+      "customFontSize": false,
+      "dropCap": false,
+      "defaultFontSizes": false,
+      "fontFamilies": [
+        {
+          "slug": "titre",
+          "name": "Rammetto One",
+          "fontFamily": "\"Rammetto One\", \"Arial Black\", sans-serif"
+        },
+        {
+          "slug": "texte",
+          "name": "Figtree",
+          "fontFamily": "\"Figtree\", Arial, sans-serif"
+        }
+      ],
+      "fontSizes": [
+        { "slug": "petit", "name": "Petit", "size": "12px" },
+        { "slug": "normal", "name": "Normal", "size": "16px" },
+        { "slug": "grand", "name": "Grand", "size": "20px" }
+      ]
+    },
+    "layout": {
+      "contentSize": "760px",
+      "wideSize": "1200px"
+    },
+    "spacing": {
+      "customSpacingSize": false
+    }
+  }
 }
