@@ -1024,6 +1024,17 @@ body:has(.bandeau) #contenu {
   margin-top: 20px;
 }
 
+@media (max-width: 767px) {
+  .bandeau__texte {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .bandeau__texte > .wp-block-buttons {
+    justify-content: center;
+  }
+}
+
 .bandeau__detail {
   display: none;
 }
@@ -1187,6 +1198,29 @@ body:has(.bandeau) #contenu {
 .js .comite.est-en-attente .comite__texte > *,
 .js .comite.est-en-attente .comite__photo {
   opacity: 0;
+}
+
+@media (max-width: 767px) {
+  .comite__texte > h2,
+  .comite__texte > p {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .comite .comite__photos {
+    width: 100%;
+    max-width: 440px;
+    height: min(112vw, 500px);
+    margin-inline: auto;
+  }
+
+  .comite .comite__photo--principale {
+    margin-left: 4%;
+  }
+
+  .comite .comite__photo--secondaire {
+    right: 4%;
+  }
 }
 
 @media (min-width: 1024px) {
@@ -1901,6 +1935,19 @@ label:has(> input[type="checkbox"]) {
 .js .tournois.est-en-attente .tournois__entete > *,
 .js .tournois.est-en-attente .vitrine__ligne {
   opacity: 0;
+}
+
+@media (max-width: 767px) {
+  .tournois__entete > h2,
+  .tournois__entete > p,
+  .tournois__vide {
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .tournois__entete > .wp-block-buttons {
+    justify-content: center;
+  }
 }
 
 @media (min-width: 768px) {
