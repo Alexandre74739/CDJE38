@@ -126,3 +126,25 @@ function cdje38_choix_boutons( array $reglages ): void {
 	</fieldset>
 	<?php
 }
+
+function cdje38_affiche_agrandissable( int $id_image, string $taille, string $classe, string $titre, array $attributs_image = array() ): void {
+	if ( ! $id_image || ! wp_attachment_is_image( $id_image ) ) {
+		return;
+	}
+	$adresse = wp_get_attachment_image_url( $id_image, 'full' );
+	if ( ! $adresse || ! wp_http_validate_url( $adresse ) ) {
+		return;
+	}
+	$attributs_image = wp_parse_args(
+		$attributs_image,
+		array(
+			'alt'     => sprintf( __( 'Agrandir l’affiche : %s', 'cdje38' ), $titre ),
+			'loading' => 'lazy',
+		)
+	);
+	?>
+	<a class="<?php echo esc_attr( $classe ); ?>" href="<?php echo esc_url( $adresse ); ?>" data-agrandir-affiche>
+		<?php echo wp_get_attachment_image( $id_image, $taille, false, $attributs_image ); ?>
+	</a>
+	<?php
+}

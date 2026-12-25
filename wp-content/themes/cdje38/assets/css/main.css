@@ -1685,6 +1685,79 @@ label:has(> input[type="checkbox"]) {
   }
 }
 
+[data-agrandir-affiche] {
+  cursor: zoom-in;
+}
+
+.affiche-agrandie {
+  position: fixed;
+  max-width: min(92vw, 900px);
+  max-height: 90vh;
+  margin: auto;
+  padding: 0;
+  overflow: visible;
+  border: 0;
+  background: transparent;
+}
+
+.affiche-agrandie::backdrop {
+  background: color-mix(in srgb, var(--charbon) 72%, transparent);
+  backdrop-filter: blur(10px) grayscale(0.6);
+  -webkit-backdrop-filter: blur(10px) grayscale(0.6);
+}
+
+.affiche-agrandie__image {
+  display: block;
+  max-width: 100%;
+  max-height: 90vh;
+  width: auto;
+  height: auto;
+  border-radius: var(--rayon-carte);
+  background: var(--blanc);
+  box-shadow: 0 30px 80px -20px
+    color-mix(in srgb, var(--charbon) 80%, transparent);
+}
+
+.affiche-agrandie__fermer {
+  position: absolute;
+  top: -18px;
+  right: -18px;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 44px;
+  height: 44px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--charbon);
+  color: var(--blanc);
+  font-size: 26px;
+  line-height: 1;
+  cursor: pointer;
+  box-shadow: 0 0 0 3px var(--blanc);
+  transition:
+    background-color 0.2s,
+    color 0.2s;
+}
+
+.affiche-agrandie__fermer:hover {
+  background: var(--dore);
+  color: var(--royal);
+}
+
+.affiche-agrandie__fermer:focus-visible {
+  outline: 3px solid var(--dore);
+  outline-offset: 3px;
+}
+
+@media (max-width: 767px) {
+  .affiche-agrandie__fermer {
+    top: 8px;
+    right: 8px;
+  }
+}
 /* 7. Pied de page --------------------------------------------------------- */
 
 .pied {
