@@ -31,10 +31,11 @@ define( 'CDJE38_CORE_DIR', plugin_dir_path( __FILE__ ) );
  */
 require CDJE38_CORE_DIR . 'includes/roles.php';
 require CDJE38_CORE_DIR . 'includes/media.php';
-require CDJE38_CORE_DIR . 'includes/evenements.php';
 require CDJE38_CORE_DIR . 'includes/svg.php';
 require CDJE38_CORE_DIR . 'includes/comments.php';
 require CDJE38_CORE_DIR . 'includes/acces.php';
+require CDJE38_CORE_DIR . 'includes/evenements.php';
+require CDJE38_CORE_DIR . 'includes/dossiers.php';
 
 /**
  * Activation : crée le rôle « Président de club » et met à jour les règles de réécriture.
