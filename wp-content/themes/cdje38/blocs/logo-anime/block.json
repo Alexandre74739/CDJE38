@@ -1,0 +1,12 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/block.json",
+	"apiVersion": 3,
+	"name": "cdje38/logo-anime",
+	"title": "Logo animé",
+	"category": "theme",
+	"icon": "star-filled",
+	"description": "Logo de l'accueil qui entre en spirale, choisi dans Personnaliser > Identité du site.",
+	"supports": { "html": false, "multiple": false, "reusable": false },
+	"editorScript": "cdje38-blocs-editeur",
+	"render": "file:./rendu.php"
+}

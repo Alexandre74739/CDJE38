@@ -1,0 +1,33 @@
+<?php
+/**
+ * @package CDJE38
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+add_action( 'init', function () {
+	wp_register_script(
+		'cdje38-blocs-editeur',
+		CDJE38_THEME_URI . '/assets/js/blocs-editeur.js',
+		array( 'wp-blocks', 'wp-block-editor', 'wp-element' ),
+		CDJE38_THEME_VERSION,
+		true
+	);
+
+	$id_du_logo = (int) get_theme_mod( 'cdje38_logo_accueil' );
+	wp_add_inline_script(
+		'cdje38-blocs-editeur',
+		'window.cdje38Blocs = ' . wp_json_encode( array( 'logo' => $id_du_logo ? wp_get_attachment_url( $id_du_logo ) : '' ) ) . ';',
+		'before'
+	);
+
+	register_block_type( CDJE38_THEME_DIR . '/blocs/logo-anime' );
+
+	register_block_style(
+		'core/button',
+		array(
+			'name'  => 'dore',
+			'label' => __( 'Doré', 'cdje38' ),
+		)
+	);
+} );
