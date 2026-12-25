@@ -1176,6 +1176,11 @@ body:has(.bandeau) #contenu {
   height: 56%;
 }
 
+.js .comite.est-en-attente .comite__texte > *,
+.js .comite.est-en-attente .comite__photo {
+  opacity: 0;
+}
+
 @media (min-width: 1024px) {
   .comite .comite__grille {
     grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);

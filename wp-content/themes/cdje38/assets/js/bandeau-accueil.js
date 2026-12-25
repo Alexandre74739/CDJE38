@@ -79,4 +79,28 @@
 			} );
 		} );
 	}
+
+	var comite = document.querySelector( '.comite' );
+
+	if ( comite && Motion.inView ) {
+		comite.classList.add( 'est-en-attente' );
+
+		Motion.inView( comite, function () {
+			Motion.animate(
+				comite.querySelectorAll( '.comite__texte > *' ),
+				{ opacity: [ 0, 1 ], x: [ -48, 0 ] },
+				{ duration: 0.7, ease: douceur, delay: Motion.stagger( 0.08 ) }
+			);
+			Motion.animate(
+				comite.querySelectorAll( '.comite__photo--principale' ),
+				{ opacity: [ 0, 1 ], y: [ 48, 0 ] },
+				{ duration: 0.9, ease: douceur, delay: 0.15 }
+			);
+			Motion.animate(
+				comite.querySelectorAll( '.comite__photo--secondaire' ),
+				{ opacity: [ 0, 1 ], x: [ 64, 0 ], rotate: [ 4, 0 ] },
+				{ duration: 0.9, ease: douceur, delay: 0.45 }
+			);
+		}, { amount: 0.25 } );
+	}
 } )();
