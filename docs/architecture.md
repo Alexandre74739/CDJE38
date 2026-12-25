@@ -35,23 +35,30 @@ Les 15 clubs. Une fiche par club, créée par un administrateur.
 
 ### `cdje_evenement` (Événements et annonces de tournoi)
 
-Saisi une seule fois, affiché dans les actualités, l'agenda et la fiche du club.
+Saisi une seule fois, affiché dans les actualités, l'agenda et la fiche du club. Code : `cdje38-core/includes/evenements.php`. Menu « Agenda » de l'administration, archive à `/agenda/`, fiche à `/agenda/<titre>/`. Saisie dans la boîte « Informations pratiques » sous l'éditeur ; les listes (cadence, homologation, licence, type) sont des taxonomies que les administrateurs complètent eux-mêmes, leurs valeurs de départ étant créées une seule fois.
 
 | Champ | Clé méta / taxonomie | Valeurs |
 | --- | --- | --- |
 | Titre, informations | titre, contenu | |
-| Club organisateur | `_cdje_club_id` | ID d'un `cdje_club` (obligatoire) |
-| Date de début, de fin | `_cdje_date_debut`, `_cdje_date_fin` | `Y-m-d` (tri et filtres agenda) |
+| Club organisateur | `_cdje_club_id` | ID d'un `cdje_club`, rempli d'office avec le club d'un président (sélecteur à ajouter avec le type `cdje_club`) |
+| Date de début, de fin | `_cdje_date_debut`, `_cdje_date_fin` | `Y-m-d` (tri et filtres agenda). Début obligatoire, fin recopiée depuis le début si elle est vide |
 | Heure | `_cdje_heure` | texte, « 9 h 30 » |
-| Lieu | `_cdje_lieu` | texte |
+| Lieu | `_cdje_lieu` | plusieurs lignes : salle, rue, code postal et ville (une par ligne) |
+| Ville | `_cdje_ville` | texte, affichée sur les cartes |
 | Cadence | taxonomie `cdje_cadence` | classique, rapide, blitz |
 | Homologation | taxonomie `cdje_homologation` | non homologué, Elo FFE, FIDE |
 | Licence requise | taxonomie `cdje_licence` | A, B, aucune |
 | Type | taxonomie `cdje_type` | tournoi, championnat, stage, autre |
 | Affiche | image mise en avant | affichée en entier (`object-fit: contain`) |
 | Règlement PDF | `_cdje_pdf_id` | ID de pièce jointe |
-| Lien d'inscription | `_cdje_inscription` | URL |
-| Appariements, résultats | `_cdje_appariements`, `_cdje_resultats` | URL ou ID de PDF, ajoutés après coup |
+| Lien d'inscription | `_cdje_inscription` | URL http ou https valide, sinon vidée à l'enregistrement |
+| Appariements, résultats | `_cdje_appariements`, `_cdje_resultats` | URL http ou https valide, ajoutés après coup |
+
+Pour le thème : `cdje38_core_prochains_evenements( $nombre, $types )` renvoie les événements publiés dont la date de fin n'est pas passée, triés par date de début, limités aux slugs de `cdje_type` donnés. `cdje38_core_filtres_agenda()` renvoie les filtres validés de l'agenda (`saison` : AAAA-AAAA ou `toutes`, saison en cours par défaut ; `type` : slug existant de `cdje_type` ; `recherche` : texte nettoyé, 80 caractères au plus), `cdje38_core_saisons_evenements()` la liste des saisons (septembre à août) couvertes par les événements et la saison en cours, `cdje38_core_lien_agenda( $filtres )` l'adresse propre d'une vue (`/agenda/type/<slug>/?saison=&recherche=`). Sur l'archive, `pre_get_posts` applique ces filtres (10 événements par page), `posts_orderby` place les événements à venir avant les passés (à venir du plus proche au plus lointain, passés du plus récent au plus ancien) et `posts_where` cherche dans le titre, le texte, la ville et le lieu, avec des valeurs passées par `$wpdb->prepare`. Règles de réécriture `agenda/type/<slug>/` et `agenda/type/<slug>/page/<n>/` ; un type inconnu renvoie une 404.
+
+### Dossiers de la médiathèque
+
+Taxonomie hiérarchique `cdje_dossier` sur les pièces jointes. Code : `cdje38-core/includes/dossiers.php` et `assets/dossiers-media.js` (menu de filtre de la grille, ajouté à la barre d'outils de `wp.media`). `cdje38_core_ranger_media( $id, array( 'Parent', 'Enfant' ) )` crée les dossiers manquants et y range un fichier ; l'image mise en avant d'un événement est rangée dans « Affiches de tournois/<année de début> ».
 
 ### `post` (Actualités)
 
@@ -101,10 +108,11 @@ Champs : nom, e-mail, objet, message. Nonce, champ piège anti-robot, limitation
 
 | Rubrique | Gabarit |
 | --- | --- |
-| Accueil | Page « Accueil », page d'accueil statique (Réglages > Lecture) servie à `/`. `front-page.php` affiche son contenu, construit en blocs WordPress standards comme toute page : groupe `bandeau` (fond en pixels ajouté par le filtre `render_block_core/group` de `inc/blocs.php`, bloc du thème « Logo animé » `cdje38/logo-anime`), puis groupe `comite`. Les classes CSS des blocs (Avancé > Classes CSS additionnelles) portent la mise en page : `bandeau`, `bandeau__grille conteneur`, `bandeau__texte`, `bandeau__visuel`, `bandeau__detail`, `comite`, `comite__grille conteneur`, `comite__texte`, `comite__mission` (+ `--trophee` ou `--ecole` pour l'icône), `comite__photos`, `comite__photo--principale` et `--secondaire`. Boutons : style Plein (bleu royal), Contour (secondaire) ou Doré. |
+| Pages | `page.php` affiche le contenu en blocs dans `div.contenu-page`, comme l'accueil : les sections `bandeau`, `tournois` et `comite` restent pleine largeur, le reste est centré. Sans H1 dans les blocs (recherche récursive `cdje38_page_a_un_titre_principal()`), le titre de la page s'affiche dans le semi-hero. |
+| Accueil | Page « Accueil », page d'accueil statique (Réglages > Lecture) servie à `/`. `front-page.php` affiche son contenu, construit en blocs WordPress standards comme toute page : groupe `bandeau` (fond en pixels ajouté par le filtre `render_block_core/group` de `inc/blocs.php`, bloc du thème « Logo animé » `cdje38/logo-anime`), puis bloc du thème « Prochains tournois » `cdje38/prochains-tournois` (rendu PHP dynamique, blocs internes pour les textes et le bouton, attributs `nombre` et `types`), puis groupe `comite`. Les classes CSS des blocs (Avancé > Classes CSS additionnelles) portent la mise en page : `bandeau`, `bandeau__grille conteneur`, `bandeau__texte`, `bandeau__visuel`, `bandeau__detail`, `comite`, `comite__grille conteneur`, `comite__texte`, `comite__mission` (+ `--trophee` ou `--ecole` pour l'icône), `comite__photos`, `comite__photo--principale` et `--secondaire`. Boutons : style Plein (bleu royal), Contour (secondaire) ou Doré. |
 | Actualités | `home.php` (page des articles) + filtres |
-| Agenda | `archive-cdje_evenement.php` : vue liste et vue mensuelle, filtres club, type, cadence, homologation, licence, archives |
-| Événement | `single-cdje_evenement.php` |
+| Agenda | `archive-cdje_evenement.php` : semi-hero, recherche (debounce de 350 ms, `assets/js/agenda.js`), saison, type (`/agenda/type/<slug>/`), à venir puis déjà joués, groupement par année et par mois, pagination de 10. À venir : vue mensuelle, filtres club, cadence, homologation, licence |
+| Événement | `single-cdje_evenement.php` : informations pratiques (lieu sur plusieurs lignes), texte, affiche en entier |
 | Clubs | `archive-cdje_club.php` : carte OpenStreetMap + liste |
 | Fiche club | `single-cdje_club.php` : coordonnées, carte, bouton vers le site, prochains événements |
 | Compétitions | pages (palmarès, circuit rapides jeunes, règlements) |
@@ -119,6 +127,7 @@ Leaflet auto-hébergé dans le thème (`assets/vendor/leaflet/`), tuiles OpenStr
 - Limitation des tentatives de connexion, HTTPS, mises à jour automatiques.
 - Sauvegarde hebdomadaire vers le Google Drive du comité.
 - Désactiver les commentaires partout (extension).
+- Les feuilles de style et scripts du thème portent leur date de modification comme numéro de version (`cdje38_version_fichier()` dans `inc/assets.php`) : après une mise à jour, les navigateurs chargent la nouvelle version sans vider leur cache.
 
 ## Hors MVP
 
