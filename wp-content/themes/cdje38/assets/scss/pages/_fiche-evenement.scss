@@ -12,6 +12,28 @@
       grid-template-columns: minmax(0, 7fr) minmax(0, 5fr);
       gap: 64px;
     }
+
+    &--sans-affiche {
+      @include from($desktop) {
+        grid-template-columns: minmax(0, 1fr);
+      }
+
+      & .fiche-evenement__infos {
+        @include from($desktop) {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+
+      & .fiche-evenement__contenu {
+        max-width: none;
+      }
+
+      & .fiche-evenement__contenu > .wp-block-gallery {
+        @include from($desktop) {
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+        }
+      }
+    }
   }
 
   &__retour {
