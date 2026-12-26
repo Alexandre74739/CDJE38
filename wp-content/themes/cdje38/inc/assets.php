@@ -70,7 +70,7 @@ add_action('wp_enqueue_scripts', function () {
 		array('strategy' => 'defer', 'in_footer' => true)
 	);
 
-	if (is_post_type_archive('cdje_evenement')) {
+	if (is_home()) {
 		wp_enqueue_script(
 			'cdje38-agenda',
 			CDJE38_THEME_URI . '/assets/js/agenda.js',
