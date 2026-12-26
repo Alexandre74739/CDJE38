@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "cdje38/dernieres-actualites",
+  "title": "Dernières actualités",
+  "category": "theme",
+  "icon": "megaphone",
+  "description": "Les dernières actualités et annonces de tournois, la plus récente mise en avant.",
+  "attributes": {
+    "nombre": { "type": "number", "default": 4 }
+  },
+  "supports": { "html": false, "reusable": false, "anchor": true },
+  "editorScript": "cdje38-blocs-editeur",
+  "render": "file:./rendu.php"
+}

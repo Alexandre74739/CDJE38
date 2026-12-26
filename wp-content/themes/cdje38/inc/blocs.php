@@ -16,6 +16,7 @@ add_action( 'init', function () {
 
 	register_block_type( CDJE38_THEME_DIR . '/blocs/logo-anime' );
 	register_block_type( CDJE38_THEME_DIR . '/blocs/prochains-tournois' );
+	register_block_type( CDJE38_THEME_DIR . '/blocs/dernieres-actualites' );
 
 	register_block_style(
 		'core/button',
