@@ -10,7 +10,12 @@
   var champRecherche = formulaire.querySelector('input[type="search"]');
   var menuSaison = formulaire.querySelector('select[name="saison"]');
   var saisonCourante = formulaire.getAttribute("data-saison-courante") || "";
-  var titrePage = document.querySelector(".semi-hero h1");
+  var nomFiltre =
+    formulaire.getAttribute("data-nom-filtre") || "type_evenement";
+  var cheminFiltre = formulaire.hasAttribute("data-chemin-filtre")
+    ? formulaire.getAttribute("data-chemin-filtre")
+    : "type/";
+  var contenuEntete = document.querySelector(".semi-hero__contenu");
   var mouvementReduit = window.matchMedia(
     "(prefers-reduced-motion: reduce)",
   ).matches;
@@ -19,17 +24,19 @@
   var delaiSaisie = 350;
   var minuteurSaisie = null;
   var requeteEnCours = null;
+  var adresseAffichee = formulaire.action;
+  var adresseActuelle = window.location.href;
 
   function adresseDuFormulaire() {
     var donnees = new FormData(formulaire);
-    var type = String(donnees.get("type_evenement") || "").trim();
+    var filtre = String(donnees.get(nomFiltre) || "").trim();
     var saison = String(donnees.get("saison") || "");
     var recherche = String(donnees.get("recherche") || "").trim();
     var adresse = formulaire.action.replace(/\/?$/, "/");
     var parametres = new URLSearchParams();
 
-    if (type) {
-      adresse += "type/" + encodeURIComponent(type) + "/";
+    if (filtre) {
+      adresse += cheminFiltre + encodeURIComponent(filtre) + "/";
     }
     if (saison && saison !== saisonCourante) {
       parametres.set("saison", saison);
@@ -41,19 +48,29 @@
     return new URL(adresse + (requete ? "?" + requete : "")).href;
   }
 
+  function filtreDeAdresse(url) {
+    var base = new URL(formulaire.action).pathname.replace(/\/?$/, "/");
+    if (url.pathname.indexOf(base + cheminFiltre) !== 0) {
+      return "";
+    }
+    var segment = url.pathname
+      .slice((base + cheminFiltre).length)
+      .split("/")[0];
+    return segment && segment !== "page" ? decodeURIComponent(segment) : "";
+  }
+
   function remplirFormulaire(adresse) {
     var url = new URL(adresse);
-    var type = url.pathname.match(/\/type\/([^/]+)\/?/);
+    var filtre = filtreDeAdresse(url);
     champRecherche.value = url.searchParams.get("recherche") || "";
     if (menuSaison) {
       menuSaison.value = url.searchParams.get("saison") || saisonCourante;
       menuSaison.dispatchEvent(new Event("cdje38:synchroniser"));
     }
     formulaire
-      .querySelectorAll('input[name="type_evenement"]')
+      .querySelectorAll('input[name="' + nomFiltre + '"]')
       .forEach(function (choix) {
-        choix.checked =
-          choix.value === (type ? decodeURIComponent(type[1]) : "");
+        choix.checked = choix.value === filtre;
       });
   }
 
@@ -105,7 +122,7 @@
       .then(function (html) {
         var page = new DOMParser().parseFromString(html, "text/html");
         var nouveauxResultats = page.getElementById("agenda-resultats");
-        var nouveauTitre = page.querySelector(".semi-hero h1");
+        var nouvelEntete = page.querySelector(".semi-hero__contenu");
         if (!nouveauxResultats) {
           throw new Error("contenu");
         }
@@ -113,13 +130,14 @@
         resultats.removeAttribute("aria-busy");
         requeteEnCours = null;
 
-        if (titrePage && nouveauTitre) {
-          titrePage.textContent = nouveauTitre.textContent;
+        if (contenuEntete && nouvelEntete) {
+          contenuEntete.innerHTML = nouvelEntete.innerHTML;
         }
+        adresseActuelle = adresse;
         if ("ajout" === historique) {
-          history.pushState({ agenda: true }, "", adresse);
+          history.pushState({ agenda: adresse }, "", adresseAffichee);
         } else if ("remplacement" === historique) {
-          history.replaceState({ agenda: true }, "", adresse);
+          history.replaceState({ agenda: adresse }, "", adresseAffichee);
         }
         if (page.title) {
           document.title = page.title;
@@ -142,7 +160,7 @@
   function actualiser(historique) {
     window.clearTimeout(minuteurSaisie);
     var adresse = adresseDuFormulaire();
-    if (adresse === window.location.href) {
+    if (adresse === adresseActuelle) {
       return;
     }
     charger(adresse, historique);
@@ -181,9 +199,15 @@
     remonterVersFormulaire();
   });
 
-  window.addEventListener("popstate", function () {
-    remplirFormulaire(window.location.href);
-    charger(window.location.href, "");
+  history.replaceState({ agenda: adresseActuelle }, "", window.location.href);
+
+  window.addEventListener("popstate", function (evenement) {
+    var adresse =
+      evenement.state && evenement.state.agenda
+        ? evenement.state.agenda
+        : window.location.href;
+    remplirFormulaire(adresse);
+    charger(adresse, "");
   });
 
   if (animer) {
