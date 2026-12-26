@@ -55,10 +55,10 @@ add_action('wp_enqueue_scripts', function () {
 	}
 
 	wp_register_script(
-		'cdje38-vitrine',
-		CDJE38_THEME_URI . '/assets/js/vitrine.js',
+		'cdje38-apparition',
+		CDJE38_THEME_URI . '/assets/js/apparition.js',
 		array('motion'),
-		cdje38_version_fichier('/assets/js/vitrine.js'),
+		cdje38_version_fichier('/assets/js/apparition.js'),
 		array('strategy' => 'defer', 'in_footer' => true)
 	);
 

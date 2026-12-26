@@ -13,11 +13,11 @@ if (defined('REST_REQUEST') && REST_REQUEST && !empty($_GET['cdje38_liste_seule'
 	cdje38_vitrine_evenements($evenements);
 	return;
 }
-wp_enqueue_script('cdje38-vitrine');
+wp_enqueue_script('cdje38-apparition');
 ?>
-<section <?php echo get_block_wrapper_attributes(array('class' => 'tournois', 'id' => $attributes['anchor'] ?? 'prochains-tournois')); // phpcs:ignore WordPress.Security.EscapeOutput -- échappé par WordPress. ?>>
+<section <?php echo get_block_wrapper_attributes(array('class' => 'tournois', 'id' => $attributes['anchor'] ?? 'prochains-tournois')); // phpcs:ignore WordPress.Security.EscapeOutput -- échappé par WordPress. ?> data-apparition>
 	<div class="tournois__grille conteneur">
-		<div class="tournois__entete">
+		<div class="tournois__entete" data-apparition-entete>
 			<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput -- blocs internes rendus par WordPress. ?>
 		</div>
 		<?php cdje38_vitrine_evenements($evenements); ?>

@@ -1,0 +1,6 @@
+.js [data-apparition].est-en-attente {
+  & [data-apparition-entete] > *,
+  & [data-apparition-element] {
+    opacity: 0;
+  }
+}

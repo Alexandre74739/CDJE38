@@ -297,13 +297,6 @@
   }
 }
 
-.js {
-  & .tournois.est-en-attente .tournois__entete > *,
-  & .tournois.est-en-attente .vitrine__ligne {
-    opacity: 0;
-  }
-}
-
 .ligne-evenement,
 .ligne-evenement__affiche img,
 .ligne-evenement__fleche {
