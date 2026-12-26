@@ -44,8 +44,8 @@
           "core/button",
           {
             className: "is-style-dore",
-            text: "Voir tout l'agenda de la saison",
-            url: "/agenda/",
+            text: "Voir tous les tournois de la saison",
+            url: "/actualites/",
           },
         ],
       ],
@@ -109,6 +109,86 @@
           el(rendu, {
             block: "cdje38/prochains-tournois",
             attributes: { nombre: attributs.nombre, types: types },
+            urlQueryArgs: { cdje38_liste_seule: 1 },
+          }),
+        ),
+      );
+    },
+    save: function () {
+      return el(editeur.InnerBlocks.Content);
+    },
+  });
+
+  var modeleActualites = [
+    [
+      "core/heading",
+      { level: 2, content: "Les dernières nouvelles des échecs en Isère" },
+    ],
+    [
+      "core/paragraph",
+      {
+        content:
+          "Résultats des championnats départementaux, nouvelles des clubs, échos de la presse : le comité rassemble ici ce qui fait bouger les échiquiers isérois.",
+      },
+    ],
+    [
+      "core/paragraph",
+      {
+        content:
+          "Que vous jouiez en club, en compétition ou simplement pour le plaisir, vous suivez la saison au fil des semaines, sans rien manquer.",
+      },
+    ],
+    [
+      "core/buttons",
+      {},
+      [
+        [
+          "core/button",
+          {
+            className: "is-style-outline",
+            text: "Toutes les actualités",
+            url: "/actualites/",
+          },
+        ],
+      ],
+    ],
+  ];
+
+  blocs.registerBlockType("cdje38/dernieres-actualites", {
+    edit: function (proprietes) {
+      var attributs = proprietes.attributes;
+
+      return el(
+        "section",
+        editeur.useBlockProps({ className: "actualites" }),
+        el(
+          editeur.InspectorControls,
+          null,
+          el(
+            composants.PanelBody,
+            { title: "Actualités affichées" },
+            el(composants.RangeControl, {
+              label: "Nombre d'actualités",
+              min: 3,
+              max: 7,
+              value: attributs.nombre,
+              onChange: function (valeur) {
+                proprietes.setAttributes({ nombre: valeur });
+              },
+            }),
+          ),
+        ),
+        el(
+          "div",
+          { className: "actualites__grille conteneur" },
+          el(
+            "div",
+            { className: "actualites__entete" },
+            el(editeur.InnerBlocks, { template: modeleActualites }),
+          ),
+          el(rendu, {
+            block: "cdje38/dernieres-actualites",
+            attributes: { nombre: attributs.nombre },
             urlQueryArgs: { cdje38_liste_seule: 1 },
           }),
         ),
