@@ -16,7 +16,7 @@ while ( have_posts() ) :
 	<article class="fiche-evenement">
 		<div class="conteneur fiche-evenement__grille">
 			<div class="fiche-evenement__texte">
-				<p class="fiche-evenement__retour"><a href="<?php echo esc_url( (string) get_post_type_archive_link( 'cdje_evenement' ) ); ?>"><?php esc_html_e( 'Retour à l’agenda', 'cdje38' ); ?></a></p>
+				<p class="fiche-evenement__retour"><a href="<?php echo esc_url( function_exists( 'cdje38_core_lien_actualites' ) ? cdje38_core_lien_actualites() : home_url( '/' ) ); ?>"><?php esc_html_e( 'Retour aux tournois et actualités', 'cdje38' ); ?></a></p>
 				<h1><?php the_title(); ?></h1>
 				<div class="fiche-evenement__infos">
 					<div>
