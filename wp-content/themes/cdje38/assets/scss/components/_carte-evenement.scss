@@ -171,6 +171,16 @@
     display: block;
   }
 
+  &__resume {
+    display: -webkit-box;
+    overflow: hidden;
+    margin: 8px 0 0;
+    font-size: 15px;
+    line-height: 1.5;
+    -webkit-box-orient: vertical;
+    -webkit-line-clamp: 2;
+  }
+
   &__actions {
     grid-column: 1 / -1;
     display: flex;
@@ -221,6 +231,10 @@
       border-radius: 2px;
       background: var(--vercorin);
       object-fit: contain;
+    }
+
+    &--photo img {
+      object-fit: cover;
     }
 
     @include from($desktop) {
