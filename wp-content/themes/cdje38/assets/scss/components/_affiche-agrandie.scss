@@ -14,6 +14,8 @@
   border: 0;
   background: transparent;
 
+  touch-action: pan-y;
+
   &::backdrop {
     background: color-mix(in srgb, var(--charcoal) 72%, transparent);
     backdrop-filter: blur(10px) grayscale(0.6);
@@ -30,6 +32,81 @@
     background: var(--white);
     box-shadow: 0 30px 80px -20px
       color-mix(in srgb, var(--charcoal) 80%, transparent);
+    user-select: none;
+    -webkit-user-drag: none;
+  }
+
+  &__navigation {
+    position: absolute;
+    top: 50%;
+    z-index: 1;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    width: 48px;
+    height: 48px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background: var(--white);
+    color: var(--royal-blue);
+    cursor: pointer;
+    box-shadow: 0 8px 24px -8px
+      color-mix(in srgb, var(--charcoal) 60%, transparent);
+    transform: translateY(-50%);
+    transition:
+      background-color 0.2s,
+      color 0.2s;
+
+    &:hover {
+      background: var(--gold);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 3px;
+    }
+
+    &--precedent {
+      left: 8px;
+
+      @include from($wide) {
+        left: -72px;
+      }
+    }
+
+    &--suivant {
+      right: 8px;
+
+      @include from($wide) {
+        right: -72px;
+      }
+    }
+  }
+
+  &--serie &__image {
+    max-height: calc(90vh - 48px);
+  }
+
+  &--serie &__navigation {
+    @include from($tablet) {
+      display: flex;
+    }
+  }
+
+  &__compteur {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    margin: 12px 0 0;
+    color: var(--white);
+    font-weight: 600;
+    text-align: center;
+
+    &:empty {
+      display: none;
+    }
   }
 
   &__fermer {
@@ -66,8 +143,9 @@
     }
 
     @include until($tablet) {
-      top: 8px;
-      right: 8px;
+      top: auto;
+      right: 0;
+      bottom: calc(100% + 12px);
     }
   }
 }
