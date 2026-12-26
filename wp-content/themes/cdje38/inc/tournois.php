@@ -182,73 +182,19 @@ function cdje38_carte_evenement( WP_Post $evenement, string $niveau_titre = 'h3'
 	<?php
 }
 
-function cdje38_titre_agenda( string $type ): string {
+function cdje38_titre_type( string $type ): string {
 	$titres = array(
 		'tournoi'     => __( 'Tournois et opens d’échecs en Isère', 'cdje38' ),
 		'championnat' => __( 'Championnats d’échecs en Isère, jeunes et scolaires', 'cdje38' ),
 		'stage'       => __( 'Stages d’échecs en Isère pour progresser', 'cdje38' ),
 	);
-	$titre = $titres[ $type ] ?? __( 'Tournois d’échecs en Isère : l’agenda de la saison', 'cdje38' );
-	return str_replace( array( ' en Isère', ' :' ), array( "\u{00A0}en\u{00A0}Isère", "\u{00A0}:" ), $titre );
+	$terme = get_term_by( 'slug', $type, 'cdje_type' );
+	$titre = $titres[ $type ] ?? ( $terme ? sprintf( __( '%s d’échecs en Isère', 'cdje38' ), $terme->name ) : '' );
+	return str_replace( ' en Isère', "\u{00A0}en\u{00A0}Isère", $titre );
 }
-
-add_filter( 'document_title_parts', function ( array $parties ): array {
-	if ( is_post_type_archive( 'cdje_evenement' ) && function_exists( 'cdje38_core_filtres_agenda' ) ) {
-		$filtres          = cdje38_core_filtres_agenda();
-		$saison           = 'toutes' !== $filtres['saison'] ? $filtres['saison'] : '';
-		if ( '' === $filtres['type'] ) {
-			$parties['title'] = $saison ? sprintf( __( 'Tournois d’échecs en Isère : agenda de la saison %s', 'cdje38' ), $saison ) : __( 'Tournois d’échecs en Isère : agenda de toutes les saisons', 'cdje38' );
-		} else {
-			$parties['title'] = cdje38_titre_agenda( $filtres['type'] ) . ( $saison ? sprintf( __( ', saison %s', 'cdje38' ), $saison ) : '' );
-		}
-	}
-	return $parties;
-} );
-
-function cdje38_page_agenda(): ?WP_Post {
-	$page = get_page_by_path( 'agenda' );
-	return $page instanceof WP_Post && 'publish' === $page->post_status ? $page : null;
-}
-
-function cdje38_contenu_page_agenda( string $type ): string {
-	$page = cdje38_page_agenda();
-	if ( ! $page || '' === trim( $page->post_content ) ) {
-		return '';
-	}
-	$html = '';
-	foreach ( parse_blocks( $page->post_content ) as $bloc ) {
-		if ( $type && 'core/heading' === $bloc['blockName'] && 1 === (int) ( $bloc['attrs']['level'] ?? 2 ) ) {
-			$html .= '<h1 class="wp-block-heading">' . esc_html( cdje38_titre_agenda( $type ) ) . '</h1>';
-			continue;
-		}
-		$html .= render_block( $bloc );
-	}
-	return $html;
-}
-
-add_filter( 'page_link', function ( string $lien, int $page_id ): string {
-	$page = cdje38_page_agenda();
-	return $page && $page->ID === $page_id ? (string) get_post_type_archive_link( 'cdje_evenement' ) : $lien;
-}, 10, 2 );
-
-add_action( 'template_redirect', function () {
-	$page = cdje38_page_agenda();
-	if ( $page && is_page( $page->ID ) ) {
-		wp_safe_redirect( (string) get_post_type_archive_link( 'cdje_evenement' ), 301 );
-		exit;
-	}
-} );
-
-add_filter( 'display_post_states', function ( array $etats, WP_Post $post ): array {
-	$page = cdje38_page_agenda();
-	if ( $page && $page->ID === $post->ID ) {
-		$etats['cdje38_agenda'] = __( 'Page de l’agenda', 'cdje38' );
-	}
-	return $etats;
-}, 10, 2 );
 function cdje38_vitrine_evenements( array $evenements ): void {
 	if ( ! $evenements ) {
-		echo '<p class="tournois__vide">' . esc_html__( 'Les clubs n’ont pas encore annoncé leurs prochains tournois. Les annonces arrivent en général quelques semaines avant chaque compétition : repassez bientôt ou parcourez l’agenda de la saison.', 'cdje38' ) . '</p>';
+		echo '<p class="tournois__vide">' . esc_html__( 'Les clubs n’ont pas encore annoncé leurs prochains tournois. Les annonces arrivent en général quelques semaines avant chaque compétition : repassez bientôt ou parcourez les actualités de la saison.', 'cdje38' ) . '</p>';
 		return;
 	}
 	?>
@@ -258,7 +204,7 @@ function cdje38_vitrine_evenements( array $evenements ): void {
 			$infos = cdje38_infos_evenement( $evenement );
 			$id    = 'vitrine-' . $index;
 			?>
-			<div class="vitrine__ligne">
+			<div class="vitrine__ligne" data-apparition-element>
 				<article class="ligne-evenement" aria-labelledby="<?php echo esc_attr( $id ); ?>">
 					<p class="ligne-evenement__date" aria-hidden="true">
 						<span class="ligne-evenement__jour"><?php echo esc_html( wp_date( 'j', $infos['debut'] ) ); ?></span>
