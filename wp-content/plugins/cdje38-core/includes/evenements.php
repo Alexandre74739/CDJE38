@@ -369,34 +369,8 @@ add_action( 'init', function () {
 	}
 }, 20 );
 
-function cdje38_core_lien_agenda( array $filtres = array() ): string {
-	$lien = (string) get_post_type_archive_link( CDJE38_CORE_EVENEMENT );
-	if ( ! empty( $filtres['type'] ) ) {
-		$lien = trailingslashit( $lien ) . 'type/' . rawurlencode( $filtres['type'] ) . '/';
-	}
-	$arguments = array();
-	if ( ! empty( $filtres['saison'] ) && cdje38_core_saison_de( current_time( 'Y-m-d' ) ) !== $filtres['saison'] ) {
-		$arguments['saison'] = $filtres['saison'];
-	}
-	if ( ! empty( $filtres['recherche'] ) ) {
-		$arguments['recherche'] = rawurlencode( $filtres['recherche'] );
-	}
-	return $arguments ? add_query_arg( $arguments, $lien ) : $lien;
-}
-
 function cdje38_core_saison_valide( string $saison ): bool {
 	return 'toutes' === $saison || ( preg_match( '/^(\d{4})-(\d{4})$/', $saison, $annees ) && (int) $annees[2] === (int) $annees[1] + 1 && (int) $annees[1] >= 2000 && (int) $annees[1] <= 2100 );
-}
-
-function cdje38_core_filtres_agenda(): array {
-	$type      = sanitize_title( (string) get_query_var( 'type_evenement' ) );
-	$saison    = (string) get_query_var( 'saison' );
-	$recherche = trim( sanitize_text_field( (string) get_query_var( 'recherche' ) ) );
-	return array(
-		'type'      => $type && term_exists( $type, 'cdje_type' ) ? $type : '',
-		'saison'    => cdje38_core_saison_valide( $saison ) ? $saison : cdje38_core_saison_de( current_time( 'Y-m-d' ) ),
-		'recherche' => mb_substr( $recherche, 0, 80 ),
-	);
 }
 
 function cdje38_core_saison_de( string $date ): string {
@@ -405,93 +379,6 @@ function cdje38_core_saison_de( string $date ): string {
 	$debut = $mois >= 9 ? $annee : $annee - 1;
 	return $debut . '-' . ( $debut + 1 );
 }
-
-function cdje38_core_saisons_evenements(): array {
-	global $wpdb;
-	$bornes   = $wpdb->get_row( $wpdb->prepare( "SELECT MIN(m.meta_value) AS premiere, MAX(m.meta_value) AS derniere FROM {$wpdb->postmeta} m INNER JOIN {$wpdb->posts} p ON p.ID = m.post_id WHERE m.meta_key = %s AND p.post_type = %s AND p.post_status = 'publish'", '_cdje_date_debut', CDJE38_CORE_EVENEMENT ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery -- deux dates, requête légère.
-	$en_cours = (int) substr( cdje38_core_saison_de( current_time( 'Y-m-d' ) ), 0, 4 );
-	$debut    = $bornes && $bornes->premiere ? min( $en_cours, (int) substr( cdje38_core_saison_de( $bornes->premiere ), 0, 4 ) ) : $en_cours;
-	$fin      = $bornes && $bornes->derniere ? max( $en_cours, (int) substr( cdje38_core_saison_de( $bornes->derniere ), 0, 4 ) ) : $en_cours;
-	$saisons  = array();
-	for ( $annee = $fin; $annee >= $debut; $annee-- ) {
-		$saisons[] = $annee . '-' . ( $annee + 1 );
-	}
-	return $saisons;
-}
-
-add_action( 'template_redirect', function () {
-	if ( ! is_post_type_archive( CDJE38_CORE_EVENEMENT ) ) {
-		return;
-	}
-	$type_demande = (string) get_query_var( 'type_evenement' );
-	if ( '' !== $type_demande && '' === cdje38_core_filtres_agenda()['type'] ) {
-		global $wp_query;
-		$wp_query->set_404();
-		status_header( 404 );
-		nocache_headers();
-		return;
-	}
-	if ( ! isset( $_GET['type_evenement'] ) ) { // phpcs:ignore WordPress.Security.NonceVerification -- simple filtre d'affichage.
-		return;
-	}
-	$filtres = cdje38_core_filtres_agenda();
-	wp_safe_redirect( cdje38_core_lien_agenda( $filtres ), 301 );
-	exit;
-} );
-
-add_action( 'pre_get_posts', function ( WP_Query $query ) {
-	if ( is_admin() || ! $query->is_main_query() || ! $query->is_post_type_archive( CDJE38_CORE_EVENEMENT ) ) {
-		return;
-	}
-	$filtres = cdje38_core_filtres_agenda();
-	if ( 'toutes' !== $filtres['saison'] ) {
-		$annee = (int) substr( $filtres['saison'], 0, 4 );
-		$query->set(
-			'meta_query',
-			array(
-				array(
-					'key'     => '_cdje_date_debut',
-					'value'   => array( $annee . '-09-01', ( $annee + 1 ) . '-08-31' ),
-					'compare' => 'BETWEEN',
-					'type'    => 'DATE',
-				),
-			)
-		);
-	}
-	$query->set( 'cdje38_ordre_agenda', true );
-	$query->set( 'posts_per_page', 10 );
-
-	if ( $filtres['type'] ) {
-		$query->set(
-			'tax_query',
-			array(
-				array(
-					'taxonomy' => 'cdje_type',
-					'field'    => 'slug',
-					'terms'    => $filtres['type'],
-				),
-			)
-		);
-	}
-	if ( $filtres['recherche'] ) {
-		$query->set( 'cdje38_recherche', $filtres['recherche'] );
-	}
-} );
-
-add_filter( 'posts_orderby', function ( string $ordre, WP_Query $query ): string {
-	if ( ! $query->get( 'cdje38_ordre_agenda' ) ) {
-		return $ordre;
-	}
-	global $wpdb;
-	$debut = "( SELECT d.meta_value FROM {$wpdb->postmeta} d WHERE d.post_id = {$wpdb->posts}.ID AND d.meta_key = '_cdje_date_debut' LIMIT 1 )";
-	$fin   = "( SELECT f.meta_value FROM {$wpdb->postmeta} f WHERE f.post_id = {$wpdb->posts}.ID AND f.meta_key = '_cdje_date_fin' LIMIT 1 )";
-	return $wpdb->prepare(
-		"CASE WHEN {$fin} >= %s THEN 0 ELSE 1 END ASC, CASE WHEN {$fin} >= %s THEN {$debut} END ASC, CASE WHEN {$fin} < %s THEN {$debut} END DESC, {$wpdb->posts}.post_title ASC",
-		current_time( 'Y-m-d' ),
-		current_time( 'Y-m-d' ),
-		current_time( 'Y-m-d' )
-	);
-}, 10, 2 );
 
 add_filter( 'posts_where', function ( string $where, WP_Query $query ): string {
 	$recherche = (string) $query->get( 'cdje38_recherche' );
