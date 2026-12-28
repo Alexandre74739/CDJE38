@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "cdje38/carte-clubs",
+  "title": "Carte des clubs",
+  "category": "theme",
+  "icon": "location-alt",
+  "description": "Section des clubs de l'Isère : carte satellite en relief, menu pour choisir un club et fiche du club.",
+  "supports": { "html": false, "reusable": false, "anchor": true },
+  "editorScript": "cdje38-blocs-editeur",
+  "render": "file:./rendu.php"
+}

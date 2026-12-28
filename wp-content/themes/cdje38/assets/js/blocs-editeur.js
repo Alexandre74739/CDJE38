@@ -198,6 +198,53 @@
       return el(editeur.InnerBlocks.Content);
     },
   });
+
+  var modeleCarteClubs = [
+    [
+      "core/heading",
+      { level: 2, content: "Un club d'échecs près de chez vous" },
+    ],
+    [
+      "core/paragraph",
+      {
+        content:
+          "Apprendre à jouer, reprendre après des années ou trouver enfin des adversaires à votre niveau, sans faire des kilomètres chaque semaine : c'est souvent ce qui pousse la porte d'un club. Partout en Isère, des bords du Rhône jusqu'aux vallées des Alpes, seize clubs accueillent les débutants comme les joueurs aguerris.",
+      },
+    ],
+    [
+      "core/paragraph",
+      {
+        content:
+          "Repérez le plus proche sur la carte ou choisissez-le dans la liste. Sa fiche vous donne l'adresse de la salle et vous mène à son site pour prendre contact.",
+      },
+    ],
+  ];
+
+  blocs.registerBlockType("cdje38/carte-clubs", {
+    edit: function () {
+      return el(
+        "section",
+        editeur.useBlockProps({ className: "carte-clubs" }),
+        el(
+          "div",
+          { className: "carte-clubs__grille conteneur" },
+          el(
+            "div",
+            { className: "carte-clubs__texte" },
+            el(editeur.InnerBlocks, { template: modeleCarteClubs }),
+          ),
+          el(
+            "p",
+            { className: "carte-clubs__apercu" },
+            "La carte des clubs s'affiche ici sur le site. Les clubs se gèrent dans le menu Clubs de l'administration.",
+          ),
+        ),
+      );
+    },
+    save: function () {
+      return el(editeur.InnerBlocks.Content);
+    },
+  });
 })(
   window.wp.blocks,
   window.wp.blockEditor,
