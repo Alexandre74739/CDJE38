@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "cdje38/liste-clubs",
+  "title": "Liste des clubs",
+  "category": "theme",
+  "icon": "groups",
+  "description": "Tous les clubs de l'Isère, chacun avec sa ville et un lien vers sa fiche.",
+  "supports": { "html": false, "reusable": false, "anchor": true },
+  "editorScript": "cdje38-blocs-editeur",
+  "render": "file:./rendu.php"
+}

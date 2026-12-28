@@ -1,0 +1,62 @@
+@use "../tools" as *;
+
+.liste-clubs {
+  overflow: hidden;
+
+  & > .conteneur {
+    position: relative;
+  }
+
+  .carte-clubs + & {
+    padding-top: 0;
+  }
+
+  &__entete {
+    margin-bottom: 32px;
+
+    & > h2 {
+      margin-top: 0;
+    }
+
+    & > p {
+      max-width: 620px;
+      margin: 0;
+    }
+
+    @include until($tablet) {
+      text-align: center;
+
+      & > p {
+        margin-inline: auto;
+      }
+    }
+  }
+
+  & .carte-evenement__infos {
+    @include from($tablet) {
+      display: grid;
+      grid-template-columns: minmax(0, 15rem) minmax(0, 24rem) 9rem;
+      justify-content: start;
+      gap: 10px 32px;
+    }
+  }
+
+  & .carte-evenement__info--salle {
+    grid-column: 1;
+  }
+
+  & .carte-evenement__info--horaires {
+    grid-column: 2;
+  }
+
+  & .carte-evenement__info--telephone {
+    grid-column: 3;
+  }
+
+  & .carte-evenement__actions {
+    @include from($desktop) {
+      align-self: stretch;
+      justify-content: center;
+    }
+  }
+}

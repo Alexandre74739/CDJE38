@@ -20,5 +20,6 @@ require CDJE38_THEME_DIR . '/inc/template-tags.php';
 require CDJE38_THEME_DIR . '/inc/composants.php';
 require CDJE38_THEME_DIR . '/inc/tournois.php';
 require CDJE38_THEME_DIR . '/inc/actualites.php';
+require CDJE38_THEME_DIR . '/inc/clubs.php';
 require CDJE38_THEME_DIR . '/inc/blocs.php';
 require CDJE38_THEME_DIR . '/inc/pied-de-page.php';

@@ -262,6 +262,46 @@
     },
   });
 
+  var modeleListeClubs = [
+    [
+      "core/heading",
+      { level: 2, content: "Tous les clubs d'échecs, d'un coup d'œil" },
+    ],
+    [
+      "core/paragraph",
+      {
+        content:
+          "Salle, soirs de jeu, téléphone : comparez les clubs en un instant, puis ouvrez la fiche de celui qui vous tente pour voir ses tournois et ses actualités.",
+      },
+    ],
+  ];
+
+  blocs.registerBlockType("cdje38/liste-clubs", {
+    edit: function () {
+      return el(
+        "section",
+        editeur.useBlockProps({ className: "agenda liste-clubs" }),
+        el(
+          "div",
+          { className: "conteneur" },
+          el(
+            "div",
+            { className: "liste-clubs__entete" },
+            el(editeur.InnerBlocks, { template: modeleListeClubs }),
+          ),
+          el(rendu, {
+            block: "cdje38/liste-clubs",
+            urlQueryArgs: { cdje38_liste_seule: 1 },
+            className: "apercu-editeur",
+          }),
+        ),
+      );
+    },
+    save: function () {
+      return el(editeur.InnerBlocks.Content);
+    },
+  });
+
   var photoDuComite = function (proprietes, role, libelle) {
     var idPhoto = proprietes.attributes[role];
     var media = donneesWp.useSelect(

@@ -892,7 +892,7 @@ body:has(.bandeau) #contenu {
   padding-top: 0;
 }
 
-.contenu-accueil > :not(.bandeau, .tournois, .comite, .actualites, .carte-clubs) {
+.contenu-accueil > :not(.bandeau, .tournois, .comite, .actualites, .carte-clubs, .agenda) {
   max-width: var(--max-width);
   margin-inline: auto;
   padding-inline: var(--gutter);
@@ -904,7 +904,7 @@ body:has(.bandeau) #contenu {
   gap: 12px;
 }
 
-.contenu-page > :not(.bandeau, .tournois, .comite, .actualites, .carte-clubs) {
+.contenu-page > :not(.bandeau, .tournois, .comite, .actualites, .carte-clubs, .agenda) {
   max-width: var(--max-width);
   margin-inline: auto;
   padding-inline: var(--gutter);
@@ -1682,6 +1682,28 @@ label:has(> input[type=checkbox]) {
   .carte-evenement__date {
     width: 84px;
     height: 96px;
+  }
+}
+.carte-evenement.carte-evenement--sans-date {
+  grid-template-columns: minmax(0, 1fr);
+}
+.carte-evenement.carte-evenement--sans-date .carte-evenement__actions {
+  grid-column: 1;
+}
+@media (min-width: 768px) {
+  .carte-evenement.carte-evenement--sans-date {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+@media (min-width: 1024px) {
+  .carte-evenement.carte-evenement--sans-date {
+    grid-template-columns: minmax(0, 1fr) 180px;
+  }
+  .carte-evenement.carte-evenement--sans-date:has(.carte-evenement__affiche) {
+    grid-template-columns: minmax(0, 1fr) 180px 80px;
+  }
+  .carte-evenement.carte-evenement--sans-date .carte-evenement__actions {
+    grid-column: 2;
   }
 }
 .carte-evenement--passee .carte-evenement__date {
@@ -2952,6 +2974,57 @@ label:has(> input[type=checkbox]) {
 }
 .carte-clubs__repere.est-actif > span::before, .carte-clubs__repere.est-actif > span::after {
   background: var(--vercorin);
+}
+
+.liste-clubs {
+  overflow: hidden;
+}
+.liste-clubs > .conteneur {
+  position: relative;
+}
+.carte-clubs + .liste-clubs {
+  padding-top: 0;
+}
+.liste-clubs__entete {
+  margin-bottom: 32px;
+}
+.liste-clubs__entete > h2 {
+  margin-top: 0;
+}
+.liste-clubs__entete > p {
+  max-width: 620px;
+  margin: 0;
+}
+@media (max-width: 767px) {
+  .liste-clubs__entete {
+    text-align: center;
+  }
+  .liste-clubs__entete > p {
+    margin-inline: auto;
+  }
+}
+@media (min-width: 768px) {
+  .liste-clubs .carte-evenement__infos {
+    display: grid;
+    grid-template-columns: minmax(0, 15rem) minmax(0, 24rem) 9rem;
+    justify-content: start;
+    gap: 10px 32px;
+  }
+}
+.liste-clubs .carte-evenement__info--salle {
+  grid-column: 1;
+}
+.liste-clubs .carte-evenement__info--horaires {
+  grid-column: 2;
+}
+.liste-clubs .carte-evenement__info--telephone {
+  grid-column: 3;
+}
+@media (min-width: 1024px) {
+  .liste-clubs .carte-evenement__actions {
+    align-self: stretch;
+    justify-content: center;
+  }
 }
 
 .pied {

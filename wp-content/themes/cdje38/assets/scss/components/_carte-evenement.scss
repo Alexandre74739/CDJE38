@@ -57,6 +57,30 @@
     }
   }
 
+  &.carte-evenement--sans-date {
+    grid-template-columns: minmax(0, 1fr);
+
+    & .carte-evenement__actions {
+      grid-column: 1;
+    }
+
+    @include from($tablet) {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    @include from($desktop) {
+      grid-template-columns: minmax(0, 1fr) 180px;
+
+      &:has(.carte-evenement__affiche) {
+        grid-template-columns: minmax(0, 1fr) 180px 80px;
+      }
+
+      & .carte-evenement__actions {
+        grid-column: 2;
+      }
+    }
+  }
+
   &--passee {
     & .carte-evenement__date {
       background: var(--vercorin);

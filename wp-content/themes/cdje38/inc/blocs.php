@@ -18,6 +18,7 @@ add_action( 'init', function () {
 	register_block_type( CDJE38_THEME_DIR . '/blocs/prochains-tournois' );
 	register_block_type( CDJE38_THEME_DIR . '/blocs/dernieres-actualites' );
 	register_block_type( CDJE38_THEME_DIR . '/blocs/carte-clubs' );
+	register_block_type( CDJE38_THEME_DIR . '/blocs/liste-clubs' );
 	register_block_type( CDJE38_THEME_DIR . '/blocs/photos-comite' );
 
 	register_block_style(
