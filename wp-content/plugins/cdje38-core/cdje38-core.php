@@ -34,6 +34,7 @@ require CDJE38_CORE_DIR . 'includes/media.php';
 require CDJE38_CORE_DIR . 'includes/svg.php';
 require CDJE38_CORE_DIR . 'includes/comments.php';
 require CDJE38_CORE_DIR . 'includes/acces.php';
+require CDJE38_CORE_DIR . 'includes/clubs.php';
 require CDJE38_CORE_DIR . 'includes/evenements.php';
 require CDJE38_CORE_DIR . 'includes/actualites.php';
 require CDJE38_CORE_DIR . 'includes/dossiers.php';

@@ -1,0 +1,235 @@
+<?php
+/**
+ * @package CDJE38_Core
+ */
+
+defined( 'ABSPATH' ) || exit;
+
+const CDJE38_CORE_CLUB = 'cdje_club';
+
+function cdje38_core_champs_club(): array {
+	return array(
+		'_cdje_adresse'   => array( 'libelle' => __( 'Salle de jeu (une ligne pour la salle, une pour la rue, une pour le code postal et la ville)', 'cdje38-core' ), 'type' => 'lignes' ),
+		'_cdje_ville'     => array( 'libelle' => __( 'Ville', 'cdje38-core' ), 'type' => 'texte' ),
+		'_cdje_horaires'  => array( 'libelle' => __( 'Horaires', 'cdje38-core' ), 'type' => 'lignes' ),
+		'_cdje_email'     => array( 'libelle' => __( 'E-mail de contact', 'cdje38-core' ), 'type' => 'email' ),
+		'_cdje_telephone' => array( 'libelle' => __( 'Téléphone', 'cdje38-core' ), 'type' => 'texte' ),
+		'_cdje_site'      => array( 'libelle' => __( 'Site du club', 'cdje38-core' ), 'type' => 'url' ),
+		'_cdje_lat'       => array( 'libelle' => __( 'Latitude (calculée depuis l\'adresse si elle est vide)', 'cdje38-core' ), 'type' => 'latitude' ),
+		'_cdje_lng'       => array( 'libelle' => __( 'Longitude (calculée depuis l\'adresse si elle est vide)', 'cdje38-core' ), 'type' => 'longitude' ),
+	);
+}
+
+function cdje38_core_nettoyer_champ_club( string $type, $valeur ): string {
+	$valeur = trim( (string) $valeur );
+	if ( in_array( $type, array( 'latitude', 'longitude' ), true ) ) {
+		$valeur = str_replace( ',', '.', $valeur );
+		$limite = 'latitude' === $type ? 90 : 180;
+		return is_numeric( $valeur ) && abs( (float) $valeur ) <= $limite ? (string) round( (float) $valeur, 6 ) : '';
+	}
+	return match ( $type ) {
+		'email'  => sanitize_email( $valeur ),
+		'url'    => wp_http_validate_url( $valeur ) ? esc_url_raw( $valeur, array( 'http', 'https' ) ) : '',
+		'lignes' => sanitize_textarea_field( $valeur ),
+		default  => sanitize_text_field( $valeur ),
+	};
+}
+
+add_action( 'init', function () {
+	register_post_type(
+		CDJE38_CORE_CLUB,
+		array(
+			'labels'             => array(
+				'name'               => __( 'Clubs', 'cdje38-core' ),
+				'singular_name'      => __( 'Club', 'cdje38-core' ),
+				'menu_name'          => __( 'Clubs', 'cdje38-core' ),
+				'add_new'            => __( 'Ajouter un club', 'cdje38-core' ),
+				'add_new_item'       => __( 'Ajouter un club', 'cdje38-core' ),
+				'edit_item'          => __( 'Modifier le club', 'cdje38-core' ),
+				'new_item'           => __( 'Nouveau club', 'cdje38-core' ),
+				'search_items'       => __( 'Rechercher un club', 'cdje38-core' ),
+				'not_found'          => __( 'Aucun club.', 'cdje38-core' ),
+				'not_found_in_trash' => __( 'Aucun club dans la corbeille.', 'cdje38-core' ),
+				'all_items'          => __( 'Tous les clubs', 'cdje38-core' ),
+			),
+			'public'             => false,
+			'show_ui'            => true,
+			'show_in_menu'       => true,
+			'show_in_rest'       => true,
+			'menu_position'      => 6,
+			'menu_icon'          => 'dashicons-location-alt',
+			'supports'           => array( 'title', 'editor', 'thumbnail', 'revisions' ),
+			'capability_type'    => 'post',
+			'capabilities'       => array( 'create_posts' => 'manage_options' ),
+			'map_meta_cap'       => true,
+		)
+	);
+
+	foreach ( cdje38_core_champs_club() as $cle => $champ ) {
+		register_post_meta(
+			CDJE38_CORE_CLUB,
+			$cle,
+			array(
+				'type'              => 'string',
+				'single'            => true,
+				'default'           => '',
+				'show_in_rest'      => false,
+				'sanitize_callback' => function ( $valeur ) use ( $champ ) {
+					return cdje38_core_nettoyer_champ_club( $champ['type'], $valeur );
+				},
+				'auth_callback'     => function ( $autorise, $cle_meta, $post_id ) {
+					return current_user_can( 'edit_post', $post_id );
+				},
+			)
+		);
+	}
+} );
+
+add_action( 'add_meta_boxes_' . CDJE38_CORE_CLUB, function () {
+	add_meta_box(
+		'cdje38-club',
+		__( 'Coordonnées du club', 'cdje38-core' ),
+		'cdje38_core_afficher_boite_club',
+		CDJE38_CORE_CLUB,
+		'normal',
+		'high'
+	);
+} );
+
+function cdje38_core_afficher_boite_club( WP_Post $post ): void {
+	wp_nonce_field( 'cdje38_club_' . $post->ID, 'cdje38_club_nonce' );
+	echo '<table class="form-table" role="presentation"><tbody>';
+	foreach ( cdje38_core_champs_club() as $cle => $champ ) {
+		$valeur = (string) get_post_meta( $post->ID, $cle, true );
+		if ( 'lignes' === $champ['type'] ) {
+			printf(
+				'<tr><th scope="row"><label for="%1$s">%2$s</label></th><td><textarea id="%1$s" name="cdje38_club[%1$s]" rows="3" class="large-text">%3$s</textarea></td></tr>',
+				esc_attr( $cle ),
+				esc_html( $champ['libelle'] ),
+				esc_textarea( $valeur )
+			);
+			continue;
+		}
+		$type_html = array( 'email' => 'email', 'url' => 'url' )[ $champ['type'] ] ?? 'text';
+		printf(
+			'<tr><th scope="row"><label for="%1$s">%2$s</label></th><td><input type="%3$s" id="%1$s" name="cdje38_club[%1$s]" value="%4$s" class="regular-text"%5$s></td></tr>',
+			esc_attr( $cle ),
+			esc_html( $champ['libelle'] ),
+			esc_attr( $type_html ),
+			esc_attr( $valeur ),
+			in_array( $champ['type'], array( 'latitude', 'longitude' ), true ) ? ' inputmode="decimal"' : ''
+		);
+	}
+	echo '</tbody></table>';
+}
+
+add_action( 'save_post_' . CDJE38_CORE_CLUB, function ( int $post_id ) {
+	if ( defined( 'DOING_AUTOSAVE' ) && DOING_AUTOSAVE ) {
+		return;
+	}
+	if ( ! isset( $_POST['cdje38_club_nonce'], $_POST['cdje38_club'] ) || ! is_array( $_POST['cdje38_club'] ) ) {
+		return;
+	}
+	if ( ! wp_verify_nonce( sanitize_key( wp_unslash( $_POST['cdje38_club_nonce'] ) ), 'cdje38_club_' . $post_id ) ) {
+		return;
+	}
+	if ( ! current_user_can( 'edit_post', $post_id ) ) {
+		return;
+	}
+
+	$adresse_avant = (string) get_post_meta( $post_id, '_cdje_adresse', true );
+	$saisie        = wp_unslash( $_POST['cdje38_club'] ); // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- nettoyé champ par champ.
+	foreach ( cdje38_core_champs_club() as $cle => $champ ) {
+		$valeur = cdje38_core_nettoyer_champ_club( $champ['type'], $saisie[ $cle ] ?? '' );
+		if ( '' === $valeur ) {
+			delete_post_meta( $post_id, $cle );
+		} else {
+			update_post_meta( $post_id, $cle, $valeur );
+		}
+	}
+
+	$adresse        = (string) get_post_meta( $post_id, '_cdje_adresse', true );
+	$sans_position  = '' === (string) get_post_meta( $post_id, '_cdje_lat', true ) || '' === (string) get_post_meta( $post_id, '_cdje_lng', true );
+	$adresse_changee = $adresse !== $adresse_avant;
+	if ( $adresse && ( $sans_position || $adresse_changee ) ) {
+		cdje38_core_placer_club( $post_id, $adresse . ' ' . get_post_meta( $post_id, '_cdje_ville', true ) );
+	}
+} );
+
+function cdje38_core_placer_club( int $post_id, string $adresse ): bool {
+	$reponse = wp_remote_get(
+		add_query_arg(
+			array(
+				'q'     => rawurlencode( preg_replace( '/\s+/', ' ', $adresse ) ),
+				'limit' => 1,
+			),
+			'https://api-adresse.data.gouv.fr/search/'
+		),
+		array( 'timeout' => 5 )
+	);
+	if ( is_wp_error( $reponse ) || 200 !== wp_remote_retrieve_response_code( $reponse ) ) {
+		return false;
+	}
+	$donnees     = json_decode( wp_remote_retrieve_body( $reponse ), true );
+	$coordonnees = $donnees['features'][0]['geometry']['coordinates'] ?? null;
+	if ( ! is_array( $coordonnees ) || 2 !== count( $coordonnees ) ) {
+		return false;
+	}
+	update_post_meta( $post_id, '_cdje_lng', cdje38_core_nettoyer_champ_club( 'longitude', $coordonnees[0] ) );
+	update_post_meta( $post_id, '_cdje_lat', cdje38_core_nettoyer_champ_club( 'latitude', $coordonnees[1] ) );
+	return true;
+}
+
+function cdje38_core_clubs_sur_la_carte(): array {
+	$clubs = get_posts(
+		array(
+			'post_type'      => CDJE38_CORE_CLUB,
+			'post_status'    => 'publish',
+			'posts_per_page' => 100,
+			'orderby'        => 'title',
+			'order'          => 'ASC',
+		)
+	);
+	$places = array();
+	foreach ( $clubs as $club ) {
+		$latitude  = (string) get_post_meta( $club->ID, '_cdje_lat', true );
+		$longitude = (string) get_post_meta( $club->ID, '_cdje_lng', true );
+		if ( '' === $latitude || '' === $longitude ) {
+			continue;
+		}
+		$places[] = array(
+			'id'        => $club->ID,
+			'nom'       => html_entity_decode( wp_strip_all_tags( get_the_title( $club ) ), ENT_QUOTES, 'UTF-8' ),
+			'ville'     => (string) get_post_meta( $club->ID, '_cdje_ville', true ),
+			'adresse'   => (string) get_post_meta( $club->ID, '_cdje_adresse', true ),
+			'site'      => (string) get_post_meta( $club->ID, '_cdje_site', true ),
+			'latitude'  => (float) $latitude,
+			'longitude' => (float) $longitude,
+		);
+	}
+	return $places;
+}
+
+add_filter( 'manage_' . CDJE38_CORE_CLUB . '_posts_columns', function ( array $colonnes ): array {
+	$nouvelles = array();
+	foreach ( $colonnes as $cle => $libelle ) {
+		$nouvelles[ $cle ] = $libelle;
+		if ( 'title' === $cle ) {
+			$nouvelles['cdje_ville'] = __( 'Ville', 'cdje38-core' );
+			$nouvelles['cdje_carte'] = __( 'Sur la carte', 'cdje38-core' );
+		}
+	}
+	unset( $nouvelles['date'] );
+	return $nouvelles;
+} );
+
+add_action( 'manage_' . CDJE38_CORE_CLUB . '_posts_custom_column', function ( string $colonne, int $post_id ) {
+	if ( 'cdje_ville' === $colonne ) {
+		echo esc_html( (string) get_post_meta( $post_id, '_cdje_ville', true ) );
+		return;
+	}
+	if ( 'cdje_carte' === $colonne ) {
+		$place = get_post_meta( $post_id, '_cdje_lat', true ) && get_post_meta( $post_id, '_cdje_lng', true );
+		echo $place ? esc_html__( 'Oui', 'cdje38-core' ) : esc_html__( 'Non : vérifiez l\'adresse', 'cdje38-core' );
+	}
+}, 10, 2 );
