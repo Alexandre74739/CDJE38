@@ -95,11 +95,12 @@ function cdje38_lien_externe( string $url, string $texte, string $precision, str
 		return;
 	}
 	printf(
-		'<a class="%1$s" href="%2$s" rel="noopener noreferrer nofollow">%3$s<span class="screen-reader-text"> %4$s</span></a>',
+		'<a class="%1$s" href="%2$s" target="_blank" rel="noopener noreferrer nofollow">%3$s<span class="screen-reader-text"> %4$s, %5$s</span></a>',
 		esc_attr( $classe ),
 		esc_url( $url, array( 'http', 'https' ) ),
 		esc_html( $texte ),
-		esc_html( $precision )
+		esc_html( $precision ),
+		esc_html__( 'dans un nouvel onglet', 'cdje38' )
 	);
 }
 
