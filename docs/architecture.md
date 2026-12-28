@@ -75,7 +75,7 @@ Articles classiques de WordPress, avec un champ `_cdje_club_id` facultatif pour 
 
 ### `cdje_partenaire` (Partenaires)
 
-Partenaires et financeurs affichés dans le pied de page de toutes les pages (la convention d'un financeur demande souvent son logo sur le site). Code : `cdje38-core/includes/partenaires.php`. Menu « Partenaires » de l'administration, réservé aux administrateurs (`manage_options` pour créer, modifier, publier et supprimer). Pas de page publique. Un partenaire sans logo n'est pas affiché. Le logo choisi se range seul dans le dossier « Identité visuelle/Partenaires » de la médiathèque s'il n'est dans aucun dossier.
+Partenaires et financeurs affichés dans le pied de page de toutes les pages (la convention d'un financeur demande souvent son logo sur le site). Code : `cdje38-core/includes/partenaires.php`. Sous-menus « Tous les partenaires » et « Ajouter un partenaire » du menu « Pied de page » de l'administration, réservés aux administrateurs (`manage_options` pour créer, modifier, publier et supprimer). Pas de page publique. Un partenaire sans logo n'est pas affiché. Une aide sous la boîte du logo indique le format attendu (couleur, fond transparent, sans marges) : le thème gère la taille et la tuile. Le logo choisi se range seul dans le dossier « Identité visuelle/Partenaires » de la médiathèque s'il n'est dans aucun dossier.
 
 | Champ | Clé méta | Type |
 | --- | --- | --- |
@@ -86,9 +86,19 @@ Partenaires et financeurs affichés dans le pied de page de toutes les pages (la
 
 Pour le thème : `cdje38_core_partenaires()` renvoie les partenaires publiés qui ont un logo (`nom`, `logo`, `site`), dans l'ordre choisi, 30 au plus.
 
-### Coordonnées du comité
+### Pied de page (réglages)
 
-Réglages du site, pas un type de contenu. Code : `cdje38-core/includes/coordonnees.php`. Section « Coordonnées du comité » de Réglages > Général (administrateurs) : options `cdje38_courriel` (par défaut cdjeisere@gmail.com), `cdje38_telephone` et `cdje38_adresse` (une ligne par ligne d'adresse), nettoyées à l'enregistrement. Pour le thème : `cdje38_core_coordonnees()` renvoie `courriel`, `telephone` et `adresse` ; le pied de page n'affiche que celles qui sont remplies.
+Réglages du site, pas un type de contenu. Code : `cdje38-core/includes/pied-de-page.php`. Menu « Pied de page » de l'administration (administrateurs, `manage_options`), page « Textes et contact » faite avec l'API des réglages (groupe `cdje38_pied_de_page`) : le client saisit le contenu, le thème garde toute la mise en forme. La page rappelle aussi où se règle le reste : partenaires, menus et logo blanc.
+
+| Réglage | Option | Nettoyage | Vide |
+| --- | --- | --- | --- |
+| Présentation du comité | `cdje38_pied_de_page[presentation]` | texte sans balises, sur une ligne | phrase masquée |
+| Titre des partenaires et des colonnes 2, 3 et 4 | `[titre_partenaires]`, `[titre_site]`, `[titre_jouer]`, `[titre_contact]` | texte | texte d'origine |
+| Mention en bas de page | `[mention]` | texte, précédé de « © » et de l'année | texte d'origine |
+| Bouton jaune et bouton à bordure blanche | `[bouton_principal_texte]`, `[bouton_principal_lien]`, `[bouton_secondaire_texte]`, `[bouton_secondaire_lien]` | lien : URL http ou https, ou chemin du site commençant par `/` (`javascript:` et autres refusés) | bouton masqué |
+| Téléphone, e-mail, adresse postale | `cdje38_telephone`, `cdje38_courriel` (par défaut cdjeisere@gmail.com), `cdje38_adresse` (une ligne par ligne d'adresse) | chiffres, `+`, espaces et points ; e-mail valide ; texte sur plusieurs lignes | ligne masquée |
+
+Pour le thème : `cdje38_core_pied_de_page()` renvoie les textes et boutons (valeurs d'origine tant que rien n'est enregistré) et `cdje38_core_coordonnees()` renvoie `courriel`, `telephone` et `adresse`. Hors de cette page : liens de la 2e colonne (emplacement de menu « Pied de page », sinon menu principal), liens légaux (emplacement « Liens légaux du pied de page », sinon Mentions légales et la page de confidentialité de WordPress), pages de la 3e colonne (sous-menu « Compétitions » du menu principal). La ligne « Conçu et développé par » n'est pas modifiable.
 
 ### Palmarès
 

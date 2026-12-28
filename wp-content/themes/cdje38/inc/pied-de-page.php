@@ -150,7 +150,7 @@ function cdje38_partenaires_pied(): void {
 	}
 	?>
 	<div class="pied__partenaires">
-		<h2 class="pied__etiquette"><?php esc_html_e( 'Avec le soutien de', 'cdje38' ); ?></h2>
+		<h2 class="pied__etiquette"><?php echo esc_html( cdje38_reglages_pied()['titre_partenaires'] ); ?></h2>
 		<ul class="pied__logos">
 			<?php foreach ( $partenaires as $partenaire ) : ?>
 				<li>
@@ -185,7 +185,61 @@ function cdje38_partenaires_pied(): void {
 	<?php
 }
 
+function cdje38_reglages_pied(): array {
+	$reglages = function_exists( 'cdje38_core_pied_de_page' ) ? cdje38_core_pied_de_page() : array();
+	return array_merge(
+		array(
+			'presentation'            => '',
+			'titre_partenaires'       => __( 'Avec le soutien de', 'cdje38' ),
+			'titre_site'              => __( 'Explorer le site', 'cdje38' ),
+			'titre_jouer'             => __( 'Jouer en Isère', 'cdje38' ),
+			'titre_contact'           => __( 'Nous contacter', 'cdje38' ),
+			'mention'                 => 'CDJE38',
+			'bouton_principal_texte'  => '',
+			'bouton_principal_lien'   => '',
+			'bouton_secondaire_texte' => '',
+			'bouton_secondaire_lien'  => '',
+		),
+		$reglages
+	);
+}
+
+function cdje38_adresse_lien_pied( string $lien ): string {
+	return str_starts_with( $lien, '/' ) && ! str_starts_with( $lien, '//' ) ? home_url( $lien ) : $lien;
+}
+
+function cdje38_boutons_pied(): void {
+	$reglages = cdje38_reglages_pied();
+	$boutons  = array(
+		'dore'  => array( $reglages['bouton_principal_texte'], $reglages['bouton_principal_lien'] ),
+		'clair' => array( $reglages['bouton_secondaire_texte'], $reglages['bouton_secondaire_lien'] ),
+	);
+	$boutons = array_filter( $boutons, fn( array $bouton ): bool => '' !== $bouton[0] && '' !== $bouton[1] );
+	if ( ! $boutons ) {
+		return;
+	}
+	echo '<div class="pied__boutons">';
+	foreach ( $boutons as $style => $bouton ) {
+		printf(
+			'<a class="bouton bouton--%1$s" href="%2$s">%3$s</a>',
+			esc_attr( $style ),
+			esc_url( cdje38_adresse_lien_pied( $bouton[1] ) ),
+			esc_html( $bouton[0] )
+		);
+	}
+	echo '</div>';
+}
+
 function cdje38_liens_legaux_pied(): array {
+	if ( has_nav_menu( 'legal' ) ) {
+		return array_map(
+			fn( $element ): array => array(
+				'texte'   => wp_strip_all_tags( $element->title ),
+				'adresse' => (string) $element->url,
+			),
+			array_filter( cdje38_elements_menu( 'legal' ), fn( $element ): bool => 0 === (int) $element->menu_item_parent )
+		);
+	}
 	$liens = array(
 		array(
 			'texte'   => __( 'Mentions légales', 'cdje38' ),

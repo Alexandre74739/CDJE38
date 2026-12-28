@@ -38,8 +38,8 @@ require CDJE38_CORE_DIR . 'includes/clubs.php';
 require CDJE38_CORE_DIR . 'includes/evenements.php';
 require CDJE38_CORE_DIR . 'includes/actualites.php';
 require CDJE38_CORE_DIR . 'includes/dossiers.php';
+require CDJE38_CORE_DIR . 'includes/pied-de-page.php';
 require CDJE38_CORE_DIR . 'includes/partenaires.php';
-require CDJE38_CORE_DIR . 'includes/coordonnees.php';
 
 /**
  * Activation : crée le rôle « Président de club » et met à jour les règles de réécriture.

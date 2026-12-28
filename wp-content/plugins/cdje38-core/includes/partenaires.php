@@ -30,10 +30,8 @@ add_action( 'init', function () {
 			),
 			'public'          => false,
 			'show_ui'         => true,
-			'show_in_menu'    => true,
+			'show_in_menu'    => CDJE38_CORE_PAGE_PIED,
 			'show_in_rest'    => true,
-			'menu_position'   => 7,
-			'menu_icon'       => 'dashicons-heart',
 			'supports'        => array( 'title', 'thumbnail', 'page-attributes' ),
 			'capability_type' => 'post',
 			'capabilities'    => array(
@@ -197,4 +195,14 @@ add_action( 'manage_' . CDJE38_CORE_PARTENAIRE . '_posts_custom_column', functio
 	if ( 'cdje_ordre' === $colonne ) {
 		echo esc_html( (string) get_post_field( 'menu_order', $post_id ) );
 	}
+}, 10, 2 );
+
+add_filter( 'admin_post_thumbnail_html', function ( string $contenu, int $post_id ): string {
+	if ( CDJE38_CORE_PARTENAIRE !== get_post_type( $post_id ) ) {
+		return $contenu;
+	}
+	return $contenu . sprintf(
+		'<p class="description">%s</p>',
+		esc_html__( 'PNG, JPG ou SVG, en couleur, idéalement sur fond transparent et sans marges autour. Le thème le place sur une petite tuile blanche et ajuste sa taille.', 'cdje38-core' )
+	);
 }, 10, 2 );

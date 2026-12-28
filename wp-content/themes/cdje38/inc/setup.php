@@ -35,6 +35,7 @@ add_action( 'after_setup_theme', function () {
 		array(
 			'principal' => __( 'Menu principal', 'cdje38' ),
 			'pied'      => __( 'Pied de page', 'cdje38' ),
+			'legal'     => __( 'Liens légaux du pied de page', 'cdje38' ),
 		)
 	);
 } );

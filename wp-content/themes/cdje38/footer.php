@@ -4,6 +4,8 @@
  */
 
 defined( 'ABSPATH' ) || exit;
+
+$reglages_pied = cdje38_reglages_pied();
 ?>
 </main>
 
@@ -16,50 +18,45 @@ defined( 'ABSPATH' ) || exit;
 				<a class="pied__accueil" href="<?php echo esc_url( home_url( '/' ) ); ?>" rel="home">
 					<?php cdje38_logo_pied(); ?>
 				</a>
-				<p class="pied__presentation"><?php esc_html_e( 'Le comité fédère les clubs d’échecs de l’Isère, organise les championnats jeunes et scolaires et relaie les tournois de tout le département.', 'cdje38' ); ?></p>
+				<?php if ( $reglages_pied['presentation'] ) : ?>
+					<p class="pied__presentation"><?php echo esc_html( $reglages_pied['presentation'] ); ?></p>
+				<?php endif; ?>
 				<?php cdje38_partenaires_pied(); ?>
 			</div>
 
 			<nav class="pied__colonne" aria-labelledby="pied-titre-site">
-				<h2 class="pied__titre" id="pied-titre-site"><?php esc_html_e( 'Explorer le site', 'cdje38' ); ?></h2>
+				<h2 class="pied__titre" id="pied-titre-site"><?php echo esc_html( $reglages_pied['titre_site'] ); ?></h2>
 				<?php cdje38_liste_liens_pied( cdje38_rubriques_pied() ); ?>
 			</nav>
 
 			<div class="pied__colonne">
-				<h2 class="pied__titre"><?php esc_html_e( 'Jouer en Isère', 'cdje38' ); ?></h2>
-				<div class="pied__boutons">
-					<a class="bouton bouton--dore" href="<?php echo esc_url( home_url( '/actualites/' ) ); ?>"><?php esc_html_e( 'Voir les tournois', 'cdje38' ); ?></a>
-					<a class="bouton bouton--clair" href="<?php echo esc_url( home_url( '/#carte-des-clubs' ) ); ?>"><?php esc_html_e( 'Trouver un club', 'cdje38' ); ?></a>
-				</div>
+				<h2 class="pied__titre"><?php echo esc_html( $reglages_pied['titre_jouer'] ); ?></h2>
+				<?php cdje38_boutons_pied(); ?>
 				<?php cdje38_liste_liens_pied( cdje38_pages_competitions_pied() ); ?>
 			</div>
 
 			<div class="pied__colonne">
-				<h2 class="pied__titre"><?php esc_html_e( 'Nous contacter', 'cdje38' ); ?></h2>
+				<h2 class="pied__titre"><?php echo esc_html( $reglages_pied['titre_contact'] ); ?></h2>
 				<?php cdje38_contacts_pied(); ?>
 			</div>
 		</div>
 
 		<div class="pied__bas">
 			<div class="pied__signature">
-				<p>
-					<?php
-					printf(
-						esc_html__( '© %s CDJE38, association loi 1901 affiliée à la Fédération Française des Échecs', 'cdje38' ),
-						esc_html( wp_date( 'Y' ) )
-					);
-					?>
-				</p>
+				<p>© <?php echo esc_html( wp_date( 'Y' ) . ' ' . $reglages_pied['mention'] ); ?></p>
 				<p>
 					<?php esc_html_e( 'Conçu et développé par Alexandre-Philippe Perez chez', 'cdje38' ); ?>
 					<a href="https://fablioo.com" rel="noopener">Fablioo</a>
 				</p>
 			</div>
-			<ul class="pied__legal">
-				<?php foreach ( cdje38_liens_legaux_pied() as $lien ) : ?>
-					<li><a href="<?php echo esc_url( $lien['adresse'] ); ?>"><?php echo esc_html( $lien['texte'] ); ?></a></li>
-				<?php endforeach; ?>
-			</ul>
+			<?php $liens_legaux = cdje38_liens_legaux_pied(); ?>
+			<?php if ( $liens_legaux ) : ?>
+				<ul class="pied__legal">
+					<?php foreach ( $liens_legaux as $lien ) : ?>
+						<li><a href="<?php echo esc_url( $lien['adresse'] ); ?>"><?php echo esc_html( $lien['texte'] ); ?></a></li>
+					<?php endforeach; ?>
+				</ul>
+			<?php endif; ?>
 		</div>
 	</div>
 </footer>
