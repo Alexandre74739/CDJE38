@@ -274,7 +274,8 @@
   }
 
   &__fiche-lien {
-    display: inline-flex;
+    display: flex;
+    width: fit-content;
     align-items: center;
     min-height: var(--touch-target);
     font-weight: 600;

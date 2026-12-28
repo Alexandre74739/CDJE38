@@ -204,6 +204,44 @@ function cdje38_icone( string $nom ): void {
 }
 
 add_filter(
+	'wp_nav_menu_objects',
+	function ( array $elements ): array {
+		$enfants = array();
+		foreach ( $elements as $element ) {
+			if ( $element->menu_item_parent ) {
+				$enfants[ (int) $element->menu_item_parent ][] = $element;
+			}
+		}
+		$enfants_uniques = array_filter(
+			$enfants,
+			function ( array $liste ): bool {
+				return 1 === count( $liste );
+			}
+		);
+		if ( ! $enfants_uniques ) {
+			return $elements;
+		}
+		$elements_retires = array();
+		foreach ( $enfants_uniques as $liste ) {
+			$elements_retires[] = (int) $liste[0]->ID;
+		}
+		foreach ( $elements as $element ) {
+			if ( isset( $enfants_uniques[ (int) $element->ID ] ) ) {
+				$element->classes = array_values( array_diff( (array) $element->classes, array( 'menu-item-has-children' ) ) );
+			}
+		}
+		return array_values(
+			array_filter(
+				$elements,
+				function ( $element ) use ( $elements_retires ): bool {
+					return ! in_array( (int) $element->ID, $elements_retires, true );
+				}
+			)
+		);
+	}
+);
+
+add_filter(
 	'nav_menu_item_id',
 	function ( $id_element, $element, $arguments ) {
 		return empty( $arguments->cdje38_tiroir ) ? $id_element : '';

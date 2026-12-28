@@ -131,6 +131,25 @@ function cdje38_page_a_un_titre_principal( string $contenu ): bool {
 	return cdje38_blocs_contiennent_titre_principal( parse_blocks( $contenu ) );
 }
 
+function cdje38_separer_haut_de_page( string $contenu ): array {
+	$blocs = array_values(
+		array_filter(
+			parse_blocks( $contenu ),
+			function ( array $bloc ): bool {
+				return null !== $bloc['blockName'];
+			}
+		)
+	);
+	if ( ! $blocs || 'core/heading' !== $blocs[0]['blockName'] || 1 !== (int) ( $blocs[0]['attrs']['level'] ?? 2 ) ) {
+		return array( '', $contenu );
+	}
+	$haut = array( array_shift( $blocs ) );
+	while ( $blocs && 'core/paragraph' === $blocs[0]['blockName'] ) {
+		$haut[] = array_shift( $blocs );
+	}
+	return array( apply_filters( 'the_content', serialize_blocks( $haut ) ), serialize_blocks( $blocs ) );
+}
+
 function cdje38_blocs_contiennent_titre_principal( array $blocs ): bool {
 	foreach ( $blocs as $bloc ) {
 		if ( 'core/heading' === $bloc['blockName'] && 1 === (int) ( $bloc['attrs']['level'] ?? 2 ) ) {

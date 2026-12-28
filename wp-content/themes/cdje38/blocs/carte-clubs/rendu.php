@@ -51,6 +51,7 @@ foreach ($clubs as $club) {
 				<button type="button" class="carte-clubs__fermer" data-fermer-fiche aria-label="<?php esc_attr_e('Fermer la fiche du club', 'cdje38'); ?>"></button>
 				<p class="carte-clubs__fiche-titre" tabindex="-1" data-fiche-nom></p>
 				<p class="carte-clubs__fiche-adresse" data-fiche-adresse></p>
+				<a class="carte-clubs__fiche-lien" data-fiche-page hidden><?php esc_html_e('Voir la fiche du club', 'cdje38'); ?></a>
 				<a class="carte-clubs__fiche-lien" target="_blank" rel="noopener noreferrer nofollow" data-fiche-site hidden><?php esc_html_e('Site du club', 'cdje38'); ?><span class="screen-reader-text"><?php esc_html_e(' (nouvel onglet)', 'cdje38'); ?></span></a>
 			</div>
 		</div>

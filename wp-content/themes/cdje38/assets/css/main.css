@@ -2397,6 +2397,16 @@ label:has(> input[type=checkbox]) {
 .agenda__vide p {
   margin: 0;
 }
+.agenda__vide--large {
+  align-items: center;
+  max-width: none;
+  padding: clamp(40px, 6vw, 72px) 28px;
+  text-align: center;
+}
+.agenda__vide--large p {
+  max-width: 560px;
+  font-size: 18px;
+}
 
 #agenda-resultats {
   transition: opacity 0.2s;
@@ -2481,17 +2491,16 @@ label:has(> input[type=checkbox]) {
 .fiche-evenement__libelle {
   display: block;
   color: var(--royal-blue);
-  font-size: 12px;
+  font-size: 16px;
   font-weight: 700;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
+  line-height: 1.3;
 }
 .fiche-evenement__valeur {
   display: block;
   margin: 4px 0 0;
-  font-size: 18px;
-  font-weight: 600;
-  line-height: 1.45;
+  font-size: 16px;
+  font-weight: 400;
+  line-height: 1.6;
 }
 .fiche-evenement__ligne {
   display: block;
@@ -2508,6 +2517,72 @@ label:has(> input[type=checkbox]) {
 .fiche-evenement__contenu {
   max-width: 720px;
   margin-top: 32px;
+}
+.fiche-evenement--club {
+  padding-bottom: 0;
+}
+.fiche-evenement__titre-club {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+.fiche-evenement__titre-club h1 {
+  margin: 0;
+}
+.fiche-evenement__logo-club {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 72px;
+  height: 72px;
+  padding: 8px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--white);
+}
+.fiche-evenement__logo-club img {
+  display: block;
+  max-width: 100%;
+  max-height: 100%;
+  width: auto;
+  height: auto;
+  object-fit: contain;
+}
+@media (min-width: 1024px) {
+  .fiche-evenement__logo-club {
+    width: 96px;
+    height: 96px;
+  }
+}
+.fiche-evenement__accroche {
+  margin: 12px 0 0;
+  font-size: 17px;
+}
+.fiche-evenement__contact {
+  width: fit-content;
+  overflow-wrap: anywhere;
+}
+.fiche-evenement__carte {
+  position: relative;
+}
+@media (min-width: 1024px) {
+  .fiche-evenement__carte {
+    position: sticky;
+    top: 24px;
+  }
+}
+.fiche-evenement__carte .carte-clubs__carte--fiche {
+  height: 280px;
+}
+@media (min-width: 768px) {
+  .fiche-evenement__carte .carte-clubs__carte--fiche {
+    height: 380px;
+  }
+}
+@media (min-width: 1024px) {
+  .fiche-evenement__carte .carte-clubs__carte--fiche {
+    height: min(560px, 70vh);
+  }
 }
 .fiche-evenement__affiche {
   margin: 0;
@@ -2816,7 +2891,8 @@ label:has(> input[type=checkbox]) {
   line-height: 1.45;
 }
 .carte-clubs__fiche-lien {
-  display: inline-flex;
+  display: flex;
+  width: fit-content;
   align-items: center;
   min-height: var(--touch-target);
   font-weight: 600;

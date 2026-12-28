@@ -18,7 +18,7 @@ Pas d'ACF ni de constructeur de pages : les champs sont des méta-données enreg
 
 ### `cdje_club` (Clubs)
 
-Les 16 clubs. Une fiche par club, créée par un administrateur (menu « Clubs », création réservée à `manage_options`). Code : `cdje38-core/includes/clubs.php`. Pas encore de page publique (`public` à false) : les clubs servent à la carte du bloc `cdje38/carte-clubs` (`cdje38_core_clubs_sur_la_carte()`). À l'enregistrement, si la latitude ou la longitude manque ou si l'adresse change, la position est calculée par la Base Adresse Nationale (api-adresse.data.gouv.fr, côté serveur, jamais depuis le navigateur du visiteur). Données de départ reprises des fiches FFE des clubs le 28 décembre 2026.
+Les 16 clubs. Une fiche par club, créée par un administrateur (menu « Clubs », création réservée à `manage_options`). Code : `cdje38-core/includes/clubs.php`. Fiche publique à `/clubs/<club>/` (pas d'archive du type : `/clubs/` sera une page de Pages, `cdje38_core_lien_clubs()` y renvoie si elle est publiée, sinon vers `/#carte-des-clubs`). Les clubs alimentent aussi la carte du bloc `cdje38/carte-clubs` (`cdje38_core_clubs_sur_la_carte()`) et le menu « Club organisateur » des événements (`cdje38_core_tous_les_clubs()`). À l'enregistrement, si la latitude ou la longitude manque ou si l'adresse change, la position est calculée par la Base Adresse Nationale (api-adresse.data.gouv.fr, côté serveur, jamais depuis le navigateur du visiteur). Données de départ reprises des fiches FFE des clubs le 28 décembre 2026.
 
 | Champ | Clé méta | Type |
 | --- | --- | --- |
@@ -40,7 +40,7 @@ Saisi une seule fois, affiché dans l'agenda, la section Prochains tournois de l
 | Champ | Clé méta / taxonomie | Valeurs |
 | --- | --- | --- |
 | Titre, informations | titre, contenu | |
-| Club organisateur | `_cdje_club_id` | ID d'un `cdje_club`, rempli d'office avec le club d'un président (sélecteur à ajouter avec le type `cdje_club`) |
+| Club organisateur | `_cdje_club_id` | ID d'un `cdje_club`, rempli d'office avec le club d'un président ; menu « Club organisateur » pour les administrateurs (« Le comité (aucun club) » par défaut) |
 | Date de début, de fin | `_cdje_date_debut`, `_cdje_date_fin` | `Y-m-d` (tri et filtres agenda). Début obligatoire, fin recopiée depuis le début si elle est vide |
 | Heure | `_cdje_heure` | texte, « 9 h 30 » |
 | Lieu | `_cdje_lieu` | plusieurs lignes : salle, rue, code postal et ville (une par ligne) |
@@ -112,7 +112,7 @@ Pages WordPress gérées par les administrateurs (un tableau par compétition). 
 | `subscriber` | WordPress (« Abonné », appelé utilisateur sur le site) | Lire les pages réservées aux comptes connectés. Pas d'accès à l'administration de WordPress. |
 | `cdje_president` | créé par l'extension (« Président de club ») | Modifier **sa** fiche club, créer, modifier et publier des événements et actualités **de son club**, téléverser des fichiers. Rien d'autre. |
 
-Lien compte / club : méta utilisateur `_cdje_club_id`. Les contenus portent `_cdje_club_id`, pas l'auteur : un nouveau président rattaché au même club retrouve tout l'historique. Les droits sont vérifiés par un filtre `map_meta_cap` qui compare le club du contenu et celui de l'utilisateur.
+Lien compte / club : méta utilisateur `_cdje_club_id`. Les contenus portent `_cdje_club_id`, pas l'auteur : un nouveau président rattaché au même club retrouve tout l'historique. Les droits sont vérifiés par un filtre `map_meta_cap` qui compare le club du contenu et celui de l'utilisateur. Fiche club (`clubs.php`) : le président modifie et publie la fiche dont l'ID est son `_cdje_club_id` (capacité `cdje_espace_club`), jamais une autre, ne peut ni la supprimer ni en créer ; il ne voit que la sienne dans la liste « Clubs », et ne peut changer ni son statut ni son adresse (`wp_insert_post_data`). Articles et événements : il modifie, publie et supprime ceux qui portent le `_cdje_club_id` de son club, quel qu'en soit l'auteur, et ceux qu'il a écrits sans club ; tout le reste lui est refusé. Ses articles reçoivent le club d'office, comme ses événements. Comptes : un compte `president-<club>` par club (rôle Président de club, méta `_cdje_club_id`, e-mail de contact du club relevé sur sa fiche FFE), créé le 28 décembre 2026 sans mot de passe communiqué : le président passe par « Mot de passe oublié ».
 
 ### Niveaux d'accès aux pages
 
@@ -135,12 +135,12 @@ Champs : nom, e-mail, objet, message. Nonce, champ piège anti-robot, limitation
 
 | Rubrique | Gabarit |
 | --- | --- |
-| Pages | `page.php` affiche le contenu en blocs dans `div.contenu-page`, comme l'accueil : les sections `bandeau`, `tournois`, `comite`, `actualites` et `carte-clubs` restent pleine largeur, le reste est centré. Sans H1 dans les blocs (recherche récursive `cdje38_page_a_un_titre_principal()`), le titre de la page s'affiche dans le semi-hero. |
+| Pages | `page.php` affiche le contenu en blocs dans `div.contenu-page`, comme l'accueil : les sections `bandeau`, `tournois`, `comite`, `actualites` et `carte-clubs` restent pleine largeur, le reste est centré. Si le contenu commence par un titre H1, ce titre et les paragraphes qui le suivent forment le semi-hero (`cdje38_separer_haut_de_page()`). Sinon, sans H1 dans les blocs (recherche récursive `cdje38_page_a_un_titre_principal()`), le titre de la page s'affiche dans le semi-hero. |
 | Accueil | Page « Accueil », page d'accueil statique (Réglages > Lecture) servie à `/`. `front-page.php` affiche son contenu, construit en blocs WordPress standards comme toute page : groupe `bandeau` (fond en pixels ajouté par le filtre `render_block_core/group` de `inc/blocs.php`, bloc du thème « Logo animé » `cdje38/logo-anime`), puis bloc du thème « Prochains tournois » `cdje38/prochains-tournois` (rendu PHP dynamique, blocs internes pour les textes et le bouton, attributs `nombre` et `types`), puis bloc du thème « Dernières actualités » `cdje38/dernieres-actualites` (rendu PHP dynamique, blocs internes pour les textes et le bouton, attribut `nombre`), puis groupe `comite` (pixels sur les côtés ajoutés par le même filtre, photos dans le bloc du thème « Photos du comité » `cdje38/photos-comite`, rendu PHP dynamique, attributs `principale` et `secondaire`), puis bloc du thème « Carte des clubs » `cdje38/carte-clubs` (rendu PHP dynamique, blocs internes pour les textes). Les classes CSS des blocs (Avancé > Classes CSS additionnelles) portent la mise en page : `bandeau`, `bandeau__grille conteneur`, `bandeau__texte`, `bandeau__visuel`, `bandeau__detail`, `comite`, `comite__grille conteneur`, `comite__texte`, `comite__mission` (+ `--trophee` ou `--ecole` pour l'icône). Boutons : style Plein (bleu royal), Contour (secondaire) ou Doré. |
 | Tournois et actualités | Page « Actualités » (`/actualites/`, ancienne page « Agenda » renommée), page des articles (Réglages > Lecture), gabarit `home.php` sur le modèle de l'ancien agenda. Requête principale dans `cdje38-core/includes/actualites.php` : événements et articles (`pre_get_posts`), filtre unique `rubrique` qui vaut un type d'événement (`cdje_type`) ou une rubrique (page enfant de « Actualités » liée à la catégorie au même identifiant), saison et ordre calculés en SQL (`posts_clauses`) sur une date de référence (début de l'événement, sinon date de publication) : à venir par date croissante, puis le reste par date décroissante. `/agenda/` et `/agenda/type/<type>/` redirigent vers `/actualites/` et `/actualites/<type>/`. Articles à `/actualites/<catégorie>/<titre>/` (permaliens `/actualites/%category%/%postname%/`, `category_base` = `actualites`), gabarit `single.php` qui reprend les classes de la fiche d'événement (`fiche-evenement`). |
 | Événement | `single-cdje_evenement.php` : informations pratiques (lieu sur plusieurs lignes), texte, affiche en entier |
-| Clubs | `archive-cdje_club.php` : carte OpenStreetMap + liste |
-| Fiche club | `single-cdje_club.php` : coordonnées, carte, bouton vers le site, prochains événements |
+| Clubs | Page « Clubs » (`/clubs/`, `page.php`) : bloc « Carte des clubs » (avec le H1), seul |
+| Fiche club | `single-cdje_club.php`, `/clubs/<club>/` : logo, coordonnées, carte du club, boutons Site du club et Itinéraire, présentation, prochains tournois du club |
 | Compétitions | pages (palmarès, circuit rapides jeunes, règlements) |
 | Le comité | pages (présentation, documents, contact) |
 

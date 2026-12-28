@@ -38,21 +38,25 @@
 
   function lancer(element) {
     var clubs = lireClubs(element);
-    var bloc = element.closest(".carte-clubs");
+    var seule = element.hasAttribute("data-carte-seule");
+    var bloc = element.closest(
+      seule ? ".fiche-evenement__carte" : ".carte-clubs",
+    );
     var fiche = bloc && bloc.querySelector("[data-fiche-club]");
-    if (!clubs.length || !bloc || !fiche) {
+    if (!clubs.length || !bloc || (!seule && !fiche)) {
       return;
     }
 
-    var nom = fiche.querySelector("[data-fiche-nom]");
-    var adresse = fiche.querySelector("[data-fiche-adresse]");
-    var site = fiche.querySelector("[data-fiche-site]");
-    var fermer = fiche.querySelector("[data-fermer-fiche]");
+    var nom = fiche && fiche.querySelector("[data-fiche-nom]");
+    var adresse = fiche && fiche.querySelector("[data-fiche-adresse]");
+    var site = fiche && fiche.querySelector("[data-fiche-site]");
+    var page = fiche && fiche.querySelector("[data-fiche-page]");
+    var fermer = fiche && fiche.querySelector("[data-fermer-fiche]");
     var choix = bloc.querySelector(".carte-clubs__choix select");
 
     var carte = L.map(element, {
       zoomControl: false,
-      scrollWheelZoom: true,
+      scrollWheelZoom: !seule,
       wheelPxPerZoomLevel: 90,
       maxZoom: 19,
       zoomAnimation: !sansAnimation,
@@ -66,8 +70,13 @@
       }),
     );
     var marges = { padding: [32, 32] };
-    carte.fitBounds(limites, Object.assign({ animate: false }, marges));
-    carte.setMinZoom(carte.getZoom());
+    if (seule) {
+      carte.setView(limites.getCenter(), 17, { animate: false });
+      carte.setMinZoom(10);
+    } else {
+      carte.fitBounds(limites, Object.assign({ animate: false }, marges));
+      carte.setMinZoom(carte.getZoom());
+    }
 
     L.control
       .zoom({
@@ -200,6 +209,16 @@
         site.removeAttribute("href");
         site.hidden = true;
       }
+      if (page) {
+        var lienFiche = club.fiche || "";
+        var memeSite = lienFiche.indexOf(window.location.origin + "/") === 0;
+        if (memeSite) {
+          page.href = lienFiche;
+        } else {
+          page.removeAttribute("href");
+        }
+        page.hidden = !memeSite;
+      }
 
       fiche.hidden = false;
       marquerActif(clubOuvert);
@@ -242,11 +261,15 @@
           iconSize: [32, 40],
           iconAnchor: [16, 40],
         }),
-        keyboard: true,
-        riseOnHover: true,
+        keyboard: !seule,
+        interactive: !seule,
+        riseOnHover: !seule,
       });
       marqueur.addTo(carte);
       marqueurs[club.id] = marqueur;
+      if (seule) {
+        return;
+      }
 
       var icone = marqueur.getElement();
       icone.setAttribute("role", "button");
@@ -266,6 +289,10 @@
         }
       });
     });
+
+    if (seule) {
+      return;
+    }
 
     fermer.addEventListener("click", function () {
       fermerFiche(true);

@@ -110,6 +110,11 @@ add_action('wp_enqueue_scripts', function () {
 			array('strategy' => 'defer', 'in_footer' => true)
 		);
 	}
+
+	if (is_singular('cdje_club')) {
+		wp_enqueue_style('leaflet');
+		wp_enqueue_script('cdje38-carte-clubs');
+	}
 });
 
 add_action('wp_head', function () {

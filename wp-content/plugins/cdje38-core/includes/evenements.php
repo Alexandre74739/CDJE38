@@ -220,6 +220,16 @@ function cdje38_core_afficher_boite_evenement( WP_Post $post ): void {
 		printf( '<option value="%d"%s>%s</option>', (int) $pdf->ID, selected( $pdf_id, $pdf->ID, false ), esc_html( get_the_title( $pdf ) ) );
 	}
 	echo '</select></td></tr>';
+
+	if ( ! cdje38_core_est_limite_a_son_club() ) {
+		$club_id = (int) get_post_meta( $post->ID, '_cdje_club_id', true );
+		echo '<tr><th scope="row"><label for="_cdje_club_id">' . esc_html__( 'Club organisateur', 'cdje38-core' ) . '</label></th><td>';
+		echo '<select id="_cdje_club_id" name="cdje38_evenement[_cdje_club_id]"><option value="0">' . esc_html__( 'Le comité (aucun club)', 'cdje38-core' ) . '</option>';
+		foreach ( cdje38_core_tous_les_clubs() as $club ) {
+			printf( '<option value="%d"%s>%s</option>', (int) $club->ID, selected( $club_id, $club->ID, false ), esc_html( get_the_title( $club ) ) );
+		}
+		echo '</select></td></tr>';
+	}
 	echo '</tbody></table>';
 }
 
@@ -254,6 +264,15 @@ add_action( 'save_post_' . CDJE38_CORE_EVENEMENT, function ( int $post_id ) {
 		delete_post_meta( $post_id, '_cdje_pdf_id' );
 	}
 
+	if ( ! cdje38_core_est_limite_a_son_club() && isset( $saisie['_cdje_club_id'] ) ) {
+		$club_id = absint( $saisie['_cdje_club_id'] );
+		if ( $club_id && CDJE38_CORE_CLUB === get_post_type( $club_id ) ) {
+			update_post_meta( $post_id, '_cdje_club_id', $club_id );
+		} else {
+			delete_post_meta( $post_id, '_cdje_club_id' );
+		}
+	}
+
 	cdje38_core_completer_evenement( $post_id );
 } );
 
@@ -272,8 +291,27 @@ function cdje38_core_completer_evenement( int $post_id ): void {
 	}
 }
 
-function cdje38_core_prochains_evenements( int $nombre = 6, array $types = array() ): array {
-	$types = array_filter( array_map( 'sanitize_title', $types ) );
+function cdje38_core_prochains_evenements( int $nombre = 6, array $types = array(), int $club_id = 0 ): array {
+	$types   = array_filter( array_map( 'sanitize_title', $types ) );
+	$filtres = array(
+		'debut' => array(
+			'key'  => '_cdje_date_debut',
+			'type' => 'DATE',
+		),
+		'fin'   => array(
+			'key'     => '_cdje_date_fin',
+			'value'   => current_time( 'Y-m-d' ),
+			'compare' => '>=',
+			'type'    => 'DATE',
+		),
+	);
+	if ( $club_id ) {
+		$filtres['club'] = array(
+			'key'   => '_cdje_club_id',
+			'value' => $club_id,
+			'type'  => 'NUMERIC',
+		);
+	}
 	return get_posts(
 		array(
 			'tax_query'      => $types ? array( // phpcs:ignore WordPress.DB.SlowDBQuery -- filtre de l'accueil.
@@ -286,18 +324,7 @@ function cdje38_core_prochains_evenements( int $nombre = 6, array $types = array
 			'post_type'      => CDJE38_CORE_EVENEMENT,
 			'post_status'    => 'publish',
 			'posts_per_page' => max( 1, $nombre ),
-			'meta_query'     => array( // phpcs:ignore WordPress.DB.SlowDBQuery -- tri de l'agenda.
-				'debut' => array(
-					'key'  => '_cdje_date_debut',
-					'type' => 'DATE',
-				),
-				'fin'   => array(
-					'key'     => '_cdje_date_fin',
-					'value'   => current_time( 'Y-m-d' ),
-					'compare' => '>=',
-					'type'    => 'DATE',
-				),
-			),
+			'meta_query'     => $filtres, // phpcs:ignore WordPress.DB.SlowDBQuery -- tri de l'agenda.
 			'orderby'        => array( 'debut' => 'ASC', 'title' => 'ASC' ),
 		)
 	);

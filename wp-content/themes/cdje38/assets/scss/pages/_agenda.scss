@@ -92,6 +92,18 @@
     & p {
       margin: 0;
     }
+
+    &--large {
+      align-items: center;
+      max-width: none;
+      padding: clamp(40px, 6vw, 72px) 28px;
+      text-align: center;
+
+      & p {
+        max-width: 560px;
+        font-size: 18px;
+      }
+    }
   }
 }
 
