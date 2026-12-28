@@ -3,7 +3,7 @@ body:has(.bandeau) #contenu {
 }
 
 .contenu-accueil {
-  & > :not(.bandeau, .tournois, .comite, .actualites) {
+  & > :not(.bandeau, .tournois, .comite, .actualites, .carte-clubs) {
     max-width: var(--max-width);
     margin-inline: auto;
     padding-inline: var(--gutter);
@@ -19,7 +19,7 @@ body:has(.bandeau) #contenu {
 }
 
 .contenu-page {
-  & > :not(.bandeau, .tournois, .comite, .actualites) {
+  & > :not(.bandeau, .tournois, .comite, .actualites, .carte-clubs) {
     max-width: var(--max-width);
     margin-inline: auto;
     padding-inline: var(--gutter);

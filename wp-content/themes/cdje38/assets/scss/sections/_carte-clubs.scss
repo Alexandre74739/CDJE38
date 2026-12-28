@@ -1,0 +1,354 @@
+@use "../tools" as *;
+
+.carte-clubs {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  padding-block: clamp(56px, 7vw, 96px);
+  background: var(--white);
+
+  .comite + & {
+    padding-top: 0;
+  }
+
+  &__grille {
+    position: relative;
+  }
+
+  &__entete {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    gap: 24px;
+    margin-bottom: 32px;
+
+    @include from($desktop) {
+      grid-template-columns: minmax(0, 1fr) 360px;
+      align-items: end;
+      gap: 48px;
+    }
+  }
+
+  &__texte {
+    & > h2 {
+      margin-top: 0;
+    }
+
+    & > p {
+      max-width: 620px;
+      margin: 0 0 12px;
+
+      &:last-child {
+        margin-bottom: 0;
+      }
+    }
+
+    @include until($tablet) {
+      text-align: center;
+
+      & > p {
+        margin-inline: auto;
+      }
+    }
+  }
+
+  &__choix {
+    & .champ {
+      margin: 0;
+    }
+  }
+
+  &__apercu {
+    padding: 48px 24px;
+    border: 1px dashed var(--royal-blue);
+    border-radius: var(--radius-card);
+    background: var(--white);
+    text-align: center;
+  }
+
+  &__cadre {
+    position: relative;
+    z-index: 1;
+  }
+
+  &__carte {
+    height: min(50vh, 280px);
+    border-radius: var(--radius-card);
+    background: var(--royal-blue);
+
+    @include from($tablet) {
+      height: 340px;
+    }
+
+    @include from($desktop) {
+      height: 400px;
+    }
+
+    &.leaflet-container {
+      font-family: var(--font-body);
+      font-size: 15px;
+    }
+
+    &.leaflet-container:focus-visible {
+      outline: 2px solid var(--sky-blue);
+      outline-offset: 3px;
+    }
+
+    &.leaflet-container .leaflet-bar {
+      border: 0;
+      border-radius: var(--radius-card);
+      box-shadow: 0 10px 30px -12px rgb(0 38 84 / 0.28);
+    }
+
+    &.leaflet-container .leaflet-control-zoom.leaflet-bar a {
+      width: var(--touch-target);
+      height: var(--touch-target);
+      border-bottom-color: var(--border);
+      color: var(--royal-blue);
+      font: 700 22px / var(--touch-target) var(--font-body);
+
+      &:hover {
+        background: var(--vercorin);
+      }
+
+      &:first-child {
+        border-top-left-radius: var(--radius-card);
+        border-top-right-radius: var(--radius-card);
+      }
+
+      &:last-child {
+        border-bottom-left-radius: var(--radius-card);
+        border-bottom-right-radius: var(--radius-card);
+      }
+    }
+
+    &.leaflet-container .leaflet-control-attribution {
+      font-size: 12px;
+
+      & a {
+        color: var(--royal-blue);
+      }
+    }
+  }
+
+  &__calques {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    z-index: 1000;
+    display: flex;
+    overflow: hidden;
+    border-radius: var(--radius-button);
+    background: var(--white);
+    box-shadow: 0 10px 30px -12px rgb(0 38 84 / 0.28);
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__calque {
+    min-height: var(--touch-target);
+    padding: 0 16px;
+    border: 0;
+    background: var(--white);
+    color: var(--royal-blue);
+    font: 600 14px / 1 var(--font-body);
+    cursor: pointer;
+
+    &:hover {
+      background: var(--vercorin);
+    }
+
+    &[aria-pressed="true"] {
+      background: var(--royal-blue);
+      color: var(--white);
+    }
+
+    &:focus-visible {
+      outline-offset: -4px;
+    }
+  }
+
+  &__relief {
+    mix-blend-mode: multiply;
+  }
+
+  &__filtres {
+    position: absolute;
+    width: 0;
+    height: 0;
+  }
+
+  &__plan {
+    filter: saturate(0.55) brightness(1.06);
+  }
+
+  &__ombre {
+    mix-blend-mode: multiply;
+    filter: url("#cdje38-relief-vert");
+  }
+
+  &__courbes {
+    filter: grayscale(1);
+  }
+
+  &__fiche {
+    position: relative;
+    margin-top: 12px;
+    padding: 16px 52px 6px 18px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-card);
+    background: var(--white);
+
+    &[hidden] {
+      display: none;
+    }
+
+    @include from($tablet) {
+      position: absolute;
+      top: 16px;
+      left: 16px;
+      z-index: 1000;
+      width: 300px;
+      margin: 0;
+      border: 0;
+      box-shadow: 0 10px 30px -12px rgb(0 38 84 / 0.28);
+    }
+  }
+
+  &__fermer {
+    position: absolute;
+    top: 4px;
+    right: 4px;
+    width: var(--touch-target);
+    height: var(--touch-target);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-button);
+    background: transparent;
+    color: var(--charcoal);
+    cursor: pointer;
+
+    &::before,
+    &::after {
+      content: "";
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 16px;
+      height: 2px;
+      background: currentColor;
+    }
+
+    &::before {
+      transform: translate(-50%, -50%) rotate(45deg);
+    }
+
+    &::after {
+      transform: translate(-50%, -50%) rotate(-45deg);
+    }
+
+    &:hover {
+      color: var(--royal-blue);
+      background: var(--vercorin);
+    }
+  }
+
+  &__fiche-titre {
+    margin: 0 0 6px;
+    color: var(--royal-blue);
+    font-size: 17px;
+    font-weight: 700;
+    line-height: 1.3;
+
+    &:focus {
+      outline: 0;
+    }
+  }
+
+  &__fiche-adresse {
+    margin: 0 0 4px;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  &__fiche-lien {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+    font-weight: 600;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__repere {
+    &::after {
+      content: "";
+      position: absolute;
+      bottom: 0;
+      left: 50%;
+      border: 7px solid transparent;
+      border-top: 9px solid var(--white);
+      border-bottom: 0;
+      transform: translateX(-50%);
+    }
+
+    & > span {
+      position: relative;
+      display: block;
+      width: 32px;
+      height: 32px;
+      overflow: hidden;
+      border: 3px solid var(--white);
+      border-radius: var(--radius-card);
+      background: var(--royal-blue);
+      box-shadow: 0 6px 14px -4px rgb(0 0 0 / 0.5);
+
+      &::before,
+      &::after {
+        content: "";
+        position: absolute;
+        width: 50%;
+        height: 50%;
+        background: var(--sky-blue);
+      }
+
+      &::before {
+        top: 0;
+        left: 0;
+      }
+
+      &::after {
+        right: 0;
+        bottom: 0;
+      }
+    }
+
+    &:hover > span,
+    &:focus-visible > span {
+      scale: 1.15;
+    }
+
+    &:focus-visible {
+      outline: 0;
+
+      & > span {
+        outline: 2px solid var(--sky-blue);
+        outline-offset: 2px;
+      }
+    }
+
+    &.est-actif > span {
+      background: var(--sky-blue);
+      scale: 1.2;
+
+      &::before,
+      &::after {
+        background: var(--vercorin);
+      }
+    }
+  }
+}
