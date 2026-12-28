@@ -78,6 +78,14 @@ add_action('wp_enqueue_scripts', function () {
 	);
 
 	wp_register_script(
+		'cdje38-carte-clubs',
+		CDJE38_THEME_URI . '/assets/js/carte-clubs.js',
+		array('leaflet', 'cdje38-menu-deroulant'),
+		cdje38_version_fichier('/assets/js/carte-clubs.js'),
+		array('strategy' => 'defer', 'in_footer' => true)
+	);
+
+	wp_register_script(
 		'cdje38-menu-deroulant',
 		CDJE38_THEME_URI . '/assets/js/menu-deroulant.js',
 		array(),
