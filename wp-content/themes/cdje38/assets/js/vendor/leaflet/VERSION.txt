@@ -1,0 +1,6 @@
+Leaflet 1.9.4 (https://leafletjs.com), licence BSD-2-Clause (LICENSE).
+Fichiers : dist/leaflet.js et dist/leaflet.css du paquet npm « leaflet », copiés sans modification.
+Les images de dist/images ne sont pas copiées : les repères des clubs sont dessinés en CSS (divIcon).
+Utilisé par assets/js/carte-clubs.js (bloc Carte des clubs).
+Mise à jour : télécharger https://registry.npmjs.org/leaflet/-/leaflet-<version>.tgz,
+remplacer leaflet.js, leaflet.css et LICENSE, changer la version ici et dans inc/assets.php.

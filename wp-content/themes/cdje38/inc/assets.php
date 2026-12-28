@@ -62,6 +62,21 @@ add_action('wp_enqueue_scripts', function () {
 		array('strategy' => 'defer', 'in_footer' => true)
 	);
 
+	wp_register_style(
+		'leaflet',
+		CDJE38_THEME_URI . '/assets/js/vendor/leaflet/leaflet.css',
+		array(),
+		'1.9.4'
+	);
+
+	wp_register_script(
+		'leaflet',
+		CDJE38_THEME_URI . '/assets/js/vendor/leaflet/leaflet.js',
+		array(),
+		'1.9.4',
+		array('strategy' => 'defer', 'in_footer' => true)
+	);
+
 	wp_register_script(
 		'cdje38-menu-deroulant',
 		CDJE38_THEME_URI . '/assets/js/menu-deroulant.js',
