@@ -108,7 +108,7 @@
     }
 
     @include from($desktop) {
-      height: auto;
+      height: 100%;
       min-height: 480px;
     }
   }

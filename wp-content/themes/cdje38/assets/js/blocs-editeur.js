@@ -1,4 +1,4 @@
-(function (blocs, editeur, element, composants, rendu) {
+(function (blocs, editeur, element, composants, rendu, donneesWp) {
   "use strict";
 
   var el = element.createElement;
@@ -76,6 +76,11 @@
           el(
             composants.PanelBody,
             { title: "Événements affichés" },
+            el(
+              "p",
+              null,
+              "La liste se remplit seule avec les prochains événements du menu Agenda, du plus proche au plus lointain.",
+            ),
             el(composants.RangeControl, {
               label: "Nombre d'événements",
               min: 3,
@@ -103,13 +108,16 @@
           { className: "tournois__grille conteneur" },
           el(
             "div",
-            { className: "tournois__entete" },
-            el(editeur.InnerBlocks, { template: modeleEntete }),
+            editeur.useInnerBlocksProps(
+              { className: "tournois__entete" },
+              { template: modeleEntete },
+            ),
           ),
           el(rendu, {
             block: "cdje38/prochains-tournois",
             attributes: { nombre: attributs.nombre, types: types },
             urlQueryArgs: { cdje38_liste_seule: 1 },
+            className: "apercu-editeur",
           }),
         ),
       );
@@ -167,6 +175,11 @@
           el(
             composants.PanelBody,
             { title: "Actualités affichées" },
+            el(
+              "p",
+              null,
+              "La liste se remplit seule avec les derniers articles du menu Articles, le plus récent en premier.",
+            ),
             el(composants.RangeControl, {
               label: "Nombre d'actualités",
               min: 3,
@@ -183,13 +196,16 @@
           { className: "actualites__grille conteneur" },
           el(
             "div",
-            { className: "actualites__entete" },
-            el(editeur.InnerBlocks, { template: modeleActualites }),
+            editeur.useInnerBlocksProps(
+              { className: "actualites__entete" },
+              { template: modeleActualites },
+            ),
           ),
           el(rendu, {
             block: "cdje38/dernieres-actualites",
             attributes: { nombre: attributs.nombre },
             urlQueryArgs: { cdje38_liste_seule: 1 },
+            className: "apercu-editeur",
           }),
         ),
       );
@@ -245,10 +261,71 @@
       return el(editeur.InnerBlocks.Content);
     },
   });
+
+  var photoDuComite = function (proprietes, role, libelle) {
+    var idPhoto = proprietes.attributes[role];
+    var media = donneesWp.useSelect(
+      function (selection) {
+        return idPhoto ? selection("core").getMedia(idPhoto) : null;
+      },
+      [idPhoto],
+    );
+    var tailles = (media && media.media_details && media.media_details.sizes) || {};
+    var adresse = media
+      ? (tailles.large || tailles.full || {}).source_url || media.source_url
+      : "";
+
+    return el(
+      "figure",
+      { className: "comite__photo comite__photo--" + role },
+      adresse
+        ? el("img", { src: adresse, alt: media.alt_text || "" })
+        : el("span", { className: "photos-comite__vide" }, libelle),
+      el(
+        editeur.MediaUploadCheck,
+        null,
+        el(editeur.MediaUpload, {
+          allowedTypes: ["image"],
+          value: idPhoto,
+          onSelect: function (choix) {
+            var changement = {};
+            changement[role] = choix.id;
+            proprietes.setAttributes(changement);
+          },
+          render: function (outils) {
+            return el(
+              "button",
+              {
+                type: "button",
+                className: "photos-comite__changer",
+                onClick: outils.open,
+              },
+              adresse ? "Changer la photo" : "Choisir une photo",
+            );
+          },
+        }),
+      ),
+    );
+  };
+
+  blocs.registerBlockType("cdje38/photos-comite", {
+    edit: function (proprietes) {
+      return el(
+        "div",
+        editeur.useBlockProps({ className: "comite__photos" }),
+        photoDuComite(proprietes, "principale", "Photo principale"),
+        photoDuComite(proprietes, "secondaire", "Seconde photo"),
+      );
+    },
+    save: function () {
+      return null;
+    },
+  });
 })(
   window.wp.blocks,
   window.wp.blockEditor,
   window.wp.element,
   window.wp.components,
   window.wp.serverSideRender,
+  window.wp.data,
 );

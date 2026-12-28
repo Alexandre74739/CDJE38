@@ -2,7 +2,63 @@
   min-height: 0;
   padding-block: 48px;
 }
-
 .editor-styles-wrapper .bandeau__logo {
   height: 220px;
+}
+.editor-styles-wrapper .tournois__entete > .block-list-appender, .editor-styles-wrapper .actualites__entete > .block-list-appender {
+  order: 1;
+}
+@media (min-width: 1024px) {
+  .editor-styles-wrapper .tournois__entete > .block-list-appender, .editor-styles-wrapper .actualites__entete > .block-list-appender {
+    grid-column: 1;
+  }
+}
+.editor-styles-wrapper .apercu-editeur {
+  order: 2;
+  pointer-events: none;
+}
+@media (min-width: 1024px) {
+  .editor-styles-wrapper .apercu-editeur {
+    grid-column: 1/-1;
+  }
+}
+.editor-styles-wrapper .comite__photo {
+  position: relative;
+}
+.editor-styles-wrapper .comite__photos .comite__photo--secondaire {
+  position: absolute;
+}
+.editor-styles-wrapper .photos-comite__vide {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 100%;
+  border: 1px dashed var(--royal-blue);
+  color: var(--royal-blue);
+  font-size: 15px;
+  text-align: center;
+}
+.editor-styles-wrapper .photos-comite__changer {
+  position: absolute;
+  bottom: 20px;
+  left: 50%;
+  min-height: var(--touch-target);
+  padding: 0 16px;
+  border: 0;
+  border-radius: var(--radius-button);
+  background: var(--royal-blue);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transform: translateX(-50%);
+}
+.editor-styles-wrapper .photos-comite__changer:hover {
+  background: var(--watermark);
+}
+.editor-styles-wrapper .photos-comite__changer:focus-visible {
+  outline: 3px solid var(--gold);
+  outline-offset: 2px;
 }

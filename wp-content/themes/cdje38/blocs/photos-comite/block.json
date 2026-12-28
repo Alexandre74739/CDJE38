@@ -1,0 +1,16 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "cdje38/photos-comite",
+  "title": "Photos du comité",
+  "category": "theme",
+  "icon": "format-gallery",
+  "description": "Deux photos de la médiathèque dans un cadre blanc, la seconde chevauchant la première.",
+  "attributes": {
+    "principale": { "type": "number", "default": 0 },
+    "secondaire": { "type": "number", "default": 0 }
+  },
+  "supports": { "html": false, "reusable": false },
+  "editorScript": "cdje38-blocs-editeur",
+  "render": "file:./rendu.php"
+}

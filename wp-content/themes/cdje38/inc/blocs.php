@@ -9,8 +9,8 @@ add_action( 'init', function () {
 	wp_register_script(
 		'cdje38-blocs-editeur',
 		CDJE38_THEME_URI . '/assets/js/blocs-editeur.js',
-		array( 'wp-blocks', 'wp-block-editor', 'wp-element', 'wp-components', 'wp-server-side-render' ),
-		CDJE38_THEME_VERSION,
+		array( 'wp-blocks', 'wp-block-editor', 'wp-element', 'wp-components', 'wp-server-side-render', 'wp-data' ),
+		cdje38_version_fichier( '/assets/js/blocs-editeur.js' ),
 		true
 	);
 
@@ -18,6 +18,7 @@ add_action( 'init', function () {
 	register_block_type( CDJE38_THEME_DIR . '/blocs/prochains-tournois' );
 	register_block_type( CDJE38_THEME_DIR . '/blocs/dernieres-actualites' );
 	register_block_type( CDJE38_THEME_DIR . '/blocs/carte-clubs' );
+	register_block_type( CDJE38_THEME_DIR . '/blocs/photos-comite' );
 
 	register_block_style(
 		'core/button',

@@ -1,0 +1,78 @@
+@use "tools" as *;
+
+.editor-styles-wrapper {
+  & .bandeau {
+    min-height: 0;
+    padding-block: 48px;
+  }
+
+  & .bandeau__logo {
+    height: 220px;
+  }
+
+  & .tournois__entete,
+  & .actualites__entete {
+    & > .block-list-appender {
+      order: 1;
+
+      @include from($desktop) {
+        grid-column: 1;
+      }
+    }
+  }
+
+  & .apercu-editeur {
+    order: 2;
+    pointer-events: none;
+
+    @include from($desktop) {
+      grid-column: 1 / -1;
+    }
+  }
+
+  & .comite__photo {
+    position: relative;
+  }
+
+  & .comite__photos .comite__photo--secondaire {
+    position: absolute;
+  }
+
+  & .photos-comite__vide {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    height: 100%;
+    border: 1px dashed var(--royal-blue);
+    color: var(--royal-blue);
+    font-size: 15px;
+    text-align: center;
+  }
+
+  & .photos-comite__changer {
+    position: absolute;
+    bottom: 20px;
+    left: 50%;
+    min-height: var(--touch-target);
+    padding: 0 16px;
+    border: 0;
+    border-radius: var(--radius-button);
+    background: var(--royal-blue);
+    color: var(--white);
+    font-family: var(--font-body);
+    font-size: 15px;
+    font-weight: 600;
+    white-space: nowrap;
+    cursor: pointer;
+    transform: translateX(-50%);
+
+    &:hover {
+      background: var(--watermark);
+    }
+
+    &:focus-visible {
+      outline: 3px solid var(--gold);
+      outline-offset: 2px;
+    }
+  }
+}
