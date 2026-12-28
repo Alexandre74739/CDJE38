@@ -15,7 +15,6 @@ if ( defined( 'REST_REQUEST' ) && REST_REQUEST && ! empty( $_GET['cdje38_liste_s
 wp_enqueue_script( 'cdje38-apparition' );
 ?>
 <section <?php echo get_block_wrapper_attributes( array( 'class' => 'actualites', 'id' => $attributes['anchor'] ?? 'actualites' ) ); // phpcs:ignore WordPress.Security.EscapeOutput -- échappé par WordPress. ?> data-apparition>
-	<?php cdje38_pixels_cotes(); ?>
 	<div class="actualites__grille conteneur">
 		<div class="actualites__entete" data-apparition-entete>
 			<?php echo $content; // phpcs:ignore WordPress.Security.EscapeOutput -- blocs internes rendus par WordPress. ?>

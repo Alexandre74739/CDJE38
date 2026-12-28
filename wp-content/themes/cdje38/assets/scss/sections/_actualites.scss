@@ -5,7 +5,7 @@
   margin: 0;
   overflow: hidden;
   padding-block: clamp(56px, 7vw, 96px);
-  background: var(--white);
+  background: var(--vercorin);
 
   & .actualites__grille {
     position: relative;
@@ -188,7 +188,7 @@
     margin: 0;
     overflow: hidden;
     border-radius: var(--radius-card);
-    background: var(--vercorin);
+    background: var(--white);
 
     & img {
       display: block;
@@ -233,7 +233,7 @@
   &__etiquette {
     padding: 3px 8px;
     border-radius: var(--radius-badge);
-    background: var(--vercorin);
+    background: var(--white);
   }
 
   &__date {
