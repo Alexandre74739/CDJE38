@@ -29,13 +29,17 @@ add_action( 'init', function () {
 
 add_filter( 'render_block_core/group', function ( string $contenu, array $bloc ): string {
 	$classes = ' ' . ( $bloc['attrs']['className'] ?? '' ) . ' ';
-	if ( ! str_contains( $classes, ' bandeau ' ) ) {
+	if ( str_contains( $classes, ' bandeau ' ) ) {
+		$decor = 'cdje38_damier_bandeau';
+	} elseif ( str_contains( $classes, ' comite ' ) ) {
+		$decor = 'cdje38_pixels_cotes';
+	} else {
 		return $contenu;
 	}
 	ob_start();
-	cdje38_damier_bandeau();
-	$damier = (string) ob_get_clean();
-	return (string) preg_replace( '/^(\s*<[a-z]+[^>]*>)/', '$1' . str_replace( '$', '\$', $damier ), $contenu, 1 );
+	$decor();
+	$fond = (string) ob_get_clean();
+	return (string) preg_replace( '/^(\s*<[a-z]+[^>]*>)/', '$1' . str_replace( '$', '\$', $fond ), $contenu, 1 );
 }, 10, 2 );
 
 add_action( 'enqueue_block_editor_assets', function () {

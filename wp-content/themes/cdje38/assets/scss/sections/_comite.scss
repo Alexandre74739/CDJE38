@@ -1,11 +1,14 @@
 @use "../tools" as *;
 
 .comite {
+  position: relative;
   margin: 0;
+  overflow: hidden;
   padding-block: clamp(48px, 7vw, 96px);
-  background: var(--vercorin);
+  background: var(--white);
 
   & .comite__grille {
+    position: relative;
     display: grid;
     gap: 48px;
     align-items: center;
