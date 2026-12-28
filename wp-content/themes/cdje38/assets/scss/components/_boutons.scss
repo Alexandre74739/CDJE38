@@ -37,6 +37,18 @@
     }
   }
 
+  &--clair {
+    border-color: var(--white);
+    background: transparent;
+    color: var(--white);
+
+    &:hover {
+      border-color: var(--white);
+      background: var(--white);
+      color: var(--royal-blue);
+    }
+  }
+
   &--secondaire {
     background: var(--white);
     color: var(--royal-blue);

@@ -73,6 +73,23 @@ Articles classiques de WordPress, avec un champ `_cdje_club_id` facultatif pour 
 | Catégorie | taxonomie `cdje_doc_cat` : règlements, comptes rendus, formulaires, circuit rapides jeunes |
 | Saison | `_cdje_saison`, ex. « 2026-2027 » |
 
+### `cdje_partenaire` (Partenaires)
+
+Partenaires et financeurs affichés dans le pied de page de toutes les pages (la convention d'un financeur demande souvent son logo sur le site). Code : `cdje38-core/includes/partenaires.php`. Menu « Partenaires » de l'administration, réservé aux administrateurs (`manage_options` pour créer, modifier, publier et supprimer). Pas de page publique. Un partenaire sans logo n'est pas affiché. Le logo choisi se range seul dans le dossier « Identité visuelle/Partenaires » de la médiathèque s'il n'est dans aucun dossier.
+
+| Champ | Clé méta | Type |
+| --- | --- | --- |
+| Nom | titre | sert de texte alternatif au logo |
+| Logo | image mise en avant | version en couleur, jamais modifiée |
+| Site du partenaire | `_cdje_site` | URL http ou https valide, sinon vidée |
+| Ordre | `menu_order` (Attributs) | le plus petit passe en premier, puis par nom |
+
+Pour le thème : `cdje38_core_partenaires()` renvoie les partenaires publiés qui ont un logo (`nom`, `logo`, `site`), dans l'ordre choisi, 30 au plus.
+
+### Coordonnées du comité
+
+Réglages du site, pas un type de contenu. Code : `cdje38-core/includes/coordonnees.php`. Section « Coordonnées du comité » de Réglages > Général (administrateurs) : options `cdje38_courriel` (par défaut cdjeisere@gmail.com), `cdje38_telephone` et `cdje38_adresse` (une ligne par ligne d'adresse), nettoyées à l'enregistrement. Pour le thème : `cdje38_core_coordonnees()` renvoie `courriel`, `telephone` et `adresse` ; le pied de page n'affiche que celles qui sont remplies.
+
 ### Palmarès
 
 Pages WordPress gérées par les administrateurs (un tableau par compétition). Pas de type dédié dans le MVP.

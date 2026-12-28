@@ -44,6 +44,14 @@ add_action('wp_enqueue_scripts', function () {
 		array('strategy' => 'defer', 'in_footer' => true)
 	);
 
+	wp_enqueue_script(
+		'cdje38-haut-de-page',
+		CDJE38_THEME_URI . '/assets/js/haut-de-page.js',
+		array('motion'),
+		cdje38_version_fichier('/assets/js/haut-de-page.js'),
+		array('strategy' => 'defer', 'in_footer' => true)
+	);
+
 	if (is_front_page()) {
 		wp_enqueue_script(
 			'cdje38-bandeau-accueil',
