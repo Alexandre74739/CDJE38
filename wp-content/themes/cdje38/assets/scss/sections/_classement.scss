@@ -1,0 +1,100 @@
+@use "../tools" as *;
+
+.classement-competition {
+  overflow: hidden;
+
+  & > .conteneur {
+    position: relative;
+  }
+}
+
+.classement {
+  &__outils {
+    display: grid;
+    gap: 12px;
+    margin-bottom: 16px;
+
+    @include from($desktop) {
+      grid-template-columns: minmax(0, 1fr) auto;
+      align-items: center;
+    }
+  }
+
+  &__bilan {
+    margin: 0;
+    font-weight: 600;
+  }
+
+  &__filtres {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+
+    &[hidden] {
+      display: none;
+    }
+  }
+
+  &__filtre {
+    min-width: 52px;
+    min-height: var(--touch-target);
+    padding: 0 14px;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-button);
+    background: var(--white);
+    color: var(--royal-blue);
+    font: 600 15px/1 var(--font-body);
+    cursor: pointer;
+    transition:
+      border-color 0.15s,
+      background-color 0.15s,
+      color 0.15s;
+
+    &:hover {
+      border-color: var(--royal-blue);
+    }
+
+    &:focus-visible {
+      outline: 2px solid var(--sky-blue);
+      outline-offset: 2px;
+    }
+
+    &[aria-pressed="true"] {
+      border-color: var(--royal-blue);
+      background: var(--royal-blue);
+      color: var(--white);
+    }
+  }
+
+  &__note {
+    margin: 0 0 16px;
+    padding: 12px 16px;
+    border-left: 4px solid var(--royal-blue);
+    background: var(--vercorin);
+    font-size: 15px;
+  }
+
+  & .tableau-donnees th.classement__nombre,
+  & .tableau-donnees td.classement__nombre {
+    text-align: right;
+  }
+
+  &__place {
+    width: 1%;
+    font-weight: 700;
+    text-align: center;
+  }
+
+  &__points {
+    color: var(--royal-blue);
+    font-weight: 700;
+  }
+
+  &__club,
+  &__secondaire {
+    @include until($tablet) {
+      display: none;
+    }
+  }
+
+}
