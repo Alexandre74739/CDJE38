@@ -1,0 +1,33 @@
+@use "../tools" as *;
+
+.palmares {
+  overflow: hidden;
+
+  & > .conteneur {
+    position: relative;
+  }
+
+  &:has(+ &) {
+    padding-bottom: 56px;
+  }
+
+  & + & {
+    padding-top: 0;
+  }
+
+  &__saison {
+    margin: 0 0 12px;
+    color: var(--royal-blue);
+    font-size: 20px;
+  }
+
+  &__tableau {
+    min-width: 600px;
+
+    &--podium tbody td:nth-child(2),
+    &--categories tbody tr:first-child td {
+      color: var(--royal-blue);
+      font-weight: 700;
+    }
+  }
+}
