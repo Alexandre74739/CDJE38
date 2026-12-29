@@ -56,6 +56,30 @@ Saisi une seule fois, affiché dans l'agenda, la section Prochains tournois de l
 
 Pour le thème : `cdje38_core_prochains_evenements( $nombre, $types )` renvoie les événements publiés dont la date de fin n'est pas passée, triés par date de début, limités aux slugs de `cdje_type` donnés. `cdje38_core_filtres_agenda()` renvoie les filtres validés de l'agenda (`saison` : AAAA-AAAA ou `toutes`, saison en cours par défaut ; `type` : slug existant de `cdje_type` ; `recherche` : texte nettoyé, 80 caractères au plus), `cdje38_core_saisons_evenements()` la liste des saisons (septembre à août) couvertes par les événements et la saison en cours, `cdje38_core_lien_agenda( $filtres )` l'adresse propre d'une vue (`/agenda/type/<slug>/?saison=&recherche=`). Sur l'archive, `pre_get_posts` applique ces filtres (10 événements par page), `posts_orderby` place les événements à venir avant les passés (à venir du plus proche au plus lointain, passés du plus récent au plus ancien) et `posts_where` cherche dans le titre, le texte, la ville et le lieu, avec des valeurs passées par `$wpdb->prepare`. Règles de réécriture `agenda/type/<slug>/` et `agenda/type/<slug>/page/<n>/` ; un type inconnu renvoie une 404.
 
+### `cdje_competition` (Compétitions officielles)
+
+Taxonomie sur `cdje_evenement`, sous-menu « Compétitions officielles » du menu Agenda. Code : `cdje38-core/includes/competitions.php`. Gestion réservée à `manage_categories` (administrateurs), rattachement possible par tout rédacteur d'événement (`edit_posts`). Pas de page publique ni d'archive. Cocher une compétition sur un événement le fait apparaître sur les pages Compétitions (date du parcours, étapes, classement, palmarès). Les compétitions jouées hors de l'Isère (Ligue, France) sont aussi des termes, pour dessiner les parcours. Compétitions de départ (28 décembre 2026, d'après les règlements de l'ancien site et les règlements fédéraux 2026-2027) : en Isère, championnat des jeunes, championnat rapide jeunes, circuit rapides jeunes, championnat scolaire, championnat de l'Isère, coupe Jean-Claude Loubatière ; en région, championnat jeunes de la Ligue, finale rapide jeunes de la Ligue, phase académique du scolaire, phases 2 et 3 de la Loubatière ; en France, championnat de France jeunes, championnat de France scolaire, finale de la Loubatière.
+
+| Champ | Clé méta de terme | Type |
+| --- | --- | --- |
+| Nom, description | nom, description du terme | description facultative |
+| Échelon | `_cdje_niveau` | `departemental`, `regional` ou `national` |
+| Public | `_cdje_etiquette` | texte court, devient l'onglet du parcours (compétitions en Isère seulement) |
+| Qui peut jouer, Déroulement | `_cdje_public`, `_cdje_format` | texte, ligne masquée si vide |
+| Compétition suivante | `_cdje_suivante` | ID du terme auquel elle qualifie, 4 paliers au plus |
+| Page détaillée | `_cdje_page_id` | ID d'une page publiée, facultatif |
+| Palmarès | `_cdje_palmares` | vide, `podium` (vainqueurs de chaque édition) ou `categories` (trois premiers par catégorie de chaque saison) |
+| Archives du palmarès | `_cdje_palmares_archives` | éditions antérieures au site, saisies une fois (open de l'Isère de 1986 à 2025, circuit 2017-2018, 2018-2019 et 2024-2025, repris de l'ancien site) ; modifiables dans la fiche de la compétition (champ « Palmarès des éditions passées », une ligne par édition ou par catégorie, éléments séparés par des points-virgules, lus selon le mode du palmarès par `cdje38_core_archives_depuis_texte()` et réaffichés par `cdje38_core_archives_en_texte()`) ; une édition saisie remplace l'édition calculée |
+| Ordre | `_cdje_ordre` | 0 à 99, le plus petit en premier |
+
+Pour le thème : `cdje38_core_competitions( $niveau )` renvoie les compétitions triées (champs ci-dessus, `page` en URL, `prochaine` : premier événement non terminé, sinon `derniere` : dernier terminé) ; `cdje38_core_competition( $slug )` renvoie le terme ; `cdje38_core_parcours()` regroupe les compétitions de l'Isère par public et suit les compétitions suivantes (deux départs qui mènent au même endroit sont réunis) ; `cdje38_core_saisons_competition( $term_id )` renvoie ses événements groupés par saison (septembre à août), la plus récente en premier.
+
+### Résultats de la Fédération
+
+Code : `cdje38-core/includes/resultats-ffe.php`. Quand le lien de résultats d'un événement pointe vers `echecs.asso.fr` (`Tournois/Id/N` ou `Ref=N`), le classement final est lu sur la page « Classement » de la Fédération et gardé dans l'événement : `_cdje_classement_ffe` (place, nom, catégorie FFE, club, points), `_cdje_classement_ffe_tournoi` (numéro du tournoi lu). Lecture quelques secondes après l'enregistrement de l'événement (tâche unique), puis chaque jour pour les événements sans classement ou terminés depuis moins de 30 jours (10 par jour au plus, tâche `cdje38_core_importer_classements`, retirée à la désactivation de l'extension). Aucune donnée personnelle n'est envoyée : simple lecture d'une page publique.
+
+Calculs : `cdje38_core_classement_general( $evenements )` additionne les points de chaque joueur sur les étapes d'une saison, départage = somme de (participants moins place), tri par points puis départage, et compte les étapes jouées, classées et sans résultats ; `cdje38_core_palmares( $term_id )` fusionne les archives et les éditions calculées (les archives priment) : en mode podium, les trois premiers de chaque édition passée ; en mode catégories, les trois premiers U8 à U16 du classement général, seulement pour une saison dont toutes les étapes sont jouées et classées.
+
 ### Dossiers de la médiathèque
 
 Taxonomie hiérarchique `cdje_dossier` sur les pièces jointes. Code : `cdje38-core/includes/dossiers.php` et `assets/dossiers-media.js` (menu de filtre de la grille, ajouté à la barre d'outils de `wp.media`). `cdje38_core_ranger_media( $id, array( 'Parent', 'Enfant' ) )` crée les dossiers manquants et y range un fichier ; l'image mise en avant d'un événement est rangée dans « Affiches de tournois/<année de début> ».
@@ -141,7 +165,7 @@ Champs : nom, e-mail, objet, message. Nonce, champ piège anti-robot, limitation
 | Événement | `single-cdje_evenement.php` : informations pratiques (lieu sur plusieurs lignes), texte, affiche en entier |
 | Clubs | Page « Clubs » (`/clubs/`, `page.php`) : bloc « Carte des clubs » (avec le H1), bloc « Liste des clubs » (`cdje38/liste-clubs`, `inc/clubs.php`) |
 | Fiche club | `single-cdje_club.php`, `/clubs/<club>/` : logo, coordonnées, carte du club, boutons Site du club et Itinéraire, présentation, prochains tournois du club |
-| Compétitions | pages (palmarès, circuit rapides jeunes, règlements) |
+| Compétitions | Page « Compétitions » (`/competitions/`, `page.php`) : H1 et paragraphe, bloc « Parcours des compétitions » (`cdje38/competitions`), groupe `section-page` « Avant de vous inscrire ». Pages enfants : « Règlements » (guide « Les règles du tournoi » : groupe `comite` « Avant la première ronde » avec le bloc `cdje38/photos-comite`), « Circuit rapides jeunes » (blocs `cdje38/etapes-competition` et `cdje38/classement-competition`, puis groupe `section-page` avec un bloc `cdje38/cadre-info` sur le calcul du classement), « Palmarès » (deux blocs `cdje38/palmares`, championnat de l'Isère et circuit) |
 | Le comité | pages (présentation, documents, contact) |
 
 ## Carte
