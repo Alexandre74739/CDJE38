@@ -1,0 +1,85 @@
+@use "../tools" as *;
+
+$board-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 2 2' shape-rendering='crispEdges'%3E%3Cpath d='M0 0h1v1H0zM1 1h1v1H1z'/%3E%3C/svg%3E");
+
+.cadre-info {
+  --case: 40px;
+
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--case);
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--white);
+
+  &__corps {
+    padding: 20px 20px 22px;
+  }
+
+  &__plateau {
+    position: relative;
+    min-height: calc(var(--case) * 2);
+    border-left: 1px solid var(--border);
+
+    &::before {
+      position: absolute;
+      inset: 0;
+      background: var(--border);
+      content: "";
+      mask: $board-mask right bottom / calc(var(--case) * 2) repeat;
+    }
+  }
+
+  &__piece {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    width: var(--case);
+    height: var(--case);
+  }
+
+  &__titre {
+    margin: 0 0 8px;
+    color: var(--royal-blue);
+    font-family: var(--font-body);
+    font-size: 18px;
+    font-weight: 700;
+    line-height: 1.35;
+  }
+
+  &__texte {
+    max-width: 760px;
+    margin: 0;
+    font-size: 16px;
+    line-height: 1.65;
+
+    & a {
+      color: var(--royal-blue);
+      font-weight: 600;
+      text-underline-offset: 0.15em;
+
+      &:focus-visible {
+        outline: 2px solid var(--sky-blue);
+        outline-offset: 2px;
+      }
+    }
+
+    & strong {
+      color: var(--royal-blue);
+    }
+  }
+
+  @include from($tablet) {
+    --case: 56px;
+
+    grid-template-columns: minmax(0, 1fr) calc(var(--case) * 2);
+
+    &__corps {
+      padding: 28px 32px 30px;
+    }
+
+    &__titre {
+      font-size: 20px;
+    }
+  }
+}
