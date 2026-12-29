@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "cdje38/palmares",
+  "title": "Palmarès d'une compétition",
+  "category": "theme",
+  "icon": "awards",
+  "description": "Les vainqueurs de chaque édition, complétés seuls à partir des résultats publiés par la Fédération.",
+  "attributes": {
+    "competition": { "type": "string", "default": "championnat-isere" }
+  },
+  "supports": { "html": false, "reusable": false, "anchor": true },
+  "editorScript": "cdje38-blocs-editeur",
+  "render": "file:./rendu.php"
+}
