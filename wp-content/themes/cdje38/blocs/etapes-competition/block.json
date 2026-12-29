@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "cdje38/etapes-competition",
+  "title": "Étapes d'une compétition",
+  "category": "theme",
+  "icon": "flag",
+  "description": "Les étapes de la saison d'une compétition du comité, avec leur club d'accueil et leurs résultats, puis les saisons précédentes.",
+  "attributes": {
+    "competition": { "type": "string", "default": "circuit-rapides-jeunes" }
+  },
+  "supports": { "html": false, "reusable": false, "anchor": true },
+  "editorScript": "cdje38-blocs-editeur",
+  "render": "file:./rendu.php"
+}
