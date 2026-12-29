@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "cdje38/competitions",
+  "title": "Parcours des compétitions",
+  "category": "theme",
+  "icon": "awards",
+  "description": "Un onglet par public et, pour chacun, le chemin des compétitions de l'Isère jusqu'à la France, avec la date de chaque palier.",
+  "supports": { "html": false, "reusable": false, "anchor": true },
+  "editorScript": "cdje38-blocs-editeur",
+  "render": "file:./rendu.php"
+}
