@@ -1,0 +1,124 @@
+@use "../tools" as *;
+
+.presentation {
+  position: relative;
+  display: grid;
+  margin: 0;
+  padding-block: 0 clamp(56px, 8vw, 96px);
+  background: var(--white);
+
+  & > .presentation__photo {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+
+    & img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      aspect-ratio: 4 / 3;
+      object-fit: cover;
+    }
+  }
+
+  & > .presentation__badge {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    place-items: center;
+    width: 132px;
+    height: 132px;
+    margin: -66px auto 0;
+    border-radius: 50%;
+    background: var(--royal-blue);
+    box-shadow: 0 0 0 10px var(--white);
+
+    & img {
+      width: 56%;
+      height: auto;
+    }
+  }
+
+  & > .presentation__texte {
+    padding: 32px var(--gutter) 0;
+
+    & > ul {
+      margin: 0 0 32px;
+      padding: 0;
+      list-style: none;
+    }
+
+    & li {
+      position: relative;
+      margin-block: 12px;
+      padding-left: 26px;
+
+      &::before {
+        position: absolute;
+        top: 0.5em;
+        left: 0;
+        width: 10px;
+        height: 10px;
+        background: var(--royal-blue);
+        content: "";
+      }
+    }
+
+
+    & > h2 {
+      margin-top: 0;
+    }
+
+    & > p {
+      max-width: 620px;
+      margin: 0 0 16px;
+    }
+  }
+
+  @include from($desktop) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    align-items: center;
+    padding-block: clamp(56px, 8vw, 96px);
+
+    .comite + & {
+      padding-top: 0;
+    }
+
+    & > .presentation__photo {
+      grid-row: 1;
+      grid-column: 1;
+      align-self: stretch;
+      min-height: 520px;
+
+      & img {
+        aspect-ratio: auto;
+      }
+    }
+
+    & > .presentation__badge {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      width: 200px;
+      height: 200px;
+      margin: 0;
+      translate: -50% -50%;
+      box-shadow: 0 0 0 14px var(--white);
+    }
+
+    & > .presentation__texte {
+      grid-row: 1;
+      grid-column: 2;
+      max-width: calc(var(--max-width) / 2);
+      padding: 0 var(--gutter) 0 clamp(120px, 11vw, 150px);
+    }
+  }
+}
+
+.comite:has(+ .presentation) > .pixels-cote {
+  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+}
+
+.comite + .presentation > .pixels-cote {
+  mask-image: linear-gradient(to bottom, transparent, #000 45%);
+}
