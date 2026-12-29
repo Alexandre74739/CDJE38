@@ -1,6 +1,13 @@
 .js [data-apparition].est-en-attente {
   & [data-apparition-entete] > *,
-  & [data-apparition-element] {
+  & [data-apparition-element],
+  & .comite__texte > *,
+  & .comite__photo,
+  & .presentation__photo,
+  & .presentation__badge,
+  & .presentation__texte > :not(ul),
+  & .presentation__texte li,
+  &[data-apparition-enfants] > :not(.pixels-cote) {
     opacity: 0;
   }
 }
