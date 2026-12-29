@@ -1,0 +1,49 @@
+.tableau-cadre {
+  overflow-x: auto;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--white);
+
+  &:focus-visible {
+    outline: 2px solid var(--sky-blue);
+    outline-offset: 2px;
+  }
+}
+
+.tableau-donnees {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 15px;
+  line-height: 1.4;
+
+  & th,
+  & td {
+    padding: 11px 16px;
+    text-align: left;
+    white-space: nowrap;
+  }
+
+  & thead th {
+    background: var(--royal-blue);
+    color: var(--white);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+  }
+
+  & tbody th,
+  & tbody td {
+    border-top: 1px solid var(--border);
+    background: var(--white);
+  }
+
+  & tbody th {
+    color: var(--royal-blue);
+    font-weight: 700;
+  }
+
+  & tbody tr:nth-child(even) > * {
+    background: var(--vercorin);
+  }
+}
