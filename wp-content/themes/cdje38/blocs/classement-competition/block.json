@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "cdje38/classement-competition",
+  "title": "Classement général d'une compétition",
+  "category": "theme",
+  "icon": "editor-ol",
+  "description": "Le classement général de la saison en cours, calculé à partir des résultats publiés par la Fédération après chaque étape.",
+  "attributes": {
+    "competition": { "type": "string", "default": "circuit-rapides-jeunes" }
+  },
+  "supports": { "html": false, "reusable": false, "anchor": true },
+  "editorScript": "cdje38-blocs-editeur",
+  "render": "file:./rendu.php"
+}
