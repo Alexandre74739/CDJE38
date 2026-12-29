@@ -1,0 +1,248 @@
+@use "../tools" as *;
+
+.etapes {
+  overflow: hidden;
+
+  & > .conteneur {
+    position: relative;
+  }
+
+  &__nom-saison {
+    margin: 0;
+    color: var(--royal-blue);
+    font-family: var(--font-heading);
+    font-size: clamp(22px, 2.6vw, 28px);
+    font-weight: 400;
+    line-height: 1.1;
+  }
+
+  &__liste {
+    display: grid;
+    gap: 12px;
+  }
+
+  &__archive {
+    margin-top: 28px;
+  }
+}
+
+.etape {
+  position: relative;
+  display: grid;
+  grid-template-columns: 56px minmax(0, 1fr);
+  gap: 14px 18px;
+  align-items: center;
+  padding: 16px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--white);
+  transition:
+    border-color 0.2s,
+    box-shadow 0.2s;
+
+  &:hover {
+    border-color: var(--royal-blue);
+    box-shadow: var(--shadow-hover);
+  }
+
+  &:has(.etape__lien:focus-visible) {
+    outline: 2px solid var(--sky-blue);
+    outline-offset: 3px;
+  }
+
+  &__numero {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin: 0;
+    border-radius: var(--radius-card);
+    background: var(--royal-blue);
+    color: var(--white);
+    font-family: var(--font-heading);
+    font-size: 26px;
+    line-height: 1;
+  }
+
+  &--prochaine {
+    border-color: var(--royal-blue);
+    box-shadow: inset 0 0 0 1px var(--royal-blue);
+
+    & .etape__numero {
+      background: var(--gold);
+      color: var(--royal-blue);
+    }
+
+    & .etape__etat {
+      background: var(--royal-blue);
+      color: var(--white);
+    }
+  }
+
+  &--passee {
+    & .etape__numero {
+      background: var(--vercorin);
+      color: var(--royal-blue);
+    }
+
+    & .etape__etat {
+      background: var(--vercorin);
+    }
+  }
+
+  &__corps {
+    min-width: 0;
+  }
+
+  &__surligne {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+    align-items: center;
+    margin: 0;
+    color: var(--royal-blue);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    line-height: 1.3;
+    text-transform: uppercase;
+  }
+
+  &__etat {
+    padding: 3px 8px;
+    border-radius: var(--radius-badge);
+    background: var(--vercorin);
+    color: var(--royal-blue);
+    font-size: 11px;
+  }
+
+  &__titre {
+    margin: 6px 0 0;
+    font-size: 18px;
+    line-height: 1.3;
+
+    @include from($tablet) {
+      font-size: 20px;
+    }
+  }
+
+  &__lien {
+    color: var(--royal-blue);
+    text-decoration: none;
+
+    &::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+    }
+
+    &:focus-visible {
+      outline: none;
+    }
+  }
+
+  &:hover &__lien {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  &__lieu {
+    margin: 2px 0 0;
+    font-size: 15px;
+    line-height: 1.45;
+  }
+
+  &__action {
+    grid-column: 2;
+    display: flex;
+    align-items: center;
+  }
+
+  &__resultats {
+    position: relative;
+    z-index: 2;
+  }
+
+  &__detail {
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--touch-target);
+    color: var(--royal-blue);
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+  }
+
+  &__attente {
+    font-size: 15px;
+  }
+
+  @include from($tablet) {
+    grid-template-columns: 64px minmax(0, 1fr) auto;
+    gap: 24px;
+    padding: 18px 24px;
+
+    &__numero {
+      width: 64px;
+      height: 64px;
+      font-size: 30px;
+    }
+
+    &__action {
+      grid-column: 3;
+      justify-content: flex-end;
+      min-width: 150px;
+    }
+  }
+}
+
+.etapes__tete {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px 24px;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.progression {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 12px;
+  align-items: center;
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+
+  &__cases {
+    display: flex;
+    gap: 4px;
+  }
+
+  &__case {
+    width: 18px;
+    height: 18px;
+    border: 2px solid var(--royal-blue);
+    border-radius: var(--radius-badge);
+    background: var(--white);
+
+    &--jouee {
+      background: var(--royal-blue);
+    }
+
+    &--prochaine {
+      background: var(--vercorin);
+    }
+  }
+}
+
+.etapes:has(+ .agenda) {
+  padding-bottom: 56px;
+}
+
+.etapes + .agenda {
+  padding-top: 0;
+}
