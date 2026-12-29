@@ -74,7 +74,7 @@ add_filter( 'render_block_core/group', function ( string $contenu, array $bloc )
 	$animation = '';
 	if ( str_contains( $classes, ' section-page ' ) ) {
 		$animation = ' data-apparition data-apparition-enfants';
-	} elseif ( str_contains( $classes, ' presentation ' ) || ( str_contains( $classes, ' comite ' ) && ! is_front_page() ) ) {
+	} elseif ( str_contains( $classes, ' presentation ' ) || str_contains( $classes, ' recompense ' ) || ( str_contains( $classes, ' comite ' ) && ! is_front_page() ) ) {
 		$animation = ' data-apparition';
 	}
 	if ( $animation ) {

@@ -892,7 +892,7 @@ body:has(.bandeau) #contenu {
   padding-top: 0;
 }
 
-.contenu-accueil > :not(.bandeau, .tournois, .comite, .actualites, .carte-clubs, .agenda, .section-page, .presentation) {
+.contenu-accueil > :not(.bandeau, .tournois, .comite, .actualites, .carte-clubs, .agenda, .section-page, .presentation, .recompense) {
   max-width: var(--max-width);
   margin-inline: auto;
   padding-inline: var(--gutter);
@@ -904,7 +904,7 @@ body:has(.bandeau) #contenu {
   gap: 12px;
 }
 
-.contenu-page > :not(.bandeau, .tournois, .comite, .actualites, .carte-clubs, .agenda, .section-page, .presentation) {
+.contenu-page > :not(.bandeau, .tournois, .comite, .actualites, .carte-clubs, .agenda, .section-page, .presentation, .recompense) {
   max-width: var(--max-width);
   margin-inline: auto;
   padding-inline: var(--gutter);
@@ -1249,12 +1249,93 @@ body:has(.bandeau) #contenu {
   }
 }
 
-.comite:has(+ .presentation) > .pixels-cote {
-  mask-image: linear-gradient(to bottom, #000 55%, transparent);
+.recompense {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--max-width)) minmax(0, 1fr);
+  isolation: isolate;
+  margin: 72px 0 0;
+  padding-block: 128px clamp(64px, 8vw, 104px);
+  background: var(--royal-blue);
+  color: var(--white);
+}
+.recompense::before {
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--royal-blue);
+  opacity: 0.86;
+  content: "";
+}
+.recompense::after {
+  position: absolute;
+  top: -64px;
+  right: var(--gutter);
+  width: 132px;
+  aspect-ratio: 104/128;
+  background: url("../images/trophee.svg") center/contain no-repeat;
+  content: "";
+  pointer-events: none;
+  rotate: 14deg;
+}
+.recompense > .recompense__fond {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  margin: 0;
+  overflow: hidden;
+}
+.recompense > .recompense__fond img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.recompense > .recompense__texte {
+  grid-column: 2;
+  padding-inline: var(--gutter);
+}
+.recompense > .recompense__texte > h2 {
+  max-width: 760px;
+  margin-top: 0;
+  color: var(--white);
+  font-size: clamp(28px, 3vw, 40px);
+  line-height: 1.15;
+}
+.recompense > .recompense__texte > p {
+  max-width: 640px;
+  margin: 0;
+  font-size: clamp(17px, 1.4vw, 19px);
+}
+.recompense > .recompense__texte > .wp-block-buttons {
+  margin-top: 32px;
+}
+.contenu-page > .recompense:last-child {
+  margin-bottom: clamp(56px, 8vw, 96px);
+}
+@media (min-width: 1024px) {
+  .recompense {
+    margin-top: 112px;
+    padding-block: clamp(96px, 9vw, 136px);
+  }
+  .recompense::after {
+    top: -112px;
+    right: max(var(--gutter), (100% - var(--max-width)) / 2 + 2 * var(--gutter));
+    bottom: 48px;
+    width: auto;
+  }
 }
 
-.comite + .presentation > .pixels-cote {
-  mask-image: linear-gradient(to bottom, transparent, #000 45%);
+.presentation:has(+ .recompense) {
+  padding-bottom: calc(clamp(56px, 8vw, 96px) + 72px);
+}
+@media (min-width: 1024px) {
+  .presentation:has(+ .recompense) {
+    padding-bottom: calc(clamp(56px, 8vw, 96px) + 112px);
+  }
+}
+
+.presentation + .recompense {
+  margin-top: 0;
 }
 
 .actualites {
@@ -2413,7 +2494,7 @@ label:has(> input[type=checkbox]) {
   }
 }
 
-.js [data-apparition].est-en-attente [data-apparition-entete] > *, .js [data-apparition].est-en-attente [data-apparition-element], .js [data-apparition].est-en-attente .comite__texte > *, .js [data-apparition].est-en-attente .comite__photo, .js [data-apparition].est-en-attente .presentation__photo, .js [data-apparition].est-en-attente .presentation__badge, .js [data-apparition].est-en-attente .presentation__texte > :not(ul), .js [data-apparition].est-en-attente .presentation__texte li, .js [data-apparition].est-en-attente[data-apparition-enfants] > :not(.pixels-cote) {
+.js [data-apparition].est-en-attente [data-apparition-entete] > *, .js [data-apparition].est-en-attente [data-apparition-element], .js [data-apparition].est-en-attente .comite__texte > *, .js [data-apparition].est-en-attente .comite__photo, .js [data-apparition].est-en-attente .presentation__photo, .js [data-apparition].est-en-attente .presentation__badge, .js [data-apparition].est-en-attente .presentation__texte > :not(ul), .js [data-apparition].est-en-attente .presentation__texte li, .js [data-apparition].est-en-attente .recompense__texte > *, .js [data-apparition].est-en-attente[data-apparition-enfants] > :not(.pixels-cote) {
   opacity: 0;
 }
 

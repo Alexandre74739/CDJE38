@@ -6,6 +6,7 @@
 defined( 'ABSPATH' ) || exit;
 
 function cdje38_pixels_cote( string $cote ): void {
+	wp_enqueue_script( 'cdje38-pixels' );
 	static $numero = 0;
 	++$numero;
 	$colonnes = 16;

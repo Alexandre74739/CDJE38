@@ -115,10 +115,3 @@
   }
 }
 
-.comite:has(+ .presentation) > .pixels-cote {
-  mask-image: linear-gradient(to bottom, #000 55%, transparent);
-}
-
-.comite + .presentation > .pixels-cote {
-  mask-image: linear-gradient(to bottom, transparent, #000 45%);
-}

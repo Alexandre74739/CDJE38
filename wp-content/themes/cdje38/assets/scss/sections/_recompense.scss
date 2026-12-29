@@ -1,0 +1,101 @@
+@use "../tools" as *;
+
+.recompense {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--max-width)) minmax(0, 1fr);
+  isolation: isolate;
+  margin: 72px 0 0;
+  padding-block: 128px clamp(64px, 8vw, 104px);
+  background: var(--royal-blue);
+  color: var(--white);
+
+  &::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background: var(--royal-blue);
+    opacity: 0.86;
+    content: "";
+  }
+
+  &::after {
+    position: absolute;
+    top: -64px;
+    right: var(--gutter);
+    width: 132px;
+    aspect-ratio: 104 / 128;
+    background: url("../images/trophee.svg") center / contain no-repeat;
+    content: "";
+    pointer-events: none;
+    rotate: 14deg;
+  }
+
+  & > .recompense__fond {
+    position: absolute;
+    z-index: -2;
+    inset: 0;
+    margin: 0;
+    overflow: hidden;
+
+    & img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+  }
+
+  & > .recompense__texte {
+    grid-column: 2;
+    padding-inline: var(--gutter);
+
+    & > h2 {
+      max-width: 760px;
+      margin-top: 0;
+      color: var(--white);
+      font-size: clamp(28px, 3vw, 40px);
+      line-height: 1.15;
+    }
+
+    & > p {
+      max-width: 640px;
+      margin: 0;
+      font-size: clamp(17px, 1.4vw, 19px);
+    }
+
+    & > .wp-block-buttons {
+      margin-top: 32px;
+    }
+  }
+
+  .contenu-page > &:last-child {
+    margin-bottom: clamp(56px, 8vw, 96px);
+  }
+
+  @include from($desktop) {
+    margin-top: 112px;
+    padding-block: clamp(96px, 9vw, 136px);
+
+    &::after {
+      top: -112px;
+      right: max(
+        var(--gutter),
+        calc((100% - var(--max-width)) / 2 + 2 * var(--gutter))
+      );
+      bottom: 48px;
+      width: auto;
+    }
+  }
+}
+
+.presentation:has(+ .recompense) {
+  padding-bottom: calc(clamp(56px, 8vw, 96px) + 72px);
+
+  @include from($desktop) {
+    padding-bottom: calc(clamp(56px, 8vw, 96px) + 112px);
+  }
+}
+
+.presentation + .recompense {
+  margin-top: 0;
+}

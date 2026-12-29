@@ -35,7 +35,7 @@
     );
     Motion.animate(
       section.querySelectorAll(
-        ".comite__texte > *, .presentation__texte > :not(ul), .presentation__texte li",
+        ".comite__texte > *, .presentation__texte > :not(ul), .presentation__texte li, .recompense__texte > *",
       ),
       { opacity: [0, 1], y: [24, 0] },
       {
@@ -58,6 +58,11 @@
       section.querySelectorAll(".comite__photo--secondaire"),
       { opacity: [0, 1], y: [48, 0] },
       { duration: 0.8, ease: douceur, delay: 0.4 },
+    );
+    Motion.animate(
+      section.querySelectorAll(".recompense__fond img"),
+      { scale: [1.08, 1] },
+      { duration: 1.4, ease: douceur },
     );
     Motion.animate(
       section.querySelectorAll(".presentation__badge"),
