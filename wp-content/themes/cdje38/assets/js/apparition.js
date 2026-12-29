@@ -17,29 +17,74 @@
 
   var douceur = [0.22, 1, 0.36, 1];
 
-  sections.forEach(function (section) {
-    section.classList.add("est-en-attente");
+  var animer = function (section) {
+    section.classList.remove("est-en-attente");
+    Motion.animate(
+      section.querySelectorAll("[data-apparition-entete] > *"),
+      { opacity: [0, 1], x: [-48, 0] },
+      { duration: 0.7, ease: douceur, delay: Motion.stagger(0.08) },
+    );
+    Motion.animate(
+      section.querySelectorAll("[data-apparition-element]"),
+      { opacity: [0, 1], y: [28, 0] },
+      {
+        duration: 0.6,
+        ease: douceur,
+        delay: Motion.stagger(0.12, { startDelay: 0.3 }),
+      },
+    );
+    Motion.animate(
+      section.querySelectorAll(
+        ".comite__texte > *, .presentation__texte > :not(ul), .presentation__texte li",
+      ),
+      { opacity: [0, 1], y: [24, 0] },
+      {
+        duration: 0.6,
+        ease: douceur,
+        delay: Motion.stagger(0.07, { startDelay: 0.2 }),
+      },
+    );
+    Motion.animate(
+      section.querySelectorAll(
+        ".comite__photo--principale, .presentation__photo",
+      ),
+      {
+        opacity: [0, 1],
+        clipPath: ["inset(0 100% 0 0)", "inset(0 0% 0 0)"],
+      },
+      { duration: 1, ease: douceur },
+    );
+    Motion.animate(
+      section.querySelectorAll(".comite__photo--secondaire"),
+      { opacity: [0, 1], y: [48, 0] },
+      { duration: 0.8, ease: douceur, delay: 0.4 },
+    );
+    Motion.animate(
+      section.querySelectorAll(".presentation__badge"),
+      { opacity: [0, 1], scale: [0.6, 1], rotate: [-90, 0] },
+      { duration: 0.8, ease: douceur, delay: 0.5 },
+    );
+    if (section.hasAttribute("data-apparition-enfants")) {
+      Motion.animate(
+        section.querySelectorAll(":scope > :not(.pixels-cote)"),
+        { opacity: [0, 1], y: [24, 0] },
+        { duration: 0.6, ease: douceur, delay: Motion.stagger(0.07) },
+      );
+    }
+  };
 
+  sections.forEach(function (section) {
+    if (section.getBoundingClientRect().top < window.innerHeight * 0.88) {
+      animer(section);
+      return;
+    }
+    section.classList.add("est-en-attente");
     Motion.inView(
       section,
       function () {
-        section.classList.remove("est-en-attente");
-        Motion.animate(
-          section.querySelectorAll("[data-apparition-entete] > *"),
-          { opacity: [0, 1], x: [-48, 0] },
-          { duration: 0.7, ease: douceur, delay: Motion.stagger(0.08) },
-        );
-        Motion.animate(
-          section.querySelectorAll("[data-apparition-element]"),
-          { opacity: [0, 1], y: [28, 0] },
-          {
-            duration: 0.6,
-            ease: douceur,
-            delay: Motion.stagger(0.12, { startDelay: 0.3 }),
-          },
-        );
+        animer(section);
       },
-      { amount: 0.2 },
+      { margin: "0px 0px -12% 0px" },
     );
   });
 })();
