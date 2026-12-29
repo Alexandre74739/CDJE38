@@ -36,6 +36,8 @@ require CDJE38_CORE_DIR . 'includes/comments.php';
 require CDJE38_CORE_DIR . 'includes/acces.php';
 require CDJE38_CORE_DIR . 'includes/clubs.php';
 require CDJE38_CORE_DIR . 'includes/evenements.php';
+require CDJE38_CORE_DIR . 'includes/competitions.php';
+require CDJE38_CORE_DIR . 'includes/resultats-ffe.php';
 require CDJE38_CORE_DIR . 'includes/actualites.php';
 require CDJE38_CORE_DIR . 'includes/dossiers.php';
 require CDJE38_CORE_DIR . 'includes/pied-de-page.php';
@@ -50,5 +52,6 @@ register_activation_hook( __FILE__, function () {
 } );
 
 register_deactivation_hook( __FILE__, function () {
+	wp_clear_scheduled_hook( CDJE38_CORE_TACHE_CLASSEMENTS );
 	flush_rewrite_rules();
 } );
