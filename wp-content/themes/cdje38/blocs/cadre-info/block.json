@@ -1,0 +1,17 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "cdje38/cadre-info",
+  "title": "Cadre informatif",
+  "category": "theme",
+  "icon": "info-outline",
+  "description": "Un encadré sur toute la largeur pour expliquer une règle ou un fonctionnement : un titre, un paragraphe et une colonne d’échiquier où poser, si besoin, une pièce.",
+  "attributes": {
+    "titre": { "type": "string", "default": "" },
+    "texte": { "type": "string", "default": "" },
+    "piece": { "type": "string", "default": "cavalier" }
+  },
+  "supports": { "html": false, "reusable": false, "anchor": true },
+  "editorScript": "cdje38-blocs-editeur",
+  "render": "file:./rendu.php"
+}
