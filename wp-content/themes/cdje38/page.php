@@ -11,9 +11,9 @@ while ( have_posts() ) :
 	the_post();
 	list( $haut_de_page, $suite_de_page ) = cdje38_separer_haut_de_page( get_the_content() );
 	if ( $haut_de_page ) {
-		cdje38_semi_hero( '', '', $haut_de_page );
+		cdje38_semi_hero( '', '', $haut_de_page, wp_get_post_parent_id() );
 	} elseif ( ! cdje38_page_a_un_titre_principal( $suite_de_page ) ) {
-		cdje38_semi_hero( get_the_title(), '' );
+		cdje38_semi_hero( get_the_title(), '', '', wp_get_post_parent_id() );
 	}
 	?>
 	<div class="contenu-page">

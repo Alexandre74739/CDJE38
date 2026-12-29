@@ -40,10 +40,14 @@ function cdje38_pixels_cotes(): void {
 	cdje38_pixels_cote( 'droite' );
 }
 
-function cdje38_semi_hero( string $titre, string $texte, string $contenu = '' ): void {
+function cdje38_semi_hero( string $titre, string $texte, string $contenu = '', int $page_parente = 0 ): void {
+	wp_enqueue_script( 'cdje38-apparition' );
 	?>
-	<section class="semi-hero">
-		<div class="conteneur semi-hero__contenu">
+	<section class="semi-hero" data-apparition>
+		<div class="conteneur semi-hero__contenu" data-apparition-entete>
+			<?php if ( $page_parente ) : ?>
+				<p class="semi-hero__retour"><a href="<?php echo esc_url( get_permalink( $page_parente ) ); ?>"><?php echo esc_html( sprintf( __( 'Retour à la page %s', 'cdje38' ), wp_strip_all_tags( get_the_title( $page_parente ) ) ) ); ?></a></p>
+			<?php endif; ?>
 			<?php if ( $contenu ) : ?>
 				<?php echo $contenu; // phpcs:ignore WordPress.Security.EscapeOutput -- blocs rendus par WordPress. ?>
 			<?php else : ?>
