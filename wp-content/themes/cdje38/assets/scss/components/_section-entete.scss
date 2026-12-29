@@ -1,0 +1,26 @@
+@use "../tools" as *;
+
+.section-entete {
+  margin-bottom: 32px;
+
+  & > h2 {
+    margin-top: 0;
+  }
+
+  & > p {
+    max-width: 640px;
+    margin: 0;
+
+    & + p {
+      margin-top: 12px;
+    }
+  }
+
+  @include until($tablet) {
+    text-align: center;
+
+    & > p {
+      margin-inline: auto;
+    }
+  }
+}
