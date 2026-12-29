@@ -1,0 +1,115 @@
+@use "../tools" as *;
+
+.feuille-notation {
+  display: grid;
+  max-width: 760px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--white);
+
+  &__entete {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px 20px;
+    padding: 20px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  &__champ {
+    display: grid;
+    gap: 2px;
+    margin: 0;
+  }
+
+  &__libelle {
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  &__valeur {
+    min-height: 32px;
+    padding-bottom: 4px;
+    border-bottom: 1px dashed var(--border);
+    color: var(--royal-blue);
+    font-size: 18px;
+    font-weight: 700;
+  }
+
+  &__coups {
+    width: 100%;
+    border-collapse: collapse;
+    font-variant-numeric: tabular-nums;
+
+    & th,
+    & td {
+      padding: 8px 16px;
+      border-bottom: 1px solid var(--border);
+      text-align: left;
+    }
+
+    & thead th {
+      background: var(--royal-blue);
+      color: var(--white);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+    }
+
+    & abbr {
+      text-decoration: none;
+    }
+
+    & tbody th {
+      width: 56px;
+      background: var(--vercorin);
+      color: var(--royal-blue);
+      font-weight: 700;
+      text-align: center;
+    }
+
+    & td {
+      width: 50%;
+      color: var(--charcoal);
+      font-size: 17px;
+      font-weight: 600;
+    }
+
+    & td + td {
+      border-left: 1px solid var(--border);
+    }
+  }
+
+  &__signatures {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 36px 20px 20px;
+  }
+
+  &__signature {
+    padding-top: 8px;
+    border-top: 1px solid var(--charcoal);
+    font-size: 13px;
+    font-weight: 600;
+  }
+
+  @include from($tablet) {
+    grid-template-columns: 240px minmax(0, 1fr);
+
+    &__entete {
+      grid-template-columns: minmax(0, 1fr);
+      align-content: start;
+      padding: 24px;
+      border-right: 1px solid var(--border);
+      border-bottom: 0;
+    }
+
+    &__signatures {
+      grid-column: 1 / -1;
+      padding: 40px 24px 24px;
+      border-top: 1px solid var(--border);
+    }
+  }
+}
