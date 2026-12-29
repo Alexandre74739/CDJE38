@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "cdje38/feuille-notation",
+  "title": "Feuille de notation",
+  "category": "theme",
+  "icon": "editor-table",
+  "description": "Une feuille de notation remplie, pour montrer comment noter une partie : joueurs, ronde, coups, résultat et signatures.",
+  "attributes": {
+    "blancs": { "type": "string", "default": "MARTIN Léa" },
+    "noirs": { "type": "string", "default": "DURAND Hugo" },
+    "ronde": { "type": "string", "default": "3" },
+    "resultat": { "type": "string", "default": "½-½" },
+    "coups": { "type": "string", "default": "" }
+  },
+  "supports": { "html": false, "reusable": false, "anchor": true },
+  "editorScript": "cdje38-blocs-editeur",
+  "render": "file:./rendu.php"
+}
