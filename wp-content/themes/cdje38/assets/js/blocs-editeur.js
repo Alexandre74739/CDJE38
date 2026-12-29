@@ -302,6 +302,328 @@
     },
   });
 
+  var competitions = donnees.competitions || [];
+
+  var sectionAvecApercu = function (nomBloc, modele, attributs) {
+    return el(
+      "div",
+      { className: "conteneur" },
+      el(
+        "div",
+        { className: "section-entete" },
+        el(editeur.InnerBlocks, { template: modele }),
+      ),
+      el(rendu, {
+        block: nomBloc,
+        attributes: attributs,
+        urlQueryArgs: { cdje38_liste_seule: 1 },
+        className: "apercu-editeur",
+      }),
+    );
+  };
+
+  var choixCompetition = function (proprietes, libelle, aide) {
+    return el(
+      composants.PanelBody,
+      { title: "Compétition" },
+      el(composants.SelectControl, {
+        label: libelle,
+        value: proprietes.attributes.competition,
+        options: competitions.map(function (competition) {
+          return { label: competition.nom, value: competition.slug };
+        }),
+        onChange: function (valeur) {
+          proprietes.setAttributes({ competition: valeur });
+        },
+        __nextHasNoMarginBottom: true,
+      }),
+      el("p", null, aide),
+    );
+  };
+
+  var blocSection = function (nom, classe, modele, panneaux, attributs) {
+    blocs.registerBlockType(nom, {
+      edit: function (proprietes) {
+        return el(
+          "section",
+          editeur.useBlockProps({ className: "agenda " + classe }),
+          el(editeur.InspectorControls, null, panneaux(proprietes)),
+          sectionAvecApercu(nom, modele, attributs(proprietes.attributes)),
+        );
+      },
+      save: function () {
+        return el(editeur.InnerBlocks.Content);
+      },
+    });
+  };
+
+  var aucunAttribut = function () {
+    return {};
+  };
+
+  var attributCompetition = function (attributs) {
+    return { competition: attributs.competition };
+  };
+
+  blocSection(
+    "cdje38/competitions",
+    "competitions",
+    [
+      [
+        "core/heading",
+        { level: 2, content: "Votre parcours, de l'Isère au titre national" },
+      ],
+      [
+        "core/paragraph",
+        {
+          content:
+            "Choisissez votre profil : vous voyez par quelle compétition commencer en Isère, ce qu'elle permet d'atteindre ensuite et la date de chaque étape.",
+        },
+      ],
+    ],
+    function () {
+      return el(
+        composants.PanelBody,
+        { title: "Parcours affichés" },
+        el(
+          "p",
+          null,
+          "Les parcours se construisent seuls avec le menu Agenda, Compétitions officielles : le public de chaque compétition donne l'onglet, la compétition suivante dessine le chemin, et les dates viennent des événements rattachés.",
+        ),
+      );
+    },
+    aucunAttribut,
+  );
+
+  blocSection(
+    "cdje38/etapes-competition",
+    "etapes",
+    [
+      ["core/heading", { level: 2, content: "Les étapes de la saison" }],
+      [
+        "core/paragraph",
+        {
+          content:
+            "Une étape par mois environ, chaque fois dans un club différent. Touchez une étape pour l'adresse, l'horaire et l'inscription.",
+        },
+      ],
+    ],
+    function (proprietes) {
+      return choixCompetition(
+        proprietes,
+        "Étapes de la compétition",
+        "Les étapes sont les événements de l'agenda rattachés à cette compétition, numérotés par date dans chaque saison.",
+      );
+    },
+    attributCompetition,
+  );
+
+  blocs.registerBlockType("cdje38/classement-competition", {
+    edit: function (proprietes) {
+      return el(
+        "section",
+        editeur.useBlockProps({ className: "agenda classement-competition" }),
+        el(
+          editeur.InspectorControls,
+          null,
+          choixCompetition(
+            proprietes,
+            "Classement de la compétition",
+            "Le classement se calcule seul à partir des résultats publiés sur le site de la Fédération : il suffit d'indiquer le lien des résultats dans chaque étape de l'agenda.",
+          ),
+        ),
+        sectionAvecApercu(
+          "cdje38/classement-competition",
+          [
+            ["core/heading", { level: 2, content: "Le classement général" }],
+            [
+              "core/paragraph",
+              {
+                content:
+                  "Mis à jour seul après chaque étape, dès que la Fédération publie les résultats. Filtrez par catégorie pour voir où vous en êtes.",
+              },
+            ],
+          ],
+          {
+            competition: proprietes.attributes.competition,
+          },
+        ),
+      );
+    },
+    save: function () {
+      return el(editeur.InnerBlocks.Content);
+    },
+  });
+
+  blocSection(
+    "cdje38/palmares",
+    "palmares",
+    [
+      ["core/heading", { level: 2, content: "Le palmarès" }],
+      [
+        "core/paragraph",
+        {
+          content:
+            "Les vainqueurs de chaque édition, de la plus récente à la plus ancienne.",
+        },
+      ],
+    ],
+    function (proprietes) {
+      return choixCompetition(
+        proprietes,
+        "Palmarès de la compétition",
+        "Le palmarès se complète seul après chaque édition, à partir des résultats publiés par la Fédération. Son type, podium ou catégories, se règle sur la compétition.",
+      );
+    },
+    attributCompetition,
+  );
+
+  blocs.registerBlockType("cdje38/feuille-notation", {
+    edit: function (proprietes) {
+      var attributs = proprietes.attributes;
+      var champ = function (nom, libelle, multiligne, aide) {
+        var controle = multiligne
+          ? composants.TextareaControl
+          : composants.TextControl;
+        return el(controle, {
+          label: libelle,
+          help: aide,
+          value: attributs[nom],
+          rows: multiligne ? 12 : undefined,
+          onChange: function (valeur) {
+            var modification = {};
+            modification[nom] = valeur;
+            proprietes.setAttributes(modification);
+          },
+          __nextHasNoMarginBottom: true,
+        });
+      };
+      return el(
+        "div",
+        editeur.useBlockProps(),
+        el(
+          editeur.InspectorControls,
+          null,
+          el(
+            composants.PanelBody,
+            { title: "Feuille de notation" },
+            champ("blancs", "Joueur avec les blancs"),
+            champ("noirs", "Joueur avec les noirs"),
+            champ("ronde", "Ronde"),
+            champ("resultat", "Résultat", false, "1-0, 0-1 ou ½-½"),
+            champ(
+              "coups",
+              "Coups",
+              true,
+              "Une ligne par coup : le coup des blancs puis celui des noirs, séparés par une espace. Exemple : e4 e5",
+            ),
+          ),
+        ),
+        attributs.coups
+          ? el(rendu, {
+              block: "cdje38/feuille-notation",
+              attributes: attributs,
+            })
+          : el(
+              "p",
+              null,
+              "Saisissez les coups dans le panneau de droite pour afficher la feuille.",
+            ),
+      );
+    },
+    save: function () {
+      return null;
+    },
+  });
+
+  blocs.registerBlockType("cdje38/lettres-pieces", {
+    edit: function () {
+      return el(
+        "div",
+        editeur.useBlockProps(),
+        el(rendu, { block: "cdje38/lettres-pieces" }),
+      );
+    },
+    save: function () {
+      return null;
+    },
+  });
+
+  var piecesCadre = [
+    { label: "Aucune", value: "" },
+    { label: "Pion", value: "pion" },
+    { label: "Cavalier", value: "cavalier" },
+    { label: "Fou", value: "fou" },
+    { label: "Tour", value: "tour" },
+    { label: "Dame", value: "dame" },
+    { label: "Roi", value: "roi" },
+  ];
+
+  blocs.registerBlockType("cdje38/cadre-info", {
+    edit: function (proprietes) {
+      var attributs = proprietes.attributes;
+      var changer = function (nom) {
+        return function (valeur) {
+          var modification = {};
+          modification[nom] = valeur;
+          proprietes.setAttributes(modification);
+        };
+      };
+      return el(
+        "aside",
+        editeur.useBlockProps({ className: "cadre-info" }),
+        el(
+          editeur.InspectorControls,
+          null,
+          el(
+            composants.PanelBody,
+            { title: "Pièce" },
+            el(composants.SelectControl, {
+              label: "Pièce posée sur l'échiquier",
+              value: attributs.piece,
+              options: piecesCadre,
+              onChange: changer("piece"),
+              __nextHasNoMarginBottom: true,
+            }),
+          ),
+        ),
+        el(
+          "div",
+          { className: "cadre-info__corps" },
+          el(editeur.RichText, {
+            tagName: "h2",
+            className: "cadre-info__titre",
+            value: attributs.titre,
+            allowedFormats: [],
+            placeholder: "Titre de l'encadré",
+            onChange: changer("titre"),
+          }),
+          el(editeur.RichText, {
+            tagName: "p",
+            className: "cadre-info__texte",
+            value: attributs.texte,
+            allowedFormats: ["core/bold", "core/italic", "core/link"],
+            placeholder: "Texte de l'encadré",
+            onChange: changer("texte"),
+          }),
+        ),
+        el(
+          "span",
+          { className: "cadre-info__plateau", "aria-hidden": "true" },
+          attributs.piece
+            ? el("span", {
+                className:
+                  "cadre-info__piece piece piece--" + attributs.piece,
+              })
+            : null,
+        ),
+      );
+    },
+    save: function () {
+      return null;
+    },
+  });
+
   var photoDuComite = function (proprietes, role, libelle) {
     var idPhoto = proprietes.attributes[role];
     var media = donneesWp.useSelect(
