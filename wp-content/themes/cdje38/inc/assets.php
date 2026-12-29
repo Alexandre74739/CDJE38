@@ -70,6 +70,22 @@ add_action('wp_enqueue_scripts', function () {
 		array('strategy' => 'defer', 'in_footer' => true)
 	);
 
+	wp_register_script(
+		'cdje38-parcours',
+		CDJE38_THEME_URI . '/assets/js/parcours.js',
+		array('motion'),
+		cdje38_version_fichier('/assets/js/parcours.js'),
+		array('strategy' => 'defer', 'in_footer' => true)
+	);
+
+	wp_register_script(
+		'cdje38-classement',
+		CDJE38_THEME_URI . '/assets/js/classement.js',
+		array(),
+		cdje38_version_fichier('/assets/js/classement.js'),
+		array('strategy' => 'defer', 'in_footer' => true)
+	);
+
 	wp_register_style(
 		'leaflet',
 		CDJE38_THEME_URI . '/assets/js/vendor/leaflet/leaflet.css',
