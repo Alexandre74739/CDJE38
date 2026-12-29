@@ -13,6 +13,7 @@
 @use "pages/contenu";
 @use "sections/bandeau";
 @use "sections/comite";
+@use "sections/presentation";
 @use "sections/actualites";
 @use "components/champs";
 @use "components/semi-hero";
@@ -26,4 +27,16 @@
 @use "pages/actualite";
 @use "sections/carte-clubs";
 @use "sections/liste-clubs";
+@use "components/section-entete";
+@use "components/tableau";
+@use "components/pieces";
+@use "components/cadre-info";
+@use "components/feuille-notation";
+@use "components/lettres-pieces";
+@use "components/depliant";
+@use "sections/competitions";
+@use "sections/etapes";
+@use "sections/classement";
+@use "sections/palmares";
+@use "pages/section-page";
 @use "sections/pied-de-page";
