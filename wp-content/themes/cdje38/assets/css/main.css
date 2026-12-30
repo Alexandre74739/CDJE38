@@ -892,7 +892,7 @@ body:has(.bandeau) #contenu {
   padding-top: 0;
 }
 
-.contenu-accueil > :not(.bandeau, .tournois, .comite, .actualites, .carte-clubs, .agenda, .section-page, .presentation, .recompense) {
+.contenu-accueil > :not(.bandeau, .tournois, .comite, .actualites, .carte-clubs, .agenda, .section-page, .presentation, .recompense, .textes-officiels, .faq) {
   max-width: var(--max-width);
   margin-inline: auto;
   padding-inline: var(--gutter);
@@ -904,7 +904,7 @@ body:has(.bandeau) #contenu {
   gap: 12px;
 }
 
-.contenu-page > :not(.bandeau, .tournois, .comite, .actualites, .carte-clubs, .agenda, .section-page, .presentation, .recompense) {
+.contenu-page > :not(.bandeau, .tournois, .comite, .actualites, .carte-clubs, .agenda, .section-page, .presentation, .recompense, .textes-officiels, .faq) {
   max-width: var(--max-width);
   margin-inline: auto;
   padding-inline: var(--gutter);
@@ -1183,6 +1183,8 @@ body:has(.bandeau) #contenu {
 .presentation > .presentation__badge img {
   width: 56%;
   height: auto;
+  max-height: 56%;
+  object-fit: contain;
 }
 .presentation > .presentation__texte {
   padding: 32px var(--gutter) 0;
@@ -1232,13 +1234,14 @@ body:has(.bandeau) #contenu {
     aspect-ratio: auto;
   }
   .presentation > .presentation__badge {
-    position: absolute;
-    top: 50%;
-    left: 50%;
+    grid-row: 1;
+    grid-column: 1;
+    align-self: center;
+    justify-self: end;
     width: 200px;
     height: 200px;
     margin: 0;
-    translate: -50% -50%;
+    translate: 50% 0;
     box-shadow: 0 0 0 14px var(--white);
   }
   .presentation > .presentation__texte {
@@ -1254,6 +1257,7 @@ body:has(.bandeau) #contenu {
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, var(--max-width)) minmax(0, 1fr);
   isolation: isolate;
+  overflow-x: clip;
   margin: 72px 0 0;
   padding-block: 128px clamp(64px, 8vw, 104px);
   background: var(--royal-blue);
@@ -1267,16 +1271,23 @@ body:has(.bandeau) #contenu {
   opacity: 0.86;
   content: "";
 }
-.recompense::after {
+.recompense > .recompense__trophee {
   position: absolute;
   top: -64px;
   right: var(--gutter);
   width: 132px;
   aspect-ratio: 104/128;
   background: url("../images/trophee.svg") center/contain no-repeat;
-  content: "";
   pointer-events: none;
-  rotate: 14deg;
+  transform: rotate(14deg);
+}
+@media (min-width: 1024px) {
+  .recompense > .recompense__trophee {
+    top: -112px;
+    right: max(var(--gutter), (100% - var(--max-width)) / 2 + 2 * var(--gutter));
+    bottom: 48px;
+    width: auto;
+  }
 }
 .recompense > .recompense__fond {
   position: absolute;
@@ -1317,12 +1328,6 @@ body:has(.bandeau) #contenu {
     margin-top: 112px;
     padding-block: clamp(96px, 9vw, 136px);
   }
-  .recompense::after {
-    top: -112px;
-    right: max(var(--gutter), (100% - var(--max-width)) / 2 + 2 * var(--gutter));
-    bottom: 48px;
-    width: auto;
-  }
 }
 
 .presentation:has(+ .recompense) {
@@ -1336,6 +1341,98 @@ body:has(.bandeau) #contenu {
 
 .presentation + .recompense {
   margin-top: 0;
+}
+
+.textes-officiels {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--max-width)) minmax(0, 1fr);
+  margin: 0;
+  padding-block: clamp(56px, 8vw, 96px);
+  background: var(--vercorin);
+}
+.textes-officiels > * {
+  grid-column: 2;
+  padding-inline: var(--gutter);
+}
+.textes-officiels > h2 {
+  margin: 0 0 12px;
+}
+.textes-officiels > p {
+  max-width: 640px;
+  margin: 0;
+  font-size: clamp(17px, 1.4vw, 19px);
+  text-wrap: pretty;
+}
+.textes-officiels > .textes-officiels__liste {
+  display: grid;
+  gap: 16px;
+  margin-top: 32px;
+}
+.textes-officiels__carte {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin: 0;
+  padding: 24px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--white);
+  transition: box-shadow 0.2s;
+}
+.textes-officiels__carte:hover {
+  box-shadow: var(--shadow-hover);
+}
+.textes-officiels__carte:hover > p:last-child a, .textes-officiels__carte > p:last-child a:focus-visible {
+  text-decoration: underline;
+}
+.textes-officiels__carte > * {
+  margin: 0;
+}
+.textes-officiels__carte > p:first-child {
+  align-self: flex-start;
+  padding: 4px 8px;
+  border-radius: var(--radius-badge);
+  background: var(--vercorin);
+  color: var(--royal-blue);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  line-height: 1.3;
+  text-transform: uppercase;
+}
+.textes-officiels__carte > h3 {
+  font-size: 20px;
+  line-height: 1.3;
+}
+.textes-officiels__carte > p:not(:first-child, :last-child) {
+  line-height: 1.6;
+  text-wrap: pretty;
+}
+.textes-officiels__carte > p:last-child {
+  margin-top: auto;
+  padding-top: 6px;
+}
+.textes-officiels__carte > p:last-child a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  color: var(--royal-blue);
+  font-weight: 700;
+  text-decoration: none;
+}
+.recompense + .textes-officiels {
+  margin-top: 0;
+}
+@media (min-width: 768px) {
+  .textes-officiels > .textes-officiels__liste {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 20px;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .textes-officiels__carte {
+    transition: none;
+  }
 }
 
 .actualites {
@@ -2494,7 +2591,7 @@ label:has(> input[type=checkbox]) {
   }
 }
 
-.js [data-apparition].est-en-attente [data-apparition-entete] > *, .js [data-apparition].est-en-attente [data-apparition-element], .js [data-apparition].est-en-attente .comite__texte > *, .js [data-apparition].est-en-attente .comite__photo, .js [data-apparition].est-en-attente .presentation__photo, .js [data-apparition].est-en-attente .presentation__badge, .js [data-apparition].est-en-attente .presentation__texte > :not(ul), .js [data-apparition].est-en-attente .presentation__texte li, .js [data-apparition].est-en-attente .recompense__texte > *, .js [data-apparition].est-en-attente[data-apparition-enfants] > :not(.pixels-cote) {
+.js [data-apparition].est-en-attente [data-apparition-entete] > *, .js [data-apparition].est-en-attente [data-apparition-element], .js [data-apparition].est-en-attente .comite__texte > *, .js [data-apparition].est-en-attente .comite__photo, .js [data-apparition].est-en-attente .presentation__photo, .js [data-apparition].est-en-attente .presentation__badge, .js [data-apparition].est-en-attente .presentation__texte > :not(ul), .js [data-apparition].est-en-attente .presentation__texte li, .js [data-apparition].est-en-attente .recompense__texte > *, .js [data-apparition].est-en-attente .recompense__trophee, .js [data-apparition].est-en-attente .textes-officiels > :not(.textes-officiels__liste), .js [data-apparition].est-en-attente .textes-officiels__carte, .js [data-apparition].est-en-attente .faq__entete > *, .js [data-apparition].est-en-attente .faq__liste > *, .js [data-apparition].est-en-attente[data-apparition-enfants] > :not(.pixels-cote) {
   opacity: 0;
 }
 
@@ -2939,18 +3036,18 @@ label:has(> input[type=checkbox]) {
   z-index: 1;
 }
 .carte-clubs__carte {
-  height: min(50vh, 280px);
+  height: min(65svh, 460px);
   border-radius: var(--radius-card);
   background: var(--royal-blue);
 }
 @media (min-width: 768px) {
   .carte-clubs__carte {
-    height: 340px;
+    height: min(70svh, 560px);
   }
 }
 @media (min-width: 1024px) {
   .carte-clubs__carte {
-    height: 400px;
+    height: clamp(480px, 100svh - 160px, 720px);
   }
 }
 .carte-clubs__carte.leaflet-container {
@@ -3023,23 +3120,28 @@ label:has(> input[type=checkbox]) {
 .carte-clubs__calque:focus-visible {
   outline-offset: -4px;
 }
-.carte-clubs__relief {
-  mix-blend-mode: multiply;
-}
-.carte-clubs__filtres {
+.carte-clubs__consigne {
   position: absolute;
-  width: 0;
-  height: 0;
+  inset: 0;
+  z-index: 1100;
+  display: grid;
+  place-items: center;
+  padding: 24px;
+  background: color-mix(in srgb, var(--royal-blue) 62%, transparent);
+  color: var(--white);
+  font: 600 18px/1.4 var(--font-body);
+  text-align: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.3s ease;
 }
-.carte-clubs__plan {
-  filter: saturate(0.55) brightness(1.06);
+.carte-clubs__consigne.est-visible {
+  opacity: 1;
 }
-.carte-clubs__ombre {
-  mix-blend-mode: multiply;
-  filter: url("#cdje38-relief-vert");
-}
-.carte-clubs__courbes {
-  filter: grayscale(1);
+@media (prefers-reduced-motion: reduce) {
+  .carte-clubs__consigne {
+    transition: none;
+  }
 }
 .carte-clubs__fiche {
   position: relative;
@@ -3590,6 +3692,128 @@ label:has(> input[type=checkbox]) {
 }
 .depliant__bouton[hidden] {
   display: none;
+}
+
+.faq {
+  position: relative;
+  margin: 0;
+  overflow: hidden;
+  padding-block: clamp(56px, 7vw, 96px);
+  background: var(--white);
+  interpolate-size: allow-keywords;
+}
+.carte-clubs + .faq {
+  padding-top: 0;
+}
+.faq .faq__grille {
+  position: relative;
+}
+.faq__entete > h2 {
+  margin: 0 0 12px;
+}
+.faq__entete > p {
+  max-width: 620px;
+  margin: 0 0 12px;
+  text-wrap: pretty;
+}
+.faq__entete > .wp-block-buttons {
+  margin-top: 24px;
+}
+@media (max-width: 767px) {
+  .faq__entete {
+    text-align: center;
+  }
+  .faq__entete > p {
+    margin-inline: auto;
+  }
+  .faq__entete > .wp-block-buttons {
+    justify-content: center;
+  }
+}
+@media (min-width: 1024px) {
+  .faq__entete {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 48px;
+  }
+  .faq__entete > :not(.wp-block-buttons) {
+    grid-column: 1;
+  }
+  .faq__entete > .wp-block-buttons {
+    grid-column: 2;
+    grid-row: 1/span 9;
+    align-self: end;
+    margin: 0 0 12px;
+  }
+}
+.faq__liste {
+  margin-top: 32px;
+}
+.faq__liste > .wp-block-details {
+  margin: 12px 0 0;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-card);
+  background: var(--white);
+  transition: border-color 0.15s;
+}
+.faq__liste > .wp-block-details:has(> summary:hover) {
+  border-color: var(--royal-blue);
+}
+.faq__liste > .wp-block-details::details-content {
+  block-size: 0;
+  overflow-y: clip;
+  transition: block-size 0.25s, content-visibility 0.25s allow-discrete;
+}
+.faq__liste > .wp-block-details[open]::details-content {
+  block-size: auto;
+}
+.faq__liste > .wp-block-details > summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  min-height: var(--touch-target);
+  padding: 10px 52px 10px 16px;
+  border-radius: var(--radius-card);
+  color: var(--royal-blue);
+  font: 700 16px/1.3 var(--font-body);
+  list-style: none;
+  cursor: pointer;
+}
+.faq__liste > .wp-block-details > summary::-webkit-details-marker {
+  display: none;
+}
+.faq__liste > .wp-block-details > summary::after {
+  content: "";
+  position: absolute;
+  top: 50%;
+  right: 14px;
+  width: 22px;
+  height: 22px;
+  margin-top: -11px;
+  background: currentColor;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 12h14M12 5v14'/%3E%3C/svg%3E") center/100% no-repeat;
+}
+.faq__liste > .wp-block-details > summary:focus-visible {
+  outline: 2px solid var(--sky-blue);
+  outline-offset: 2px;
+}
+.faq__liste > .wp-block-details[open] > summary::after {
+  mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M5 12h14'/%3E%3C/svg%3E");
+}
+.faq__liste > .wp-block-details > :not(summary) {
+  max-width: 760px;
+  margin: 0 0 12px;
+  padding-inline: 16px;
+  text-wrap: pretty;
+}
+.faq__liste > .wp-block-details > :last-child:not(summary) {
+  margin-bottom: 0;
+  padding-bottom: 14px;
+}
+@media (prefers-reduced-motion: reduce) {
+  .faq__liste > .wp-block-details, .faq__liste > .wp-block-details::details-content {
+    transition: none;
+  }
 }
 
 .competitions {

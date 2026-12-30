@@ -62,3 +62,41 @@
   outline: 3px solid var(--gold);
   outline-offset: 2px;
 }
+.editor-styles-wrapper .recompense::before {
+  pointer-events: none;
+}
+.editor-styles-wrapper .recompense::after {
+  content: "";
+  position: absolute;
+  top: -64px;
+  right: var(--gutter);
+  width: 132px;
+  aspect-ratio: 104/128;
+  background: url("../images/trophee.svg") center/contain no-repeat;
+  pointer-events: none;
+  transform: rotate(14deg);
+}
+@media (min-width: 1024px) {
+  .editor-styles-wrapper .recompense::after {
+    top: -112px;
+    right: max(var(--gutter), (100% - var(--max-width)) / 2 + 2 * var(--gutter));
+    bottom: 48px;
+    width: auto;
+  }
+}
+.editor-styles-wrapper .recompense::after {
+  z-index: -1;
+  top: -48px;
+  right: var(--gutter);
+  bottom: auto;
+  width: clamp(110px, 22%, 180px);
+}
+.editor-styles-wrapper .recompense > .recompense__fond img {
+  height: 100% !important;
+}
+.editor-styles-wrapper .recompense > .recompense__texte {
+  pointer-events: none;
+}
+.editor-styles-wrapper .recompense > .recompense__texte > * {
+  pointer-events: auto;
+}
