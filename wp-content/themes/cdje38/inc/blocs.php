@@ -66,7 +66,7 @@ add_filter( 'render_block_core/group', function ( string $contenu, array $bloc )
 	$fond    = '';
 	if ( str_contains( $classes, ' bandeau ' ) ) {
 		$fond = cdje38_capturer_decor( 'cdje38_damier_bandeau' );
-	} elseif ( str_contains( $classes, ' comite ' ) || str_contains( $classes, ' section-page ' ) || str_contains( $classes, ' presentation ' ) ) {
+	} elseif ( str_contains( $classes, ' comite ' ) || str_contains( $classes, ' section-page ' ) || str_contains( $classes, ' presentation ' ) || str_contains( $classes, ' faq ' ) ) {
 		$fond = cdje38_capturer_decor( 'cdje38_pixels_cotes' );
 	} elseif ( str_contains( $classes, ' recompense ' ) ) {
 		$fond = '<span class="recompense__trophee" aria-hidden="true"></span>';
@@ -74,7 +74,7 @@ add_filter( 'render_block_core/group', function ( string $contenu, array $bloc )
 	$animation = '';
 	if ( str_contains( $classes, ' section-page ' ) ) {
 		$animation = ' data-apparition data-apparition-enfants';
-	} elseif ( str_contains( $classes, ' presentation ' ) || str_contains( $classes, ' recompense ' ) || str_contains( $classes, ' textes-officiels ' ) || ( str_contains( $classes, ' comite ' ) && ! is_front_page() ) ) {
+	} elseif ( str_contains( $classes, ' presentation ' ) || str_contains( $classes, ' recompense ' ) || str_contains( $classes, ' textes-officiels ' ) || str_contains( $classes, ' faq ' ) || ( str_contains( $classes, ' comite ' ) && ! is_front_page() ) ) {
 		$animation = ' data-apparition';
 	}
 	if ( '' === $fond && '' === $animation ) {
@@ -83,8 +83,68 @@ add_filter( 'render_block_core/group', function ( string $contenu, array $bloc )
 	if ( $animation ) {
 		wp_enqueue_script( 'cdje38-apparition' );
 	}
-	return (string) preg_replace( '/^(\s*<[a-z]+[^>]*)>/', '$1' . $animation . '>' . str_replace( '$', '\$', $fond ), $contenu, 1 );
+	$rendu = (string) preg_replace( '/^(\s*<[a-z]+[^>]*)>/', '$1' . $animation . '>' . str_replace( '$', '\$', $fond ), $contenu, 1 );
+	if ( str_contains( $classes, ' faq ' ) ) {
+		$rendu = cdje38_accordeon_exclusif( $rendu ) . cdje38_donnees_structurees_faq( $bloc );
+	}
+	return $rendu;
 }, 10, 2 );
+
+function cdje38_accordeon_exclusif( string $html ): string {
+	static $numero = 0;
+	++$numero;
+	$balises = new WP_HTML_Tag_Processor( $html );
+	while ( $balises->next_tag( 'details' ) ) {
+		if ( null === $balises->get_attribute( 'name' ) ) {
+			$balises->set_attribute( 'name', 'faq-' . $numero );
+		}
+	}
+	return $balises->get_updated_html();
+}
+
+function cdje38_donnees_structurees_faq( array $bloc ): string {
+	static $deja_affichees = false;
+	$questions = cdje38_questions_faq( $bloc['innerBlocks'] ?? array() );
+	if ( $deja_affichees || ! $questions ) {
+		return '';
+	}
+	$deja_affichees = true;
+	$donnees        = array(
+		'@context'   => 'https://schema.org',
+		'@type'      => 'FAQPage',
+		'mainEntity' => $questions,
+	);
+	return '<script type="application/ld+json">' . wp_json_encode( $donnees, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES | JSON_HEX_TAG | JSON_HEX_AMP ) . '</script>';
+}
+
+function cdje38_questions_faq( array $blocs ): array {
+	$questions = array();
+	foreach ( $blocs as $bloc ) {
+		if ( 'core/details' !== $bloc['blockName'] ) {
+			$questions = array_merge( $questions, cdje38_questions_faq( $bloc['innerBlocks'] ?? array() ) );
+			continue;
+		}
+		preg_match( '#<summary[^>]*>(.*?)</summary>#s', $bloc['innerHTML'], $resume );
+		$question = cdje38_texte_brut( $resume[1] ?? '' );
+		$reponse  = cdje38_texte_brut( implode( ' ', array_map( 'render_block', $bloc['innerBlocks'] ) ) );
+		if ( '' === $question || '' === $reponse ) {
+			continue;
+		}
+		$questions[] = array(
+			'@type'          => 'Question',
+			'name'           => $question,
+			'acceptedAnswer' => array(
+				'@type' => 'Answer',
+				'text'  => $reponse,
+			),
+		);
+	}
+	return $questions;
+}
+
+function cdje38_texte_brut( string $html ): string {
+	return trim( (string) preg_replace( '/\s+/u', ' ', html_entity_decode( wp_strip_all_tags( $html ), ENT_QUOTES | ENT_HTML5, 'UTF-8' ) ) );
+}
 
 function cdje38_capturer_decor( callable $decor ): string {
 	ob_start();

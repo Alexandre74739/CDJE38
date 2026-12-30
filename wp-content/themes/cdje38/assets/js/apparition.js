@@ -80,6 +80,20 @@
       },
     );
     Motion.animate(
+      section.querySelectorAll(".faq__entete > *"),
+      { opacity: [0, 1], x: [-48, 0] },
+      { duration: 0.7, ease: douceur, delay: Motion.stagger(0.08) },
+    );
+    Motion.animate(
+      section.querySelectorAll(".faq__liste > *"),
+      { opacity: [0, 1], y: [24, 0] },
+      {
+        duration: 0.6,
+        ease: douceur,
+        delay: Motion.stagger(0.07, { startDelay: 0.25 }),
+      },
+    );
+    Motion.animate(
       section.querySelectorAll(".recompense__fond img"),
       { scale: [1.08, 1] },
       { duration: 1.4, ease: douceur },

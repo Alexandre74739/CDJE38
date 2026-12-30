@@ -11,6 +11,8 @@
   & .recompense__trophee,
   & .textes-officiels > :not(.textes-officiels__liste),
   & .textes-officiels__carte,
+  & .faq__entete > *,
+  & .faq__liste > *,
   &[data-apparition-enfants] > :not(.pixels-cote) {
     opacity: 0;
   }
