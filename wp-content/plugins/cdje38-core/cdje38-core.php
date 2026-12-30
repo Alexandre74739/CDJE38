@@ -26,7 +26,6 @@ define( 'CDJE38_CORE_DIR', plugin_dir_path( __FILE__ ) );
  *   includes/post-types.php    cdje_club, cdje_evenement, cdje_document
  *   includes/taxonomies.php    cdje_cadence, cdje_homologation, cdje_licence, cdje_type, cdje_doc_cat
  *   includes/meta.php          register_post_meta + metaboxes
- *   includes/notifications.php e-mail à cdjeisere@gmail.com à chaque publication d'un président
  */
 require CDJE38_CORE_DIR . 'includes/roles.php';
 require CDJE38_CORE_DIR . 'includes/media.php';
@@ -43,6 +42,9 @@ require CDJE38_CORE_DIR . 'includes/pied-de-page.php';
 require CDJE38_CORE_DIR . 'includes/partenaires.php';
 require CDJE38_CORE_DIR . 'includes/plan-du-site.php';
 require CDJE38_CORE_DIR . 'includes/page-introuvable.php';
+require CDJE38_CORE_DIR . 'includes/courriel.php';
+require CDJE38_CORE_DIR . 'includes/notifications.php';
+require CDJE38_CORE_DIR . 'includes/securite.php';
 
 /**
  * Activation : crée le rôle « Président de club » et met à jour les règles de réécriture.

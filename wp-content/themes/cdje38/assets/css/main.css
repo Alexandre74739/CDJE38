@@ -5264,6 +5264,35 @@ label:has(> input[type=checkbox]) {
   }
 }
 
+.texte-legal {
+  padding-block: clamp(32px, 5vw, 64px) clamp(48px, 7vw, 96px);
+}
+.texte-legal > * {
+  max-width: 760px;
+}
+.texte-legal > h2 {
+  margin-top: 48px;
+}
+.texte-legal > h2:first-child {
+  margin-top: 0;
+}
+.texte-legal > p, .texte-legal > ul {
+  margin-block: 0 16px;
+  font-size: 17px;
+  line-height: 1.7;
+}
+.texte-legal > ul {
+  padding-left: 20px;
+}
+.texte-legal li + li {
+  margin-top: 4px;
+}
+.texte-legal a {
+  color: var(--royal-blue);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
 .introuvable {
   position: relative;
   display: flex;

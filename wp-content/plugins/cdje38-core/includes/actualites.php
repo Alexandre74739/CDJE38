@@ -244,3 +244,22 @@ function cdje38_core_clauses_actualites( array $clauses, WP_Query $requete ): ar
 	return $clauses;
 }
 add_filter( 'posts_clauses', 'cdje38_core_clauses_actualites', 10, 2 );
+
+add_action(
+	'template_redirect',
+	function () {
+		if ( ! is_search() || is_admin() ) {
+			return;
+		}
+		wp_safe_redirect(
+			cdje38_core_lien_actualites(
+				array(
+					'saison'    => 'toutes',
+					'recherche' => mb_substr( trim( get_search_query( false ) ), 0, 80 ),
+				)
+			),
+			302
+		);
+		exit;
+	}
+);

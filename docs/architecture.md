@@ -149,7 +149,20 @@ Lien compte / club : méta utilisateur `_cdje_club_id`. Les contenus portent `_c
 
 ## Notifications
 
-À chaque passage en `publish` d'un contenu par un `cdje_president` (`transition_post_status`), `wp_mail()` vers `cdjeisere@gmail.com` avec le titre, le club et le lien de modification. Prévoir un SMTP authentifié chez Ionos pour la délivrabilité.
+`cdje38-core/includes/notifications.php`. À la première publication (`transition_post_status`, passage en `publish` depuis un autre statut) d'un article, d'un événement ou d'une fiche de club par un compte `cdje_president`, `wp_mail()` vers l'e-mail du comité réglé dans le menu Pied de page (`cdje38_core_coordonnees()`, `cdjeisere@gmail.com` par défaut, sinon l'e-mail d'administration). Objet « Nouvelle publication sur le site : <titre> (<club>) » ; texte brut avec le club (lu sur le compte, `_cdje_club_id`), le titre, le type, l'auteur, le lien public et le lien de modification. Les mises à jour d'un contenu déjà publié n'envoient rien.
+
+## Envoi des e-mails (SMTP)
+
+`cdje38-core/includes/courriel.php`, sans extension. Tous les e-mails de WordPress (notifications, mot de passe oublié) passent par le SMTP authentifié quand ces constantes sont définies dans `wp-config.php`, jamais dans le dépôt :
+
+```php
+define( 'CDJE38_SMTP_HOTE', 'smtp.ionos.fr' );
+define( 'CDJE38_SMTP_PORT', 587 );
+define( 'CDJE38_SMTP_UTILISATEUR', 'contact@domaine-du-site.fr' );
+define( 'CDJE38_SMTP_MOT_DE_PASSE', '...' );
+```
+
+Port 587 en STARTTLS (465 passe en SSL). L'expéditeur est l'adresse de la boîte SMTP, au nom du site (`blogname`). Sans ces constantes (en local), WordPress envoie comme d'habitude.
 
 ## Contact
 
@@ -187,7 +200,9 @@ Leaflet 1.9.4 auto-hébergé dans le thème (`assets/js/vendor/leaflet/`, voir V
 
 ## Sécurité et exploitation
 
-- Limitation des tentatives de connexion, HTTPS, mises à jour automatiques.
+- `cdje38-core/includes/securite.php` : 5 échecs de connexion depuis une même adresse IP bloquent la connexion 15 minutes (transient, message qui renvoie vers « Mot de passe oublié », compteur remis à zéro à la connexion réussie) ; XML-RPC coupé (403, en-tête `X-Pingback` et lien RSD retirés) ; éditeur de fichiers de l'administration désactivé (`DISALLOW_FILE_EDIT`) ; identifiants de connexion masqués aux visiteurs (routes `/wp/v2/users` de l'API retirées hors connexion, archives d'auteur et `?author=` en 404).
+- Recherche native (`/?s=`) redirigée (302) vers la recherche de la page Actualités sur toutes les saisons (`cdje38-core/includes/actualites.php`).
+- HTTPS et mises à jour automatiques réglés chez l'hébergeur.
 - Sauvegarde hebdomadaire vers le Google Drive du comité.
 - Désactiver les commentaires partout (extension).
 - Les feuilles de style et scripts du thème portent leur date de modification comme numéro de version (`cdje38_version_fichier()` dans `inc/assets.php`) : après une mise à jour, les navigateurs chargent la nouvelle version sans vider leur cache.
