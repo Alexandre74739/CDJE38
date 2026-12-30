@@ -1,0 +1,19 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "cdje38/hero-comite",
+  "title": "Hero du comité",
+  "category": "theme",
+  "icon": "screenoptions",
+  "description": "Le haut de la page du comité : titre, texte, boutons et chiffres clés à gauche, damier de photos jusqu'au bord de l'écran à droite.",
+  "attributes": {
+    "photos": {
+      "type": "array",
+      "items": { "type": "number" },
+      "default": []
+    }
+  },
+  "supports": { "html": false, "reusable": false, "multiple": false },
+  "editorScript": "cdje38-blocs-editeur",
+  "render": "file:./rendu.php"
+}

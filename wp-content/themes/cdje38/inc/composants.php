@@ -62,6 +62,36 @@ function cdje38_semi_hero( string $titre, string $texte, string $contenu = '', i
 	<?php
 }
 
+function cdje38_damier_photos( array $identifiants_photos ): void {
+	$colonnes      = 5;
+	$rangees       = 4;
+	$teintes       = array( 'royal', 'filigrane', 'ciel', 'vercorin' );
+	$numero_photo  = 0;
+	$numero_teinte = 0;
+	$nombre_photos = count( $identifiants_photos );
+	?>
+	<div class="damier-photos" aria-hidden="true">
+		<?php
+		for ( $rangee = 0; $rangee < $rangees; $rangee++ ) {
+			for ( $colonne = 0; $colonne < $colonnes; $colonne++ ) {
+				$diagonale = $rangee + $colonnes - 1 - $colonne;
+				if ( 0 === ( $rangee + $colonne ) % 2 && $nombre_photos ) {
+					$identifiant = $identifiants_photos[ $numero_photo % $nombre_photos ];
+					++$numero_photo;
+					printf( '<span class="damier-photos__case damier-photos__case--photo" data-diagonale="%d">', (int) $diagonale );
+					echo wp_get_attachment_image( $identifiant, 'medium_large', false, array( 'alt' => '', 'loading' => 'eager', 'sizes' => '(min-width: 1024px) 12vw, 20vw' ) );
+					echo '</span>';
+				} else {
+					printf( '<span class="damier-photos__case damier-photos__case--%s" data-diagonale="%d"></span>', esc_attr( $teintes[ $numero_teinte % count( $teintes ) ] ), (int) $diagonale );
+					++$numero_teinte;
+				}
+			}
+		}
+		?>
+	</div>
+	<?php
+}
+
 function cdje38_champ_recherche( array $reglages ): void {
 	$reglages = wp_parse_args(
 		$reglages,

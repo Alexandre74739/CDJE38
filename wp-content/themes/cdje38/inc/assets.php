@@ -79,6 +79,14 @@ add_action('wp_enqueue_scripts', function () {
 	);
 
 	wp_register_script(
+		'cdje38-hero-comite',
+		CDJE38_THEME_URI . '/assets/js/hero-comite.js',
+		array('motion'),
+		cdje38_version_fichier('/assets/js/hero-comite.js'),
+		array('strategy' => 'defer', 'in_footer' => true)
+	);
+
+	wp_register_script(
 		'cdje38-parcours',
 		CDJE38_THEME_URI . '/assets/js/parcours.js',
 		array('motion'),

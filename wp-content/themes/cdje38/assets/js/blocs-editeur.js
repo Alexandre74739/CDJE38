@@ -683,6 +683,145 @@
       return null;
     },
   });
+
+  var modeleHeroComite = [
+    [
+      "core/heading",
+      { level: 1, content: "Le comité des échecs à Grenoble et en Isère" },
+    ],
+    [
+      "core/paragraph",
+      {
+        content:
+          "Depuis 1984, le comité départemental du jeu d’échecs rassemble les clubs de Grenoble et de toute l’Isère. Ses bénévoles organisent les championnats, soutiennent les clubs d’échecs de Grenoble à Vienne et font entrer le jeu dans les écoles.",
+      },
+    ],
+    [
+      "core/buttons",
+      {},
+      [
+        ["core/button", { text: "Contacter le comité", url: "/comite/contact/" }],
+        [
+          "core/button",
+          {
+            text: "Les documents officiels",
+            url: "/comite/documents/",
+            className: "is-style-outline",
+          },
+        ],
+      ],
+    ],
+    [
+      "core/list",
+      { className: "hero-comite__chiffres" },
+      [
+        ["core/list-item", { content: "<strong>1984</strong> année de création" }],
+        ["core/list-item", { content: "<strong>16</strong> clubs affiliés" }],
+        ["core/list-item", { content: "<strong>751</strong> licenciés" }],
+        ["core/list-item", { content: "<strong>373</strong> élèves au championnat scolaire" }],
+      ],
+    ],
+  ];
+
+  var teintesDamier = ["royal", "filigrane", "ciel", "vercorin"];
+
+  blocs.registerBlockType("cdje38/hero-comite", {
+    edit: function (proprietes) {
+      var identifiants = proprietes.attributes.photos || [];
+      var medias = donneesWp.useSelect(
+        function (selection) {
+          return identifiants.map(function (identifiant) {
+            return selection("core").getMedia(identifiant);
+          });
+        },
+        [identifiants.join(",")],
+      );
+      var adresses = medias
+        .filter(Boolean)
+        .map(function (media) {
+          var tailles = (media.media_details && media.media_details.sizes) || {};
+          return (tailles.medium_large || tailles.large || tailles.full || {}).source_url || media.source_url;
+        });
+      var cases = [];
+      var numeroPhoto = 0;
+      var numeroTeinte = 0;
+      for (var rangee = 0; rangee < 4; rangee++) {
+        for (var colonne = 0; colonne < 5; colonne++) {
+          if ((rangee + colonne) % 2 === 0 && adresses.length) {
+            cases.push(
+              el(
+                "span",
+                { key: rangee + "-" + colonne, className: "damier-photos__case damier-photos__case--photo" },
+                el("img", { src: adresses[numeroPhoto % adresses.length], alt: "" }),
+              ),
+            );
+            numeroPhoto++;
+          } else {
+            cases.push(
+              el("span", {
+                key: rangee + "-" + colonne,
+                className: "damier-photos__case damier-photos__case--" + teintesDamier[numeroTeinte % teintesDamier.length],
+              }),
+            );
+            numeroTeinte++;
+          }
+        }
+      }
+
+      return el(
+        "section",
+        editeur.useBlockProps({ className: "hero-comite" }),
+        el(
+          editeur.InspectorControls,
+          null,
+          el(
+            composants.PanelBody,
+            { title: "Photos du damier" },
+            el(
+              "p",
+              null,
+              "Choisissez jusqu'à dix photos : elles occupent une case sur deux du damier, dans l'ordre choisi.",
+            ),
+            el(
+              editeur.MediaUploadCheck,
+              null,
+              el(editeur.MediaUpload, {
+                allowedTypes: ["image"],
+                multiple: true,
+                gallery: true,
+                value: identifiants,
+                onSelect: function (selection) {
+                  proprietes.setAttributes({
+                    photos: selection.slice(0, 10).map(function (media) {
+                      return media.id;
+                    }),
+                  });
+                },
+                render: function (ouvrir) {
+                  return el(
+                    composants.Button,
+                    { variant: "secondary", onClick: ouvrir.open },
+                    identifiants.length ? "Changer les photos" : "Choisir les photos",
+                  );
+                },
+              }),
+            ),
+          ),
+        ),
+        el(
+          "div",
+          editeur.useInnerBlocksProps(
+            { className: "hero-comite__texte" },
+            { template: modeleHeroComite },
+          ),
+        ),
+        el("div", { className: "damier-photos", "aria-hidden": "true" }, cases),
+      );
+    },
+    save: function () {
+      return el(editeur.InnerBlocks.Content);
+    },
+  });
 })(
   window.wp.blocks,
   window.wp.blockEditor,

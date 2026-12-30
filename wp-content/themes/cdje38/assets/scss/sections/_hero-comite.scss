@@ -1,0 +1,177 @@
+@use "../tools" as *;
+
+.hero-comite {
+  display: grid;
+  gap: 40px;
+  margin: 0;
+  padding-top: clamp(32px, 6vw, 56px);
+  overflow: hidden;
+  background: var(--white);
+
+  &__texte {
+    padding-inline: var(--gutter);
+
+    & h1 {
+      max-width: 640px;
+      margin-bottom: 20px;
+    }
+
+    & > p {
+      max-width: 560px;
+      margin: 0;
+      font-size: clamp(17px, 1.4vw, 19px);
+      text-wrap: pretty;
+    }
+
+    & .wp-block-buttons {
+      gap: 12px;
+      margin-top: 28px;
+    }
+  }
+
+  & &__chiffres {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px 24px;
+    max-width: 640px;
+    margin: 40px 0 0;
+    padding: 28px 0 0;
+    border-top: 1px solid var(--border);
+    list-style: none;
+
+    &::before {
+      content: "";
+      position: absolute;
+      top: -1px;
+      left: 0;
+      width: 56px;
+      height: 2px;
+      background: var(--gold);
+    }
+
+    & li {
+      margin: 0;
+      padding: 0;
+      font-size: 14px;
+      line-height: 1.4;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    & strong {
+      display: block;
+      margin-bottom: 6px;
+      color: var(--royal-blue);
+      font-family: var(--font-heading);
+      font-size: clamp(26px, 2.6vw, 34px);
+      font-weight: 400;
+      line-height: 1;
+    }
+
+    @include from($tablet) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+
+    @include from($desktop) {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    @include from($wide) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+
+  @include from($desktop) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    align-items: center;
+    gap: clamp(32px, 4vw, 64px);
+    min-height: calc(100svh - var(--header-space));
+    padding: 0;
+
+    &__texte {
+      padding: 48px 0 48px
+        max(var(--gutter), calc((100vw - var(--max-width)) / 2 + var(--gutter)));
+    }
+  }
+}
+
+.damier-photos {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+
+  &__case {
+    aspect-ratio: 1;
+    overflow: hidden;
+    transition: background-color 0.9s ease;
+
+    &:hover {
+      transition-duration: 0s;
+    }
+
+    &--royal {
+      background: var(--royal-blue);
+    }
+
+    &--filigrane {
+      background: var(--watermark);
+    }
+
+    &--ciel {
+      background: var(--sky-blue);
+    }
+
+    &--vercorin {
+      background: var(--vercorin);
+    }
+
+    &--royal:hover,
+    &--filigrane:hover {
+      background: var(--sky-blue);
+    }
+
+    &--ciel:hover,
+    &--vercorin:hover {
+      background: var(--royal-blue);
+    }
+
+    & img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s ease;
+    }
+
+    &--photo:hover img {
+      transform: scale(1.08);
+    }
+
+    @include until($desktop) {
+      &:nth-child(n + 11) {
+        display: none;
+      }
+    }
+  }
+
+  @include from($desktop) {
+    justify-self: end;
+    width: min(100%, calc((100svh - var(--header-space) - 48px) * 1.25));
+  }
+
+  @include reduced-motion {
+    & * {
+      transition: none;
+    }
+  }
+}
+
+.js [data-hero-comite]:not(.est-pret) {
+  & .hero-comite__texte > *,
+  & .hero-comite__chiffres li,
+  & .damier-photos__case {
+    opacity: 0;
+  }
+}
