@@ -151,9 +151,22 @@ Lien compte / club : méta utilisateur `_cdje_club_id`. Les contenus portent `_c
 
 À chaque passage en `publish` d'un contenu par un `cdje_president` (`transition_post_status`), `wp_mail()` vers `cdjeisere@gmail.com` avec le titre, le club et le lien de modification. Prévoir un SMTP authentifié chez Ionos pour la délivrabilité.
 
-## Formulaire de contact
+## Contact
 
-Champs : nom, e-mail, objet, message. Nonce, champ piège anti-robot, limitation par IP via transient. Envoi par `wp_mail()`, aucune donnée stockée en base.
+Pas de formulaire de contact (décision du 30 décembre 2026) : les liens « Écrire au comité » sont des liens `mailto:` vers l'adresse du comité, qui ouvrent la messagerie du visiteur. Le site n'envoie ni ne stocke aucun message.
+
+## Plan du site
+
+Plan du site natif de WordPress (`/wp-sitemap.xml`, annoncé dans `robots.txt` quand le site est ouvert aux moteurs de recherche), réglé dans `cdje38-core/includes/plan-du-site.php` :
+
+- gardés : articles, pages, clubs et événements, avec leur date de modification ;
+- retirés : les auteurs (identifiants de connexion, archives en 404) et toutes les taxonomies (les catégories font double emploi avec les pages de rubrique de « Actualités », les archives de cadence, homologation, licence et type redirigent ailleurs) ;
+- ajouté : le fournisseur `rubriques` (`/wp-sitemap-rubriques-1.xml`), une adresse `/actualites/<type>/` par type d'événement qui a du contenu (Championnat, Stage, Tournoi) ;
+- exclues : les pages réservées (`acces.php`) et la page « Page introuvable ».
+
+## Page d'erreur 404
+
+`cdje38-core/includes/page-introuvable.php` : la page de slug `page-introuvable` (`cdje38_core_page_introuvable()`, statut privé) porte les textes de la 404 ; marquée « Page d'erreur 404 » dans la liste des pages (`display_post_states`), servie en 404 à qui ne peut pas la modifier, même si elle est publiée, et exclue du plan du site. Le thème l'affiche dans `404.php`.
 
 ## Gabarits du thème (rubriques)
 

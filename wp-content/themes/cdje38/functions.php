@@ -25,3 +25,4 @@ require CDJE38_THEME_DIR . '/inc/competitions.php';
 require CDJE38_THEME_DIR . '/inc/bibliotheque.php';
 require CDJE38_THEME_DIR . '/inc/blocs.php';
 require CDJE38_THEME_DIR . '/inc/pied-de-page.php';
+require CDJE38_THEME_DIR . '/inc/page-introuvable.php';

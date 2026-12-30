@@ -5264,6 +5264,46 @@ label:has(> input[type=checkbox]) {
   }
 }
 
+.introuvable {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  min-height: 100svh;
+  margin-top: calc(-1 * var(--header-space));
+  padding: calc(var(--header-space) + 16px) 0 24px;
+  overflow: hidden;
+}
+.introuvable__texte {
+  position: relative;
+  text-align: center;
+}
+.introuvable__texte > * {
+  max-width: 760px;
+  margin-block: 0 12px;
+  margin-inline: auto;
+}
+.introuvable__texte > .wp-block-buttons {
+  justify-content: center;
+  margin-top: 20px;
+}
+.introuvable .introuvable__erreur {
+  margin-bottom: 8px;
+  color: var(--royal-blue);
+  font-family: var(--font-heading);
+  font-size: clamp(48px, 9vw, 88px);
+  line-height: 1;
+}
+
+.admin-bar .introuvable {
+  min-height: calc(100svh - 46px);
+}
+@media (min-width: 783px) {
+  .admin-bar .introuvable {
+    min-height: calc(100svh - 32px);
+  }
+}
+
 .pied {
   position: relative;
   overflow: hidden;
