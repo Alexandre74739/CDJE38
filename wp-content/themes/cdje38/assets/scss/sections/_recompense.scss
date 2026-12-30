@@ -5,6 +5,7 @@
   display: grid;
   grid-template-columns: minmax(0, 1fr) minmax(0, var(--max-width)) minmax(0, 1fr);
   isolation: isolate;
+  overflow-x: clip;
   margin: 72px 0 0;
   padding-block: 128px clamp(64px, 8vw, 104px);
   background: var(--royal-blue);
@@ -19,16 +20,8 @@
     content: "";
   }
 
-  &::after {
-    position: absolute;
-    top: -64px;
-    right: var(--gutter);
-    width: 132px;
-    aspect-ratio: 104 / 128;
-    background: url("../images/trophee.svg") center / contain no-repeat;
-    content: "";
-    pointer-events: none;
-    rotate: 14deg;
+  & > .recompense__trophee {
+    @include trophy;
   }
 
   & > .recompense__fond {
@@ -75,16 +68,6 @@
   @include from($desktop) {
     margin-top: 112px;
     padding-block: clamp(96px, 9vw, 136px);
-
-    &::after {
-      top: -112px;
-      right: max(
-        var(--gutter),
-        calc((100% - var(--max-width)) / 2 + 2 * var(--gutter))
-      );
-      bottom: 48px;
-      width: auto;
-    }
   }
 }
 

@@ -68,14 +68,17 @@ add_filter( 'render_block_core/group', function ( string $contenu, array $bloc )
 		$fond = cdje38_capturer_decor( 'cdje38_damier_bandeau' );
 	} elseif ( str_contains( $classes, ' comite ' ) || str_contains( $classes, ' section-page ' ) || str_contains( $classes, ' presentation ' ) ) {
 		$fond = cdje38_capturer_decor( 'cdje38_pixels_cotes' );
-	} else {
-		return $contenu;
+	} elseif ( str_contains( $classes, ' recompense ' ) ) {
+		$fond = '<span class="recompense__trophee" aria-hidden="true"></span>';
 	}
 	$animation = '';
 	if ( str_contains( $classes, ' section-page ' ) ) {
 		$animation = ' data-apparition data-apparition-enfants';
 	} elseif ( str_contains( $classes, ' presentation ' ) || str_contains( $classes, ' recompense ' ) || ( str_contains( $classes, ' comite ' ) && ! is_front_page() ) ) {
 		$animation = ' data-apparition';
+	}
+	if ( '' === $fond && '' === $animation ) {
+		return $contenu;
 	}
 	if ( $animation ) {
 		wp_enqueue_script( 'cdje38-apparition' );

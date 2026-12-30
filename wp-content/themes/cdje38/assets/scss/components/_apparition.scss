@@ -8,6 +8,7 @@
   & .presentation__texte > :not(ul),
   & .presentation__texte li,
   & .recompense__texte > *,
+  & .recompense__trophee,
   &[data-apparition-enfants] > :not(.pixels-cote) {
     opacity: 0;
   }

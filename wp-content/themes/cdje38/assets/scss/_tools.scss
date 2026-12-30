@@ -19,3 +19,24 @@ $wide: 1200px;
     @content;
   }
 }
+
+@mixin trophy {
+  position: absolute;
+  top: -64px;
+  right: var(--gutter);
+  width: 132px;
+  aspect-ratio: 104 / 128;
+  background: url("../images/trophee.svg") center / contain no-repeat;
+  pointer-events: none;
+  transform: rotate(14deg);
+
+  @include from($desktop) {
+    top: -112px;
+    right: max(
+      var(--gutter),
+      calc((100% - var(--max-width)) / 2 + 2 * var(--gutter))
+    );
+    bottom: 48px;
+    width: auto;
+  }
+}

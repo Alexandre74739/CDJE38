@@ -75,4 +75,33 @@
       outline-offset: 2px;
     }
   }
+
+  & .recompense::before {
+    pointer-events: none;
+  }
+
+  & .recompense::after {
+    content: "";
+    @include trophy;
+
+    & {
+      z-index: -1;
+      top: -48px;
+      right: var(--gutter);
+      bottom: auto;
+      width: clamp(110px, 22%, 180px);
+    }
+  }
+
+  & .recompense > .recompense__fond img {
+    height: 100% !important;
+  }
+
+  & .recompense > .recompense__texte {
+    pointer-events: none;
+
+    & > * {
+      pointer-events: auto;
+    }
+  }
 }

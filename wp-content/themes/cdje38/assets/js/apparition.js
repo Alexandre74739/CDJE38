@@ -65,6 +65,16 @@
       { duration: 1.4, ease: douceur },
     );
     Motion.animate(
+      section.querySelectorAll(".recompense__trophee"),
+      {
+        opacity: [0, 1],
+        y: [-96, 0],
+        rotate: [-18, 14],
+        scale: [0.6, 1],
+      },
+      { duration: 1.1, ease: [0.34, 1.56, 0.64, 1], delay: 0.35 },
+    );
+    Motion.animate(
       section.querySelectorAll(".presentation__badge"),
       { opacity: [0, 1], scale: [0.6, 1], rotate: [-90, 0] },
       { duration: 0.8, ease: douceur, delay: 0.5 },
