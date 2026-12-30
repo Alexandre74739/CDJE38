@@ -11,6 +11,13 @@
     return;
   }
 
+  var ecranTactile = window.matchMedia(
+    "(hover: none) and (pointer: coarse)",
+  ).matches;
+  var consigneMolette = /Mac|iPhone|iPad/.test(navigator.platform || "")
+    ? "Maintenez la touche ⌘ et tournez la molette pour zoomer"
+    : "Maintenez la touche Ctrl et tournez la molette pour zoomer";
+
   var geoplateforme =
     "https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}";
 
@@ -56,7 +63,9 @@
 
     var carte = L.map(element, {
       zoomControl: false,
-      scrollWheelZoom: !seule,
+      scrollWheelZoom: true,
+      dragging: !ecranTactile,
+      touchZoom: true,
       wheelPxPerZoomLevel: 90,
       maxZoom: 19,
       zoomAnimation: !sansAnimation,
@@ -89,52 +98,66 @@
       '<a href="https://leafletjs.com">Leaflet</a>',
     );
 
-    var attributionIgn =
-      'Photos, plan et relief <a href="https://geoservices.ign.fr/">IGN</a>';
+    var consigne = document.createElement("div");
+    consigne.className = "carte-clubs__consigne";
+    consigne.setAttribute("aria-hidden", "true");
+    element.appendChild(consigne);
+    var minuterieConsigne = 0;
 
-    function creerCouche(calque, reglages) {
-      return L.tileLayer(geoplateforme + calque, reglages);
+    function montrerConsigne(texte) {
+      consigne.textContent = texte;
+      consigne.classList.add("est-visible");
+      window.clearTimeout(minuterieConsigne);
+      minuterieConsigne = window.setTimeout(function () {
+        consigne.classList.remove("est-visible");
+      }, 1400);
+    }
+
+    element.parentNode.addEventListener(
+      "wheel",
+      function (evenement) {
+        if (!element.contains(evenement.target)) {
+          return;
+        }
+        if (evenement.ctrlKey || evenement.metaKey) {
+          consigne.classList.remove("est-visible");
+          return;
+        }
+        evenement.stopPropagation();
+        montrerConsigne(consigneMolette);
+      },
+      { capture: true, passive: true },
+    );
+
+    if (ecranTactile) {
+      element.addEventListener(
+        "touchmove",
+        function (evenement) {
+          if (evenement.touches.length === 1) {
+            montrerConsigne("Utilisez deux doigts pour déplacer la carte");
+          } else {
+            consigne.classList.remove("est-visible");
+          }
+        },
+        { passive: true },
+      );
     }
 
     var fonds = {
-      satellite: L.layerGroup([
-        creerCouche(
+      satellite: L.tileLayer(
+        geoplateforme +
           "&LAYER=ORTHOIMAGERY.ORTHOPHOTOS&STYLE=normal&FORMAT=image/jpeg",
-          { maxZoom: 19, attribution: attributionIgn },
-        ),
-        creerCouche(
-          "&LAYER=ELEVATION.ELEVATIONGRIDCOVERAGE.SHADOW&STYLE=estompage_grayscale&FORMAT=image/png",
-          { maxZoom: 13, opacity: 0.55, className: "carte-clubs__relief" },
-        ),
-      ]),
-      relief: L.layerGroup([
-        creerCouche(
-          "&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&FORMAT=image/png",
-          {
-            maxZoom: 19,
-            attribution: attributionIgn,
-            className: "carte-clubs__plan",
-          },
-        ),
-        creerCouche(
-          "&LAYER=ELEVATION.ELEVATIONGRIDCOVERAGE.SHADOW&STYLE=estompage_grayscale&FORMAT=image/png",
-          {
-            maxZoom: 19,
-            maxNativeZoom: 15,
-            opacity: 0.9,
-            className: "carte-clubs__ombre",
-          },
-        ),
-        creerCouche(
-          "&LAYER=ELEVATION.CONTOUR.LINE&STYLE=normal&FORMAT=image/png",
-          {
-            maxZoom: 19,
-            maxNativeZoom: 18,
-            opacity: 0.28,
-            className: "carte-clubs__courbes",
-          },
-        ),
-      ]),
+        {
+          maxZoom: 19,
+          attribution:
+            'Photos <a href="https://geoservices.ign.fr/">IGN</a>',
+        },
+      ),
+      plan: L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 19,
+        attribution:
+          'Plan © <a href="https://www.openstreetmap.org/copyright">contributeurs OpenStreetMap</a>',
+      }),
     };
     var fondActif = "satellite";
     fonds.satellite.addTo(carte);

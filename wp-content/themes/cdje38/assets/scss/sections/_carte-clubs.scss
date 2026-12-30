@@ -72,16 +72,16 @@
   }
 
   &__carte {
-    height: min(50vh, 280px);
+    height: min(65svh, 460px);
     border-radius: var(--radius-card);
     background: var(--royal-blue);
 
     @include from($tablet) {
-      height: 340px;
+      height: min(70svh, 560px);
     }
 
     @include from($desktop) {
-      height: 400px;
+      height: clamp(480px, calc(100svh - 160px), 720px);
     }
 
     &.leaflet-container {
@@ -170,27 +170,28 @@
     }
   }
 
-  &__relief {
-    mix-blend-mode: multiply;
-  }
-
-  &__filtres {
+  &__consigne {
     position: absolute;
-    width: 0;
-    height: 0;
-  }
+    inset: 0;
+    z-index: 1100;
+    display: grid;
+    place-items: center;
+    padding: 24px;
+    background: color-mix(in srgb, var(--royal-blue) 62%, transparent);
+    color: var(--white);
+    font: 600 18px / 1.4 var(--font-body);
+    text-align: center;
+    opacity: 0;
+    pointer-events: none;
+    transition: opacity 0.3s ease;
 
-  &__plan {
-    filter: saturate(0.55) brightness(1.06);
-  }
+    &.est-visible {
+      opacity: 1;
+    }
 
-  &__ombre {
-    mix-blend-mode: multiply;
-    filter: url("#cdje38-relief-vert");
-  }
-
-  &__courbes {
-    filter: grayscale(1);
+    @include reduced-motion {
+      transition: none;
+    }
   }
 
   &__fiche {
