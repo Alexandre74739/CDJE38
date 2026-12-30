@@ -4,13 +4,12 @@
   "name": "cdje38/hero-comite",
   "title": "Hero du comité",
   "category": "theme",
-  "icon": "screenoptions",
-  "description": "Le haut de la page du comité : titre, texte, boutons et chiffres clés à gauche, damier de photos jusqu'au bord de l'écran à droite.",
+  "icon": "cover-image",
+  "description": "Le haut de la page du comité : une photo en plein écran sous un voile bleu royal, avec le titre, le texte et les boutons centrés.",
   "attributes": {
-    "photos": {
-      "type": "array",
-      "items": { "type": "number" },
-      "default": []
+    "fond": {
+      "type": "number",
+      "default": 0
     }
   },
   "supports": { "html": false, "reusable": false, "multiple": false },

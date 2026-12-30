@@ -23,32 +23,21 @@
   }
 
   var douceur = [0.22, 1, 0.36, 1];
-  var cases = hero.querySelectorAll(".damier-photos__case");
+  var photo = hero.querySelector(".hero-comite__fond img");
 
   reveler();
 
-  Motion.animate(
-    hero.querySelectorAll(".hero-comite__texte > :not(.hero-comite__chiffres)"),
-    { opacity: [0, 1], x: [-48, 0] },
-    { duration: 0.7, ease: douceur, delay: Motion.stagger(0.08) },
-  );
-
-  Motion.animate(
-    hero.querySelectorAll(".hero-comite__chiffres li"),
-    { opacity: [0, 1], y: [24, 0] },
-    {
-      duration: 0.6,
-      ease: douceur,
-      delay: Motion.stagger(0.08, { startDelay: 0.35 }),
-    },
-  );
-
-  Array.prototype.forEach.call(cases, function (caseDamier) {
-    var diagonale = Number(caseDamier.getAttribute("data-diagonale")) || 0;
+  if (photo) {
     Motion.animate(
-      caseDamier,
-      { opacity: [0, 1], scale: [0.4, 1] },
-      { duration: 0.5, ease: douceur, delay: 0.1 + diagonale * 0.06 },
+      photo,
+      { scale: [1.12, 1] },
+      { duration: 1.8, ease: douceur },
     );
-  });
+  }
+
+  Motion.animate(
+    hero.querySelectorAll(".hero-comite__texte > *"),
+    { opacity: [0, 1], y: [32, 0] },
+    { duration: 0.8, ease: douceur, delay: Motion.stagger(0.1) },
+  );
 })();

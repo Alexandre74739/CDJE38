@@ -134,6 +134,17 @@
     @include until($tablet) {
       margin-left: 4%;
     }
+
+    @include from($desktop) {
+      position: relative;
+
+      & img {
+        position: absolute;
+        inset: 10px;
+        width: calc(100% - 20px);
+        height: calc(100% - 20px);
+      }
+    }
   }
 
   & .comite__photo--secondaire {

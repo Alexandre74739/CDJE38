@@ -700,7 +700,14 @@
       "core/buttons",
       {},
       [
-        ["core/button", { text: "Contacter le comité", url: "/comite/contact/" }],
+        [
+          "core/button",
+          {
+            text: "Contacter le comité",
+            url: "/comite/contact/",
+            className: "is-style-dore",
+          },
+        ],
         [
           "core/button",
           {
@@ -711,62 +718,39 @@
         ],
       ],
     ],
-    [
-      "core/list",
-      { className: "hero-comite__chiffres" },
-      [
-        ["core/list-item", { content: "<strong>1984</strong> année de création" }],
-        ["core/list-item", { content: "<strong>16</strong> clubs affiliés" }],
-        ["core/list-item", { content: "<strong>751</strong> licenciés" }],
-        ["core/list-item", { content: "<strong>373</strong> élèves au championnat scolaire" }],
-      ],
-    ],
   ];
-
-  var teintesDamier = ["royal", "filigrane", "ciel", "vercorin"];
 
   blocs.registerBlockType("cdje38/hero-comite", {
     edit: function (proprietes) {
-      var identifiants = proprietes.attributes.photos || [];
-      var medias = donneesWp.useSelect(
+      var identifiantFond = proprietes.attributes.fond;
+      var media = donneesWp.useSelect(
         function (selection) {
-          return identifiants.map(function (identifiant) {
-            return selection("core").getMedia(identifiant);
-          });
+          return identifiantFond ? selection("core").getMedia(identifiantFond) : null;
         },
-        [identifiants.join(",")],
+        [identifiantFond],
       );
-      var adresses = medias
-        .filter(Boolean)
-        .map(function (media) {
-          var tailles = (media.media_details && media.media_details.sizes) || {};
-          return (tailles.medium_large || tailles.large || tailles.full || {}).source_url || media.source_url;
-        });
-      var cases = [];
-      var numeroPhoto = 0;
-      var numeroTeinte = 0;
-      for (var rangee = 0; rangee < 4; rangee++) {
-        for (var colonne = 0; colonne < 5; colonne++) {
-          if ((rangee + colonne) % 2 === 0 && adresses.length) {
-            cases.push(
-              el(
-                "span",
-                { key: rangee + "-" + colonne, className: "damier-photos__case damier-photos__case--photo" },
-                el("img", { src: adresses[numeroPhoto % adresses.length], alt: "" }),
-              ),
+      var tailles = (media && media.media_details && media.media_details.sizes) || {};
+      var adresse = media
+        ? (tailles["1536x1536"] || tailles.large || tailles.full || {}).source_url || media.source_url
+        : "";
+      var choixPhoto = el(
+        editeur.MediaUploadCheck,
+        null,
+        el(editeur.MediaUpload, {
+          allowedTypes: ["image"],
+          value: identifiantFond,
+          onSelect: function (choix) {
+            proprietes.setAttributes({ fond: choix.id });
+          },
+          render: function (outils) {
+            return el(
+              composants.Button,
+              { variant: "secondary", onClick: outils.open },
+              adresse ? "Changer la photo de fond" : "Choisir la photo de fond",
             );
-            numeroPhoto++;
-          } else {
-            cases.push(
-              el("span", {
-                key: rangee + "-" + colonne,
-                className: "damier-photos__case damier-photos__case--" + teintesDamier[numeroTeinte % teintesDamier.length],
-              }),
-            );
-            numeroTeinte++;
-          }
-        }
-      }
+          },
+        }),
+      );
 
       return el(
         "section",
@@ -776,38 +760,22 @@
           null,
           el(
             composants.PanelBody,
-            { title: "Photos du damier" },
+            { title: "Photo de fond" },
             el(
               "p",
               null,
-              "Choisissez jusqu'à dix photos : elles occupent une case sur deux du damier, dans l'ordre choisi.",
+              "Choisissez une photo large et peu chargée : elle passe sous un voile bleu royal pour que le texte reste lisible.",
             ),
-            el(
-              editeur.MediaUploadCheck,
-              null,
-              el(editeur.MediaUpload, {
-                allowedTypes: ["image"],
-                multiple: true,
-                gallery: true,
-                value: identifiants,
-                onSelect: function (selection) {
-                  proprietes.setAttributes({
-                    photos: selection.slice(0, 10).map(function (media) {
-                      return media.id;
-                    }),
-                  });
-                },
-                render: function (ouvrir) {
-                  return el(
-                    composants.Button,
-                    { variant: "secondary", onClick: ouvrir.open },
-                    identifiants.length ? "Changer les photos" : "Choisir les photos",
-                  );
-                },
-              }),
-            ),
+            choixPhoto,
           ),
         ),
+        adresse
+          ? el(
+              "div",
+              { className: "hero-comite__fond" },
+              el("img", { src: adresse, alt: "" }),
+            )
+          : null,
         el(
           "div",
           editeur.useInnerBlocksProps(
@@ -815,7 +783,6 @@
             { template: modeleHeroComite },
           ),
         ),
-        el("div", { className: "damier-photos", "aria-hidden": "true" }, cases),
       );
     },
     save: function () {

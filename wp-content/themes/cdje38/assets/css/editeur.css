@@ -94,6 +94,17 @@
 .editor-styles-wrapper .recompense > .recompense__fond img {
   height: 100% !important;
 }
+.editor-styles-wrapper .hero-comite {
+  min-height: 0;
+  margin-top: 0;
+  padding-top: clamp(48px, 7vw, 88px);
+}
+.editor-styles-wrapper .hero-comite::before {
+  pointer-events: none;
+}
+.editor-styles-wrapper .hero-comite > .hero-comite__fond img {
+  height: 100% !important;
+}
 .editor-styles-wrapper .recompense > .recompense__texte {
   pointer-events: none;
 }
