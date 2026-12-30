@@ -2079,10 +2079,13 @@ label:has(> input[type=checkbox]) {
 }
 
 .bibliotheque {
+  position: relative;
   margin: 0;
+  overflow-x: clip;
   padding-block: clamp(40px, 7vw, 96px);
 }
 .bibliotheque__grille {
+  position: relative;
   display: grid;
   gap: clamp(32px, 4vw, 48px);
 }
