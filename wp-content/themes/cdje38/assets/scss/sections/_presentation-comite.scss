@@ -1,0 +1,303 @@
+@use "../tools" as *;
+
+.manifeste,
+.missions-comite,
+.membres-comite {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--max-width)) minmax(0, 1fr);
+  margin: 0;
+  padding-block: clamp(56px, 8vw, 112px);
+
+  & > * {
+    grid-column: 2;
+    padding-inline: var(--gutter);
+  }
+}
+
+.manifeste {
+  &__phrase {
+    max-width: 1080px;
+    margin: 0;
+    color: var(--royal-blue);
+    font-family: var(--font-heading);
+    font-size: clamp(24px, 3.4vw, 46px);
+    line-height: 1.25;
+    text-wrap: balance;
+
+    & mark {
+      background: none;
+      color: inherit;
+      box-shadow: inset 0 -0.34em 0 var(--sky-blue);
+    }
+  }
+
+  & &__reperes {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 24px;
+    margin: clamp(40px, 5vw, 64px) 0 0;
+    list-style: none;
+
+    & li {
+      margin: 0;
+      padding: 2px 0 2px 18px;
+      border-left: 2px solid var(--royal-blue);
+      font-size: 15px;
+      line-height: 1.45;
+
+      &::before {
+        display: none;
+      }
+    }
+
+    & strong {
+      display: block;
+      margin-bottom: 2px;
+      color: var(--royal-blue);
+      font-size: 17px;
+    }
+
+    @include from($desktop) {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+    }
+  }
+}
+
+.missions-comite {
+  background: var(--royal-blue);
+  color: var(--white);
+
+  & > h2 {
+    max-width: 760px;
+    margin: 0 0 14px;
+    color: var(--white);
+  }
+
+  & > p {
+    max-width: 640px;
+    margin: 0;
+    font-size: clamp(17px, 1.4vw, 19px);
+  }
+
+  & .liste-index {
+    margin: clamp(32px, 5vw, 56px) 0 0;
+    list-style: none;
+    counter-reset: index;
+
+    & li {
+      position: relative;
+      display: grid;
+      grid-template-columns: 56px minmax(0, 1fr);
+      gap: 6px 16px;
+      margin: 0;
+      padding: 28px 0;
+      border-bottom: 1px solid var(--watermark);
+      line-height: 1.55;
+      counter-increment: index;
+
+      &:first-child {
+        border-top: 1px solid var(--watermark);
+      }
+
+      transition:
+        background-color 0.25s,
+        padding 0.25s;
+
+      &::before {
+        content: counter(index, decimal-leading-zero);
+        grid-row: span 2;
+        color: var(--gold);
+        font-family: var(--font-heading);
+        font-size: 28px;
+        line-height: 1;
+      }
+
+      &:hover {
+        padding-inline: 20px;
+        background: var(--watermark);
+      }
+
+      @include from($desktop) {
+        grid-template-columns: 120px minmax(0, 0.8fr) minmax(0, 1.2fr);
+        align-items: baseline;
+        gap: 32px;
+        padding: 36px 0;
+
+        &::before {
+          grid-row: auto;
+          font-size: 40px;
+        }
+      }
+    }
+
+    & strong {
+      color: var(--white);
+      font-size: clamp(19px, 1.8vw, 24px);
+      line-height: 1.25;
+    }
+  }
+}
+
+.membres-comite {
+  @include from($desktop) {
+    & > * {
+      grid-column: auto;
+    }
+
+    grid-template-columns:
+      minmax(0, 1fr) minmax(0, calc(var(--max-width) * 0.38))
+      minmax(0, calc(var(--max-width) * 0.62)) minmax(0, 1fr);
+    align-items: start;
+
+    & > :first-child {
+      grid-column: 2;
+      position: sticky;
+      top: 32px;
+    }
+
+    & > :last-child {
+      grid-column: 3;
+    }
+  }
+
+  &__texte {
+    margin-bottom: 32px;
+
+    & h2 {
+      margin: 0 0 14px;
+    }
+
+    & p {
+      max-width: 520px;
+      margin: 0 0 12px;
+    }
+
+    & p:last-child {
+      color: var(--royal-blue);
+      font-size: 14px;
+      font-weight: 700;
+    }
+  }
+
+  & .echiquier-membres {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    margin: 0;
+    padding-inline: var(--gutter);
+    list-style: none;
+
+    & li {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      aspect-ratio: 1;
+      margin: 0;
+      padding: clamp(14px, 2vw, 24px);
+      overflow: hidden;
+      background: var(--vercorin);
+      color: var(--royal-blue);
+      font-size: 14px;
+      line-height: 1.4;
+      transition: background-color 0.25s;
+
+      &::before {
+        display: none;
+      }
+
+      &:nth-child(4n + 1),
+      &:nth-child(4n) {
+        background: var(--royal-blue);
+        color: var(--white);
+
+        & .echiquier-membres__initiales {
+          color: var(--watermark);
+        }
+
+        &:hover {
+          background: var(--watermark);
+
+          & .echiquier-membres__initiales {
+            color: var(--royal-blue);
+          }
+        }
+      }
+
+      &:hover {
+        background: var(--sky-blue);
+
+        & .echiquier-membres__initiales {
+          transform: translateY(-6px);
+        }
+      }
+
+      @include from($tablet) {
+        &:nth-child(n) {
+          background: var(--vercorin);
+          color: var(--royal-blue);
+
+          & .echiquier-membres__initiales {
+            color: var(--border);
+          }
+
+          &:hover {
+            background: var(--sky-blue);
+          }
+        }
+
+        &:nth-child(odd) {
+          background: var(--royal-blue);
+          color: var(--white);
+
+          & .echiquier-membres__initiales {
+            color: var(--watermark);
+          }
+
+          &:hover {
+            background: var(--watermark);
+
+            & .echiquier-membres__initiales {
+              color: var(--royal-blue);
+            }
+          }
+        }
+      }
+    }
+
+    & strong {
+      display: block;
+      margin-bottom: 2px;
+      font-size: clamp(15px, 1.4vw, 18px);
+      line-height: 1.25;
+    }
+
+    @include from($tablet) {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+  }
+
+  & .echiquier-membres__initiales {
+    position: absolute;
+    top: clamp(10px, 1.6vw, 20px);
+    left: clamp(14px, 2vw, 24px);
+    color: var(--border);
+    font-family: var(--font-heading);
+    font-size: clamp(36px, 5vw, 72px);
+    line-height: 1;
+    transition:
+      transform 0.25s,
+      color 0.25s;
+  }
+
+  @include reduced-motion {
+    & * {
+      transition: none;
+    }
+  }
+}
+
+.missions-comite .liste-index li {
+  @include reduced-motion {
+    transition: none;
+  }
+}

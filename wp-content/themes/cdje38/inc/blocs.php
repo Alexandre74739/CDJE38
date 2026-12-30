@@ -76,7 +76,7 @@ add_filter( 'render_block_core/group', function ( string $contenu, array $bloc )
 	$animation = '';
 	if ( str_contains( $classes, ' section-page ' ) ) {
 		$animation = ' data-apparition data-apparition-enfants';
-	} elseif ( str_contains( $classes, ' presentation ' ) || str_contains( $classes, ' recompense ' ) || str_contains( $classes, ' textes-officiels ' ) || str_contains( $classes, ' faq ' ) || ( str_contains( $classes, ' comite ' ) && ! is_front_page() ) ) {
+	} elseif ( str_contains( $classes, ' presentation ' ) || str_contains( $classes, ' recompense ' ) || str_contains( $classes, ' textes-officiels ' ) || str_contains( $classes, ' faq ' ) || str_contains( $classes, ' manifeste ' ) || str_contains( $classes, ' missions-comite ' ) || str_contains( $classes, ' membres-comite ' ) || ( str_contains( $classes, ' comite ' ) && ! is_front_page() ) ) {
 		$animation = ' data-apparition';
 	}
 	if ( '' === $fond && '' === $animation ) {
@@ -91,6 +91,33 @@ add_filter( 'render_block_core/group', function ( string $contenu, array $bloc )
 	}
 	return $rendu;
 }, 10, 2 );
+
+add_filter( 'render_block_core/list', function ( string $contenu, array $bloc ): string {
+	$classes = ' ' . ( $bloc['attrs']['className'] ?? '' ) . ' ';
+	if ( ! preg_match( '/ (echiquier-membres|liste-index|manifeste__reperes) /', $classes, $correspondance ) ) {
+		return $contenu;
+	}
+	wp_enqueue_script( 'cdje38-apparition' );
+	$contenu = str_replace( '<li>', '<li data-apparition-element>', $contenu );
+	if ( 'echiquier-membres' !== $correspondance[1] ) {
+		return $contenu;
+	}
+	return (string) preg_replace_callback(
+		'/(<li data-apparition-element>)(\s*<strong>)(.*?)(<\/strong>)/s',
+		function ( array $morceaux ): string {
+			return $morceaux[1] . '<span class="echiquier-membres__initiales" aria-hidden="true">' . esc_html( cdje38_initiales( wp_strip_all_tags( $morceaux[3] ) ) ) . '</span>' . $morceaux[2] . $morceaux[3] . $morceaux[4];
+		},
+		$contenu
+	);
+}, 10, 2 );
+
+function cdje38_initiales( string $nom ): string {
+	$initiales = '';
+	foreach ( preg_split( '/[\s-]+/u', trim( $nom ), -1, PREG_SPLIT_NO_EMPTY ) as $mot ) {
+		$initiales .= mb_strtoupper( mb_substr( $mot, 0, 1 ) );
+	}
+	return mb_substr( $initiales, 0, 3 );
+}
 
 function cdje38_accordeon_exclusif( string $html ): string {
 	static $numero = 0;
