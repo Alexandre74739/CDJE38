@@ -39,6 +39,30 @@ function cdje38_core_dernieres_actualites( int $nombre = 4 ): array {
 	return array_merge( $a_la_une, $suivantes );
 }
 
+function cdje38_core_actualites_du_bureau( int $nombre = 3 ): array {
+	$membres_du_bureau = get_users(
+		array(
+			'capability' => 'manage_options',
+			'fields'     => 'ID',
+		)
+	);
+	if ( ! $membres_du_bureau ) {
+		return array();
+	}
+	return get_posts(
+		array(
+			'post_type'           => array( 'post', CDJE38_CORE_EVENEMENT ),
+			'post_status'         => 'publish',
+			'author__in'          => array_map( 'intval', $membres_du_bureau ),
+			'posts_per_page'      => max( 1, $nombre ),
+			'orderby'             => 'date',
+			'order'               => 'DESC',
+			'ignore_sticky_posts' => true,
+			'no_found_rows'       => true,
+		)
+	);
+}
+
 function cdje38_core_page_actualites(): ?WP_Post {
 	$page = get_post( (int) get_option( 'page_for_posts' ) );
 	return $page instanceof WP_Post && 'publish' === $page->post_status ? $page : null;

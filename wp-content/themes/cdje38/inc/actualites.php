@@ -169,3 +169,78 @@ function cdje38_carte_article( WP_Post $publication, string $niveau_titre = 'h3'
 	</article>
 	<?php
 }
+
+function cdje38_liste_actualites_bureau( array $publications ): void {
+	if ( ! $publications ) {
+		echo '<p class="actus-bureau__vide">' . esc_html__( 'Le bureau n’a encore rien publié. Ses annonces et ses informations aux clubs apparaîtront ici.', 'cdje38' ) . '</p>';
+		return;
+	}
+	echo '<div class="actus-bureau__liste">';
+	foreach ( $publications as $publication ) {
+		cdje38_carte_actualite_bureau( $publication );
+	}
+	echo '</div>';
+}
+
+function cdje38_carte_actualite_bureau( WP_Post $publication ): void {
+	$est_annonce = 'cdje_evenement' === $publication->post_type;
+	$id          = 'actus-bureau-' . $publication->ID;
+	if ( $est_annonce ) {
+		$evenement     = cdje38_infos_evenement( $publication );
+		$date          = $evenement['debut'] ? $evenement['debut'] : (int) get_post_timestamp( $publication );
+		$etiquette     = $evenement['type'] ? $evenement['type'] : __( 'Compétition', 'cdje38' );
+		$lieu          = $evenement['ville'] ? $evenement['ville'] : $evenement['salle'];
+		$suite         = $lieu ? sprintf( __( ' à %s', 'cdje38' ), $lieu ) : '';
+		$date_lisible  = $evenement['date'];
+		$image         = $evenement['affiche'];
+		$resume        = '';
+		$complement    = '';
+		if ( $evenement['passe'] ) {
+			$complement = __( 'Compétition terminée', 'cdje38' );
+		} elseif ( $evenement['plusieurs'] ) {
+			$complement = sprintf( __( 'Jusqu’au %s', 'cdje38' ), wp_date( 'l j F', $evenement['fin'] ) );
+		} elseif ( $evenement['heure'] ) {
+			$complement = sprintf( __( 'Début à %s', 'cdje38' ), $evenement['heure'] );
+		}
+	} else {
+		$article      = cdje38_infos_actualite( $publication );
+		$date         = (int) get_post_timestamp( $publication );
+		$etiquette    = $article['etiquette'];
+		$suite        = '';
+		$date_lisible = sprintf( __( 'publié le %s', 'cdje38' ), wp_date( 'l j F Y', $date ) );
+		$image        = $article['image'];
+		$resume       = wp_trim_words( get_the_excerpt( $publication ), 18, '…' );
+		$complement   = '';
+	}
+	?>
+	<article class="actus-bureau__carte<?php echo $est_annonce ? ' actus-bureau__carte--annonce' : ''; ?>" aria-labelledby="<?php echo esc_attr( $id ); ?>" data-apparition-element>
+		<div class="actus-bureau__visuel<?php echo $image ? '' : ' actus-bureau__visuel--vide'; ?>" aria-hidden="true">
+			<?php
+			if ( $image ) {
+				echo wp_get_attachment_image( $image, 'medium_large', false, array( 'alt' => '', 'loading' => 'lazy' ) );
+			} else {
+				cdje38_filigrane( 'actus-bureau__filigrane' );
+			}
+			?>
+		</div>
+		<?php cdje38_case_date( array( 'debut' => $date ), 'actus-bureau__date' ); ?>
+		<div class="actus-bureau__corps">
+			<h3 class="actus-bureau__titre" id="<?php echo esc_attr( $id ); ?>">
+				<a class="actus-bureau__lien" href="<?php echo esc_url( get_permalink( $publication ) ); ?>"><?php echo esc_html( get_the_title( $publication ) ); ?></a>
+			</h3>
+			<p class="actus-bureau__infos">
+				<strong class="actus-bureau__etiquette"><?php echo esc_html( $etiquette ); ?></strong><?php echo esc_html( $suite ); ?>
+				<?php if ( $date_lisible ) : ?>
+					<time class="screen-reader-text" datetime="<?php echo esc_attr( wp_date( 'Y-m-d', $date ) ); ?>"><?php echo esc_html( ', ' . $date_lisible ); ?></time>
+				<?php endif; ?>
+			</p>
+			<?php if ( $complement ) : ?>
+				<p class="actus-bureau__complement"><?php echo esc_html( $complement ); ?></p>
+			<?php endif; ?>
+			<?php if ( $resume ) : ?>
+				<p class="actus-bureau__resume"><?php echo esc_html( $resume ); ?></p>
+			<?php endif; ?>
+		</div>
+	</article>
+	<?php
+}

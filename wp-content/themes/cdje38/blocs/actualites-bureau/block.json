@@ -1,0 +1,12 @@
+{
+  "$schema": "https://schemas.wp.org/trunk/block.json",
+  "apiVersion": 3,
+  "name": "cdje38/actualites-bureau",
+  "title": "Actualités du bureau",
+  "category": "theme",
+  "icon": "megaphone",
+  "description": "Les trois dernières actualités et annonces publiées par les membres du bureau, c'est-à-dire les administrateurs du site.",
+  "supports": { "html": false, "reusable": false, "anchor": true },
+  "editorScript": "cdje38-blocs-editeur",
+  "render": "file:./rendu.php"
+}

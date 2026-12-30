@@ -41,5 +41,34 @@
         { duration: 0.3, ease: "easeOut", delay: Motion.stagger(0.03) },
       );
     });
+
+    function ouvrirDossierDemande() {
+      var demande = decodeURIComponent(window.location.hash.slice(1));
+      var liste = Array.prototype.slice.call(groupes);
+      var cible;
+
+      if (!demande) {
+        return;
+      }
+
+      cible =
+        liste.find(function (groupe) {
+          return groupe.id === demande;
+        }) ||
+        liste.find(function (groupe) {
+          return groupe.id.indexOf(demande) === 0;
+        });
+
+      if (!cible) {
+        return;
+      }
+
+      choix.value = cible.getAttribute("data-groupe");
+      choix.dispatchEvent(new Event("cdje38:synchroniser"));
+      choix.dispatchEvent(new Event("change"));
+    }
+
+    ouvrirDossierDemande();
+    window.addEventListener("hashchange", ouvrirDossierDemande);
   });
 })();

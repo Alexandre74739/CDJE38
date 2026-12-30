@@ -892,7 +892,7 @@ body:has(.bandeau) #contenu {
   padding-top: 0;
 }
 
-.contenu-accueil > :not(.bandeau, .tournois, .comite, .actualites, .carte-clubs, .agenda, .section-page, .presentation, .recompense, .textes-officiels, .faq, .hero-comite, .bibliotheque, .manifeste, .missions-comite, .membres-comite) {
+.contenu-accueil > :not(.bandeau, .tournois, .comite, .actualites, .carte-clubs, .agenda, .section-page, .presentation, .recompense, .textes-officiels, .faq, .hero-comite, .bibliotheque, .manifeste, .missions-comite, .membres-comite, .actus-bureau) {
   max-width: var(--max-width);
   margin-inline: auto;
   padding-inline: var(--gutter);
@@ -904,7 +904,7 @@ body:has(.bandeau) #contenu {
   gap: 12px;
 }
 
-.contenu-page > :not(.bandeau, .tournois, .comite, .actualites, .carte-clubs, .agenda, .section-page, .presentation, .recompense, .textes-officiels, .faq, .hero-comite, .bibliotheque, .manifeste, .missions-comite, .membres-comite) {
+.contenu-page > :not(.bandeau, .tournois, .comite, .actualites, .carte-clubs, .agenda, .section-page, .presentation, .recompense, .textes-officiels, .faq, .hero-comite, .bibliotheque, .manifeste, .missions-comite, .membres-comite, .actus-bureau) {
   max-width: var(--max-width);
   margin-inline: auto;
   padding-inline: var(--gutter);
@@ -1380,6 +1380,7 @@ body:has(.bandeau) #contenu {
   margin-top: 32px;
 }
 .textes-officiels__carte {
+  position: relative;
   display: flex;
   flex-direction: column;
   gap: 10px;
@@ -1395,6 +1396,10 @@ body:has(.bandeau) #contenu {
 }
 .textes-officiels__carte:hover > p:last-child a, .textes-officiels__carte > p:last-child a:focus-visible {
   text-decoration: underline;
+}
+.textes-officiels__carte:has(> p:last-child a:focus-visible) {
+  outline: 2px solid var(--sky-blue);
+  outline-offset: 2px;
 }
 .textes-officiels__carte > * {
   margin: 0;
@@ -1430,6 +1435,15 @@ body:has(.bandeau) #contenu {
   color: var(--royal-blue);
   font-weight: 700;
   text-decoration: none;
+}
+.textes-officiels__carte > p:last-child a::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+}
+.textes-officiels__carte > p:last-child a:focus-visible {
+  outline: none;
 }
 .recompense + .textes-officiels {
   margin-top: 0;
@@ -2421,6 +2435,182 @@ label:has(> input[type=checkbox]) {
   }
 }
 
+.actus-bureau {
+  position: relative;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, var(--max-width)) minmax(0, 1fr);
+  overflow: hidden;
+  margin: 0;
+  padding-block: 0 clamp(56px, 7vw, 96px);
+  background: var(--white);
+}
+.actus-bureau > :where(:not(.pixels-cote)) {
+  position: relative;
+  grid-column: 2;
+  min-width: 0;
+  margin: 0;
+  padding-inline: var(--gutter);
+}
+.actus-bureau__entete {
+  display: grid;
+}
+.actus-bureau__entete h2 {
+  margin: 0 0 12px;
+}
+.actus-bureau__entete p {
+  max-width: 620px;
+  margin: 0;
+  font-size: clamp(17px, 1.4vw, 19px);
+  text-wrap: pretty;
+}
+.actus-bureau__entete .wp-block-buttons {
+  margin-top: 20px;
+}
+@media (min-width: 1024px) {
+  .actus-bureau__entete {
+    grid-template-columns: minmax(0, 1fr) auto;
+    column-gap: 32px;
+  }
+  .actus-bureau__entete > * {
+    grid-column: 1;
+  }
+  .actus-bureau__entete .wp-block-buttons {
+    grid-column: 2;
+    grid-row: 1/span 2;
+    align-self: end;
+    margin-top: 0;
+  }
+}
+.actus-bureau__liste {
+  display: grid;
+  gap: 44px;
+  margin-top: clamp(32px, 4vw, 48px);
+}
+@media (min-width: 768px) {
+  .actus-bureau__liste {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: clamp(20px, 3vw, 40px);
+  }
+}
+.actus-bureau__vide {
+  margin-top: 24px;
+}
+.actus-bureau__carte {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+.actus-bureau__carte:has(.actus-bureau__lien:focus-visible) {
+  outline: 2px solid var(--sky-blue);
+  outline-offset: 6px;
+}
+.actus-bureau__carte:hover .actus-bureau__visuel img {
+  transform: scale(1.05);
+}
+.actus-bureau__carte:hover .actus-bureau__date {
+  translate: 0 -6px;
+}
+.actus-bureau__carte:hover .actus-bureau__lien {
+  text-decoration: underline;
+  text-underline-offset: 0.15em;
+}
+.actus-bureau__visuel {
+  display: grid;
+  place-items: center;
+  aspect-ratio: 4/3;
+  overflow: hidden;
+  background: var(--vercorin);
+  outline: 1px solid var(--border);
+  outline-offset: -1px;
+}
+.actus-bureau__visuel--vide {
+  background: repeating-conic-gradient(var(--border) 0 25%, var(--vercorin) 0 50%) 0 0/48px 48px;
+}
+.actus-bureau__visuel img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.actus-bureau__visuel .actus-bureau__filigrane {
+  width: 42%;
+  height: auto;
+  object-fit: contain;
+}
+.actus-bureau__carte--annonce .actus-bureau__visuel img {
+  object-position: 50% 0;
+}
+.actus-bureau__date {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  place-content: center;
+  width: 68px;
+  height: 68px;
+  margin: -34px 0 0 16px;
+  background: var(--royal-blue);
+  color: var(--white);
+  line-height: 1;
+  text-align: center;
+  transition: translate 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+.actus-bureau__date-jour-semaine, .actus-bureau__date-mois {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+.actus-bureau__date-jour {
+  margin-block: 3px;
+  font-family: var(--font-heading);
+  font-size: 24px;
+}
+.actus-bureau__corps {
+  margin-top: 14px;
+}
+.actus-bureau__titre {
+  margin: 0 0 8px;
+  font-size: 19px;
+  line-height: 1.3;
+}
+.actus-bureau__lien {
+  color: var(--royal-blue);
+  text-decoration: none;
+}
+.actus-bureau__lien::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+.actus-bureau__lien:focus-visible {
+  outline: none;
+}
+.actus-bureau__infos {
+  margin: 0;
+  color: var(--charcoal);
+  font-size: 14px;
+}
+.actus-bureau__etiquette {
+  color: var(--royal-blue);
+  font-weight: 700;
+}
+.actus-bureau__complement {
+  margin: 2px 0 0;
+  color: var(--charcoal);
+  font-size: 14px;
+}
+.actus-bureau__resume {
+  margin: 8px 0 0;
+  font-size: 15px;
+  line-height: 1.55;
+}
+@media (prefers-reduced-motion: reduce) {
+  .actus-bureau * {
+    transition: none;
+  }
+}
+
 .liste-evenements {
   display: grid;
   gap: 14px;
@@ -3086,7 +3276,7 @@ label:has(> input[type=checkbox]) {
   }
 }
 
-.js [data-apparition].est-en-attente [data-apparition-entete] > *, .js [data-apparition].est-en-attente [data-apparition-element], .js [data-apparition].est-en-attente .comite__texte > *, .js [data-apparition].est-en-attente .comite__photo, .js [data-apparition].est-en-attente .presentation__photo, .js [data-apparition].est-en-attente .presentation__badge, .js [data-apparition].est-en-attente .presentation__texte > :not(ul), .js [data-apparition].est-en-attente .presentation__texte li, .js [data-apparition].est-en-attente .recompense__texte > *, .js [data-apparition].est-en-attente .recompense__trophee, .js [data-apparition].est-en-attente .textes-officiels > :not(.textes-officiels__liste), .js [data-apparition].est-en-attente .textes-officiels__carte, .js [data-apparition].est-en-attente .faq__entete > *, .js [data-apparition].est-en-attente .faq__liste > *, .js [data-apparition].est-en-attente[data-apparition-enfants] > :not(.pixels-cote) {
+.js [data-apparition].est-en-attente [data-apparition-entete] > *, .js [data-apparition].est-en-attente [data-apparition-element], .js [data-apparition].est-en-attente .comite__texte > *, .js [data-apparition].est-en-attente .comite__photo, .js [data-apparition].est-en-attente .presentation__photo, .js [data-apparition].est-en-attente .presentation__badge, .js [data-apparition].est-en-attente .presentation__texte > :not(ul), .js [data-apparition].est-en-attente .presentation__texte li, .js [data-apparition].est-en-attente .recompense__texte > *, .js [data-apparition].est-en-attente .recompense__trophee, .js [data-apparition].est-en-attente .textes-officiels > :not(.textes-officiels__liste), .js [data-apparition].est-en-attente .textes-officiels__carte, .js [data-apparition].est-en-attente .actus-bureau__date, .js [data-apparition].est-en-attente .faq__entete > *, .js [data-apparition].est-en-attente .faq__liste > *, .js [data-apparition].est-en-attente[data-apparition-enfants] > :not(.pixels-cote) {
   opacity: 0;
 }
 

@@ -55,6 +55,24 @@
       { duration: 1, ease: douceur },
     );
     Motion.animate(
+      section.querySelectorAll(".actus-bureau__visuel"),
+      { clipPath: ["inset(100% 0 0 0)", "inset(0% 0 0 0)"] },
+      {
+        duration: 0.9,
+        ease: douceur,
+        delay: Motion.stagger(0.12, { startDelay: 0.3 }),
+      },
+    );
+    Motion.animate(
+      section.querySelectorAll(".actus-bureau__date"),
+      { opacity: [0, 1], scale: [0.4, 1], rotate: [-12, 0] },
+      {
+        duration: 0.5,
+        ease: [0.34, 1.56, 0.64, 1],
+        delay: Motion.stagger(0.12, { startDelay: 0.75 }),
+      },
+    );
+    Motion.animate(
       section.querySelectorAll(".comite__photo--secondaire"),
       { opacity: [0, 1], y: [48, 0] },
       { duration: 0.8, ease: douceur, delay: 0.4 },

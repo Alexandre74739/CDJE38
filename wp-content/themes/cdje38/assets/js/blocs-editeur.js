@@ -844,6 +844,71 @@
       return null;
     },
   });
+
+  var modeleActualitesBureau = [
+    [
+      "core/heading",
+      { level: 2, content: "Nos rendez-vous d’échecs en Isère" },
+    ],
+    [
+      "core/paragraph",
+      {
+        content:
+          "Le comité d’échecs de l’Isère annonce ici ses championnats et ses stages, puis en publie les résultats, à Grenoble et dans tout le département.",
+      },
+    ],
+    [
+      "core/buttons",
+      {},
+      [
+        [
+          "core/button",
+          {
+            className: "is-style-outline",
+            text: "Toutes les actualités",
+            url: "/actualites/",
+          },
+        ],
+      ],
+    ],
+  ];
+
+  blocs.registerBlockType("cdje38/actualites-bureau", {
+    edit: function () {
+      return el(
+        "section",
+        editeur.useBlockProps({ className: "actus-bureau" }),
+        el(
+          editeur.InspectorControls,
+          null,
+          el(
+            composants.PanelBody,
+            { title: "Actualités affichées" },
+            el(
+              "p",
+              null,
+              "Les trois dernières actualités et annonces publiées par un administrateur s'affichent seules, la plus récente en premier.",
+            ),
+          ),
+        ),
+        el(
+          "div",
+          editeur.useInnerBlocksProps(
+            { className: "actus-bureau__entete" },
+            { template: modeleActualitesBureau },
+          ),
+        ),
+        el(rendu, {
+          block: "cdje38/actualites-bureau",
+          urlQueryArgs: { cdje38_liste_seule: 1 },
+          className: "apercu-editeur",
+        }),
+      );
+    },
+    save: function () {
+      return el(editeur.InnerBlocks.Content);
+    },
+  });
 })(
   window.wp.blocks,
   window.wp.blockEditor,

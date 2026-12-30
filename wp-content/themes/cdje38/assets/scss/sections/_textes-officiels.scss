@@ -30,6 +30,7 @@
   }
 
   &__carte {
+    position: relative;
     display: flex;
     flex-direction: column;
     gap: 10px;
@@ -47,6 +48,11 @@
     &:hover > p:last-child a,
     & > p:last-child a:focus-visible {
       text-decoration: underline;
+    }
+
+    &:has(> p:last-child a:focus-visible) {
+      outline: 2px solid var(--sky-blue);
+      outline-offset: 2px;
     }
 
     & > * {
@@ -87,6 +93,17 @@
         color: var(--royal-blue);
         font-weight: 700;
         text-decoration: none;
+
+        &::after {
+          content: "";
+          position: absolute;
+          inset: 0;
+          border-radius: inherit;
+        }
+
+        &:focus-visible {
+          outline: none;
+        }
       }
     }
   }
