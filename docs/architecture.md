@@ -170,7 +170,7 @@ Champs : nom, e-mail, objet, message. Nonce, champ piège anti-robot, limitation
 
 ## Carte
 
-Leaflet 1.9.4 auto-hébergé dans le thème (`assets/js/vendor/leaflet/`, voir VERSION.txt). Tuiles de la Géoplateforme de l'IGN (`data.geopf.fr`, service public, sans clé ni traceur) : `ORTHOIMAGERY.ORTHOPHOTOS` (fond Satellite), `GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2` et `ELEVATION.CONTOUR.LINE` (fond Relief), `ELEVATION.ELEVATIONGRIDCOVERAGE.SHADOW` (style `estompage_grayscale`, sur les deux fonds). Attribution « Photos, plan et relief IGN ».
+Leaflet 1.9.4 auto-hébergé dans le thème (`assets/js/vendor/leaflet/`, voir VERSION.txt). Fond Satellite : tuiles de la Géoplateforme de l'IGN (`data.geopf.fr`, service public, sans clé ni traceur), `ORTHOIMAGERY.ORTHOPHOTOS`, attribution « Photos IGN ». Fond Plan : plan de rues OpenStreetMap (`tile.openstreetmap.org`, sans clé ni traceur), attribution « Plan © contributeurs OpenStreetMap ».
 
 ## Sécurité et exploitation
 
