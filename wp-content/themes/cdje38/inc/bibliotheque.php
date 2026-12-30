@@ -16,6 +16,7 @@ function cdje38_bibliotheque( array $groupes, string $attributs_section ): void 
 	);
 	?>
 	<section <?php echo $attributs_section; // phpcs:ignore WordPress.Security.EscapeOutput -- échappé par WordPress. ?> data-bibliotheque>
+		<?php cdje38_pixels_cotes(); ?>
 		<div class="bibliotheque__grille conteneur">
 			<?php if ( count( $groupes ) > 1 ) : ?>
 				<div class="bibliotheque__menu" hidden>

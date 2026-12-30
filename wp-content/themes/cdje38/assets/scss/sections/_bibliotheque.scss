@@ -1,10 +1,13 @@
 @use "../tools" as *;
 
 .bibliotheque {
+  position: relative;
   margin: 0;
+  overflow-x: clip;
   padding-block: clamp(40px, 7vw, 96px);
 
   &__grille {
+    position: relative;
     display: grid;
     gap: clamp(32px, 4vw, 48px);
 
