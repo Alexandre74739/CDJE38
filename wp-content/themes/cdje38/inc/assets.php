@@ -87,6 +87,14 @@ add_action('wp_enqueue_scripts', function () {
 	);
 
 	wp_register_script(
+		'cdje38-bibliotheque',
+		CDJE38_THEME_URI . '/assets/js/bibliotheque.js',
+		array('motion', 'cdje38-menu-deroulant'),
+		cdje38_version_fichier('/assets/js/bibliotheque.js'),
+		array('strategy' => 'defer', 'in_footer' => true)
+	);
+
+	wp_register_script(
 		'cdje38-parcours',
 		CDJE38_THEME_URI . '/assets/js/parcours.js',
 		array('motion'),

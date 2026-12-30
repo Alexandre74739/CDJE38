@@ -822,6 +822,61 @@
       return el(editeur.InnerBlocks.Content);
     },
   });
+
+  blocs.registerBlockType("cdje38/bibliotheque", {
+    edit: function (proprietes) {
+      var dossiers = donneesWp.useSelect(function (selection) {
+        return selection("core").getEntityRecords("taxonomy", "cdje_dossier", {
+          per_page: -1,
+          hide_empty: false,
+        });
+      }, []);
+      var options = [{ label: "Choisir un dossier", value: 0 }].concat(
+        (dossiers || [])
+          .filter(function (dossier) {
+            return !dossier.parent;
+          })
+          .map(function (dossier) {
+            return { label: dossier.name, value: dossier.id };
+          }),
+      );
+
+      return el(
+        "div",
+        editeur.useBlockProps(),
+        el(
+          editeur.InspectorControls,
+          null,
+          el(
+            composants.PanelBody,
+            { title: "Dossier affiché" },
+            el(
+              "p",
+              null,
+              "Les fichiers du dossier choisi s'affichent, classés par sous-dossier. Ajoutez un fichier ou un sous-dossier dans Médias > Dossiers : la page se met à jour seule. La légende du fichier sert de description, la description du sous-dossier de texte d'introduction.",
+            ),
+            el(composants.SelectControl, {
+              label: "Dossier de la médiathèque",
+              value: proprietes.attributes.dossier,
+              options: options,
+              onChange: function (valeur) {
+                proprietes.setAttributes({ dossier: Number(valeur) });
+              },
+              __nextHasNoMarginBottom: true,
+            }),
+          ),
+        ),
+        el(rendu, {
+          block: "cdje38/bibliotheque",
+          attributes: proprietes.attributes,
+          className: "apercu-editeur",
+        }),
+      );
+    },
+    save: function () {
+      return null;
+    },
+  });
 })(
   window.wp.blocks,
   window.wp.blockEditor,

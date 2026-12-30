@@ -28,6 +28,7 @@ add_action( 'init', function () {
 	register_block_type( CDJE38_THEME_DIR . '/blocs/feuille-notation' );
 	register_block_type( CDJE38_THEME_DIR . '/blocs/lettres-pieces' );
 	register_block_type( CDJE38_THEME_DIR . '/blocs/hero-comite' );
+	register_block_type( CDJE38_THEME_DIR . '/blocs/bibliotheque' );
 
 	register_block_style(
 		'core/button',
