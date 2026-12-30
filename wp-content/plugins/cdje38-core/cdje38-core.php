@@ -45,6 +45,7 @@ require CDJE38_CORE_DIR . 'includes/page-introuvable.php';
 require CDJE38_CORE_DIR . 'includes/courriel.php';
 require CDJE38_CORE_DIR . 'includes/notifications.php';
 require CDJE38_CORE_DIR . 'includes/securite.php';
+require CDJE38_CORE_DIR . 'includes/comptes.php';
 
 /**
  * Activation : crée le rôle « Président de club » et met à jour les règles de réécriture.
