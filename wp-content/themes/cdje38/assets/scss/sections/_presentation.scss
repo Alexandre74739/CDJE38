@@ -36,6 +36,8 @@
     & img {
       width: 56%;
       height: auto;
+      max-height: 56%;
+      object-fit: contain;
     }
   }
 
@@ -96,13 +98,14 @@
     }
 
     & > .presentation__badge {
-      position: absolute;
-      top: 50%;
-      left: 50%;
+      grid-row: 1;
+      grid-column: 1;
+      align-self: center;
+      justify-self: end;
       width: 200px;
       height: 200px;
       margin: 0;
-      translate: -50% -50%;
+      translate: 50% 0;
       box-shadow: 0 0 0 14px var(--white);
     }
 
