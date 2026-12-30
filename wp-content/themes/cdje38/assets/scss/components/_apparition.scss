@@ -9,6 +9,8 @@
   & .presentation__texte li,
   & .recompense__texte > *,
   & .recompense__trophee,
+  & .textes-officiels > :not(.textes-officiels__liste),
+  & .textes-officiels__carte,
   &[data-apparition-enfants] > :not(.pixels-cote) {
     opacity: 0;
   }

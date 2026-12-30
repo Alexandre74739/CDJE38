@@ -60,6 +60,26 @@
       { duration: 0.8, ease: douceur, delay: 0.4 },
     );
     Motion.animate(
+      section.querySelectorAll(
+        ".textes-officiels > :not(.textes-officiels__liste)",
+      ),
+      { opacity: [0, 1], x: [-48, 0] },
+      {
+        duration: 0.7,
+        ease: douceur,
+        delay: Motion.stagger(0.08),
+      },
+    );
+    Motion.animate(
+      section.querySelectorAll(".textes-officiels__carte"),
+      { opacity: [0, 1], y: [32, 0] },
+      {
+        duration: 0.6,
+        ease: douceur,
+        delay: Motion.stagger(0.12, { startDelay: 0.3 }),
+      },
+    );
+    Motion.animate(
       section.querySelectorAll(".recompense__fond img"),
       { scale: [1.08, 1] },
       { duration: 1.4, ease: douceur },
