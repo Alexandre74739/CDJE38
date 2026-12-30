@@ -142,3 +142,97 @@ add_action( 'wp_enqueue_media', function () {
 		'after'
 	);
 } );
+
+function cdje38_core_bibliotheque( int $dossier_racine ): array {
+	$racine = get_term( $dossier_racine, CDJE38_CORE_DOSSIER );
+	if ( ! $racine instanceof WP_Term ) {
+		return array();
+	}
+	$dossiers = get_terms(
+		array(
+			'taxonomy'   => CDJE38_CORE_DOSSIER,
+			'parent'     => $racine->term_id,
+			'hide_empty' => true,
+		)
+	);
+	$dossiers = is_array( $dossiers ) ? $dossiers : array();
+	usort( $dossiers, 'cdje38_core_comparer_dossiers' );
+	$groupes = array();
+	foreach ( array_merge( array( $racine ), $dossiers ) as $dossier ) {
+		$documents = cdje38_core_documents_du_dossier( $dossier->term_id );
+		if ( ! $documents ) {
+			continue;
+		}
+		$groupes[] = array(
+			'nom'         => $dossier->name,
+			'slug'        => $dossier->slug,
+			'description' => $dossier->description,
+			'documents'   => $documents,
+		);
+	}
+	return $groupes;
+}
+
+function cdje38_core_annee_du_dossier( WP_Term $dossier ): int {
+	return preg_match( '/(19|20)\d{2}/', $dossier->name, $annee ) ? (int) $annee[0] : PHP_INT_MAX;
+}
+
+function cdje38_core_comparer_dossiers( WP_Term $premier, WP_Term $second ): int {
+	return array( cdje38_core_annee_du_dossier( $second ), $premier->name ) <=> array( cdje38_core_annee_du_dossier( $premier ), $second->name );
+}
+
+function cdje38_core_documents_du_dossier( int $dossier ): array {
+	$fichiers = get_posts(
+		array(
+			'post_type'      => 'attachment',
+			'post_status'    => 'inherit',
+			'posts_per_page' => 50,
+			'orderby'        => array(
+				'menu_order' => 'ASC',
+				'ID'         => 'ASC',
+			),
+			'tax_query'      => array(
+				array(
+					'taxonomy'         => CDJE38_CORE_DOSSIER,
+					'terms'            => $dossier,
+					'include_children' => false,
+				),
+			),
+		)
+	);
+	$documents = array();
+	foreach ( $fichiers as $fichier ) {
+		$chemin      = get_attached_file( $fichier->ID );
+		$documents[] = array(
+			'id'          => $fichier->ID,
+			'titre'       => get_the_title( $fichier ),
+			'description' => $fichier->post_excerpt,
+			'url'         => wp_get_attachment_url( $fichier->ID ),
+			'format'      => strtoupper( (string) pathinfo( (string) $chemin, PATHINFO_EXTENSION ) ),
+			'taille'      => $chemin && file_exists( $chemin ) ? (int) filesize( $chemin ) : 0,
+			'pages'       => cdje38_core_nombre_de_pages( $fichier->ID, (string) $chemin ),
+		);
+	}
+	return $documents;
+}
+
+function cdje38_core_nombre_de_pages( int $fichier, string $chemin ): int {
+	$pages = get_post_meta( $fichier, '_cdje_nombre_pages', true );
+	if ( '' !== $pages ) {
+		return (int) $pages;
+	}
+	$pages = 0;
+	if ( 'application/pdf' === get_post_mime_type( $fichier ) && $chemin && file_exists( $chemin ) ) {
+		$contenu = (string) file_get_contents( $chemin ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- fichier local de la médiathèque.
+		$pages   = (int) preg_match_all( '/\/Type\s*\/Page(?![a-zA-Z])/', $contenu );
+	}
+	update_post_meta( $fichier, '_cdje_nombre_pages', $pages );
+	return $pages;
+}
+
+add_action(
+	'attachment_updated',
+	function ( int $fichier ): void {
+		delete_post_meta( $fichier, '_cdje_nombre_pages' );
+	}
+);
