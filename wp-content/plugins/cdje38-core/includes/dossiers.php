@@ -236,3 +236,99 @@ add_action(
 		delete_post_meta( $fichier, '_cdje_nombre_pages' );
 	}
 );
+
+add_filter(
+	'attachment_fields_to_edit',
+	function ( array $champs, WP_Post $fichier ): array {
+		unset( $champs[ CDJE38_CORE_DOSSIER ] );
+		$ecran = function_exists( 'get_current_screen' ) ? get_current_screen() : null;
+		if ( ! $ecran || 'post' !== $ecran->base ) {
+			$taxonomie = get_taxonomy( CDJE38_CORE_DOSSIER );
+			if ( $taxonomie && current_user_can( $taxonomie->cap->assign_terms ) ) {
+				$champs['cdje38_dossiers'] = array(
+					'label' => __( 'Dossiers', 'cdje38-core' ),
+					'input' => 'html',
+					'html'  => cdje38_core_cases_dossiers( $fichier->ID ),
+				);
+			}
+		}
+		$champs['cdje38_position'] = array(
+			'label' => __( 'Position', 'cdje38-core' ),
+			'input' => 'html',
+			'html'  => sprintf(
+				'<input type="number" min="0" step="1" class="small-text" id="attachments-%1$d-cdje38_position" name="attachments[%1$d][cdje38_position]" value="%2$d">',
+				$fichier->ID,
+				(int) $fichier->menu_order
+			),
+			'helps' => __( 'Ordre dans le dossier sur la page Documents : du plus petit au plus grand nombre, puis dans l’ordre d’envoi.', 'cdje38-core' ),
+		);
+		return $champs;
+	},
+	10,
+	2
+);
+
+function cdje38_core_cases_dossiers( int $fichier ): string {
+	$dossiers = get_terms(
+		array(
+			'taxonomy'   => CDJE38_CORE_DOSSIER,
+			'hide_empty' => false,
+			'orderby'    => 'name',
+		)
+	);
+	if ( is_wp_error( $dossiers ) || ! $dossiers ) {
+		return esc_html__( 'Aucun dossier. Créez-en dans Médias > Dossiers.', 'cdje38-core' );
+	}
+	$enfants = array();
+	foreach ( $dossiers as $dossier ) {
+		$enfants[ $dossier->parent ][] = $dossier;
+	}
+	$coches = wp_get_object_terms( $fichier, CDJE38_CORE_DOSSIER, array( 'fields' => 'ids' ) );
+	$coches = is_wp_error( $coches ) ? array() : array_map( 'intval', $coches );
+	$html   = sprintf( '<input type="hidden" name="attachments[%d][cdje38_dossiers][]" value="0">', $fichier );
+	$html  .= '<ul class="cdje38-cases-dossiers">' . cdje38_core_branche_dossiers( $enfants, 0, 0, $fichier, $coches ) . '</ul>';
+	return $html;
+}
+
+function cdje38_core_branche_dossiers( array $enfants, int $parent, int $profondeur, int $fichier, array $coches ): string {
+	$html = '';
+	foreach ( $enfants[ $parent ] ?? array() as $dossier ) {
+		$html .= sprintf(
+			'<li style="padding-left:%1$dpx"><label><input type="checkbox" name="attachments[%2$d][cdje38_dossiers][]" value="%3$d"%4$s> %5$s</label></li>',
+			$profondeur * 18,
+			$fichier,
+			$dossier->term_id,
+			checked( in_array( $dossier->term_id, $coches, true ), true, false ),
+			esc_html( $dossier->name )
+		);
+		$html .= cdje38_core_branche_dossiers( $enfants, $dossier->term_id, $profondeur + 1, $fichier, $coches );
+	}
+	return $html;
+}
+
+add_filter(
+	'attachment_fields_to_save',
+	function ( array $fichier, array $saisie ): array {
+		if ( ! current_user_can( 'edit_post', $fichier['ID'] ) ) {
+			return $fichier;
+		}
+		if ( isset( $saisie['cdje38_position'] ) ) {
+			$fichier['menu_order'] = absint( $saisie['cdje38_position'] );
+		}
+		$taxonomie = get_taxonomy( CDJE38_CORE_DOSSIER );
+		if ( isset( $saisie['cdje38_dossiers'] ) && $taxonomie && current_user_can( $taxonomie->cap->assign_terms ) ) {
+			$dossiers = array_values( array_filter( array_map( 'absint', (array) $saisie['cdje38_dossiers'] ) ) );
+			wp_set_object_terms( $fichier['ID'], $dossiers, CDJE38_CORE_DOSSIER );
+		}
+		return $fichier;
+	},
+	10,
+	2
+);
+
+add_action(
+	'admin_enqueue_scripts',
+	function (): void {
+		wp_add_inline_style( 'media-views', '.cdje38-cases-dossiers{max-height:220px;margin:0;padding:6px 8px;overflow-y:auto;border:1px solid #dcdcde;border-radius:4px;background:#fff}.cdje38-cases-dossiers li{margin:0}.cdje38-cases-dossiers label{display:block;padding:6px 0}' );
+	}
+);
